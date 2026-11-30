@@ -2,7 +2,7 @@
 
 把 Grok Bot 平日整理的 [AI SDLC 每日動態](https://jlee58tw.github.io/ai-news-radar/) 發佈成靜態網頁，方便回看、搜尋，並依公司或主題瀏覽。版面採三欄閱讀式設計：左側可搜尋全部日報、依月份展開日期，並列出主題、公司與本機收藏；中欄是當期內容或跨日清單；寬螢幕右側提供本期目錄與前後期連結。
 
-日報內容只來自 Grok Bot 的每日排程，不從 RSS 自動抓稿。網站本身沒有編譯步驟：`index.html` 用相對路徑讀取 `data/` 裡的 JSON。
+日報內容只來自 Grok Bot 的每日排程，不從 RSS 自動抓稿。網站本身沒有編譯步驟：`index.html` 用相對路徑讀取 `data/` 裡的 JSON，以及 `config/` 裡的搜尋設定。每日排程每次執行都會讀取 `config/prompt.md`（完整提示詞）與 `config/topics.json`（主題、優先公司、來源與規則）；若要新增主題，請改這兩個檔並開 PR，通過 `validate` 後才會進到 `main`。
 
 線上版本：<https://jlee58tw.github.io/ai-news-radar/>
 
@@ -13,22 +13,25 @@ index.html                 # 網站入口（預設顯示最新一期）
 assets/                    # 本機 CSS／JS，不使用外部 CDN
 data/index.json            # 已發布日期清單（由新到舊）
 data/YYYY-MM-DD.json       # 當日日報
+config/prompt.md           # 每日排程使用的完整搜尋提示詞
+config/topics.json         # 主題、優先公司、來源類型與規則
 schema/digest.schema.json  # 日報 JSON 契約
-scripts/validate.py        # 驗證資料與索引
+schema/topics.schema.json  # 搜尋設定 JSON 契約
+scripts/validate.py        # 驗證資料、索引與 config/
 scripts/publish.sh         # 每日發佈：以 deploy key 推送 digest 分支
 .github/workflows/         # 驗證、開 PR、自動合併、Pages 發佈、缺稿檢查
 ```
 
-每份日報包含標題、可選備註、1 到 10 則條目（目標 10 則），以及「今日重點」。每則有原文連結、來源、發布日期、摘要、可借鏡，與 tags（公司或主題，例如 `testing`、`sandbox`、`review`、`eval`）。條目可選填 `image`（https 預覽圖，通常取自原文 og:image）；網站在沒有預覽圖時會依標籤產生一致的 SVG 封面。深層連結支援 `#YYYY-MM-DD`、`#tag/名稱`、`#company/Uber`、`#week/YYYY-Www` 與 `#saved`。
+每份日報包含標題、可選備註、1 到 10 則條目（目標 10 則），以及「今日重點」。每則有原文連結、來源、發布日期、摘要、可借鏡，與 tags（公司或主題，例如 `testing`、`sandbox`、`review`、`eval`）。條目可選填 `image`（https 預覽圖，通常取自原文 og:image）；網站在沒有預覽圖時會依標籤產生一致的 SVG 封面。深層連結支援 `#YYYY-MM-DD`、`#tag/名稱`、`#company/Uber`、`#week/YYYY-Www`、`#saved` 與 `#prompt`（搜尋設定與完整提示詞）。
 
 ## 每日怎麼進到網站上
 
-1. Grok Bot 產出符合 schema 的 `YYYY-MM-DD.json`。
+1. Grok Bot 讀取 `config/prompt.md` 與 `config/topics.json`，產出符合 schema 的 `YYYY-MM-DD.json`。
 2. 在已設定好 repo deploy key 的環境執行 `scripts/publish.sh path/to/YYYY-MM-DD.json`。
 3. 腳本只做本機工作：把檔案複製到 `data/`、更新 `data/index.json`、跑驗證，再以 SSH（`git@github-ai-news-radar:jlee58tw/ai-news-radar.git`）推送分支 `digest/YYYY-MM-DD`。此步驟不使用 `gh` 或 GitHub API token。
 4. 推送分支會觸發兩個 Actions：`Validate` 在該 commit 上跑驗證（結果會掛在 head SHA 上，滿足 `main` 規則集要求的 `validate` 檢查）；`Automerge digest and site PRs` 若尚無 PR 就開啟，等 `validate` 通過後再 `gh pr merge --squash`。
 5. `validate` 通過後，PR 會自動 squash 合併進 `main`。
-6. `Deploy GitHub Pages` 把 `index.html`、`assets/`、`data/` 發佈到 GitHub Pages。若合併是由 `GITHUB_TOKEN` 完成、因而沒有自動觸發 Pages，開 PR 的工作流程會改以 `workflow_dispatch` 補發佈。
+6. `Deploy GitHub Pages` 把 `index.html`、`assets/`、`data/`、`config/` 發佈到 GitHub Pages。若合併是由 `GITHUB_TOKEN` 完成、因而沒有自動觸發 Pages，開 PR 的工作流程會改以 `workflow_dispatch` 補發佈。
 
 同一天重跑是安全的：會覆蓋當天的 JSON，並以 `--force-with-lease` 更新同一條分支；已開啟的 PR 會跟著更新。
 
@@ -36,7 +39,7 @@ scripts/publish.sh         # 每日發佈：以 deploy key 推送 digest 分支
 
 ## 本機指令
 
-驗證資料：
+驗證日報資料與 `config/topics.json`：
 
 ```bash
 python3 scripts/validate.py
@@ -86,7 +89,7 @@ python3 -m http.server 8080
 ## 網站操作
 
 - 預設顯示最新一期；網址雜湊 `#YYYY-MM-DD` 可直接連到某一天。
-- 可用日期選擇器或前後鍵在已發布的日期間移動。
-- 搜尋框會比對標題、摘要、可借鏡、來源與標籤。
-- 可依公司或主題標籤篩選。
+- 左側可依月份展開日報，並以主題、公司或全站搜尋瀏覽。
+- 收藏存在瀏覽器本機；`#week/YYYY-Www` 可看該週條目。
+- `#prompt`（側欄「⚙️ 搜尋設定 / Prompt」）顯示每日排程使用的主題與完整提示詞，並連到 GitHub 編輯頁。
 - 外觀可在淺色／深色間切換，並會記住你的選擇。

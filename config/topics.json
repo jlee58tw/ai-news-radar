@@ -1,0 +1,178 @@
+{
+  "title": "AI SDLC 日報搜尋設定",
+  "description": "每日排程用來搜尋與篩選稿件的主題、優先公司、來源類型與規則。此檔為結構化來源；完整提示詞見 config/prompt.md。",
+  "language": "zh-Hant-TW",
+  "audience": "Jerry Li",
+  "item_count": 10,
+  "item_count_rule": "Exactly 10 items per day. Only go below 10 if there are genuinely not enough real, verified items, and say so briefly.",
+  "scope": {
+    "name": "AI SDLC",
+    "description": "AI across the software development lifecycle: AI coding agents, AI code review, AI testing, AI-assisted CI/CD and deployment, incident response, developer platforms, and engineering productivity measurement."
+  },
+  "time_window": {
+    "default": "Roughly the last 24 hours.",
+    "monday": "On Monday, cover since Friday.",
+    "fallback": "If there aren't enough fresh items, widen to the last 2 to 3 days."
+  },
+  "topics": [
+    {
+      "id": "coding-agents",
+      "name": "AI coding agents",
+      "name_zh": "AI 程式編寫代理",
+      "description": "AI coding agents used in day-to-day software development.",
+      "keywords": [
+        "AI coding agents",
+        "coding agents"
+      ]
+    },
+    {
+      "id": "code-review",
+      "name": "AI code review",
+      "name_zh": "AI 程式碼審查",
+      "description": "AI-assisted review of diffs, pull requests, and review workflows.",
+      "keywords": [
+        "AI code review",
+        "code review"
+      ]
+    },
+    {
+      "id": "testing",
+      "name": "AI testing",
+      "name_zh": "AI 測試",
+      "description": "AI used in tests, evaluation, and verification of software or agents.",
+      "keywords": [
+        "AI testing",
+        "testing"
+      ]
+    },
+    {
+      "id": "ci-cd-deployment",
+      "name": "AI-assisted CI/CD and deployment",
+      "name_zh": "AI 輔助的 CI/CD 與部署",
+      "description": "AI in continuous integration, delivery, and deployment.",
+      "keywords": [
+        "AI-assisted CI/CD",
+        "deployment",
+        "CI/CD"
+      ]
+    },
+    {
+      "id": "incident-response",
+      "name": "Incident response",
+      "name_zh": "事故回應",
+      "description": "AI used in incident response and operations when software fails.",
+      "keywords": [
+        "incident response"
+      ]
+    },
+    {
+      "id": "developer-platforms",
+      "name": "Developer platforms",
+      "name_zh": "開發者平台",
+      "description": "Internal developer platforms and related tooling, including examples such as Spotify Backstage and Honk.",
+      "keywords": [
+        "developer platforms",
+        "Backstage",
+        "Honk"
+      ]
+    },
+    {
+      "id": "productivity-measurement",
+      "name": "Engineering productivity measurement",
+      "name_zh": "工程生產力衡量",
+      "description": "Notable research or data on AI developer productivity, and how teams measure it.",
+      "keywords": [
+        "engineering productivity measurement",
+        "AI developer productivity"
+      ]
+    }
+  ],
+  "priority_companies": [
+    {
+      "name": "Spotify",
+      "priority": "especially",
+      "notes": "Backstage, Honk, and similar"
+    },
+    {
+      "name": "Uber",
+      "priority": "especially",
+      "notes": ""
+    },
+    {
+      "name": "Cloudflare",
+      "priority": "especially",
+      "notes": ""
+    },
+    {
+      "name": "Shopify",
+      "priority": "also",
+      "notes": ""
+    },
+    {
+      "name": "Stripe",
+      "priority": "also",
+      "notes": ""
+    },
+    {
+      "name": "Airbnb",
+      "priority": "also",
+      "notes": ""
+    },
+    {
+      "name": "Netflix",
+      "priority": "also",
+      "notes": ""
+    },
+    {
+      "name": "Meta",
+      "priority": "also",
+      "notes": ""
+    },
+    {
+      "name": "Google",
+      "priority": "also",
+      "notes": ""
+    },
+    {
+      "name": "GitHub",
+      "priority": "also",
+      "notes": ""
+    },
+    {
+      "name": "Anthropic",
+      "priority": "also",
+      "notes": ""
+    },
+    {
+      "name": "OpenAI",
+      "priority": "also",
+      "notes": ""
+    },
+    {
+      "name": "Cursor",
+      "priority": "also",
+      "notes": ""
+    }
+  ],
+  "source_types": [
+    "Web search",
+    "X tools",
+    "Engineering blogs",
+    "Talks",
+    "Company posts",
+    "Major tool releases",
+    "Notable research or data on AI developer productivity",
+    "Practitioner write-ups (InfoQ, conference talks, arXiv, well-known engineers on X)"
+  ],
+  "exclusions": [
+    "Skip hype and generic news.",
+    "Don't repeat items already reported in earlier digests (check the data/ files in the repo for past items) unless there is real news.",
+    "Never invent facts or links; check each link opens."
+  ],
+  "item_format": {
+    "link": "A markdown link to the source.",
+    "summary": "A 1 to 2 sentence summary.",
+    "takeaway": "One line on what Jerry's team can learn or borrow from it.",
+    "highlight": "End with one short 「今日重點」 takeaway."
+  }
+}

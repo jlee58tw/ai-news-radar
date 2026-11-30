@@ -45,6 +45,7 @@
     menuBtn: document.getElementById("menu-btn"),
     backdrop: document.getElementById("backdrop"),
     themeToggle: document.getElementById("theme-toggle"),
+    promptLink: document.getElementById("prompt-link"),
   };
 
   const state = {
@@ -54,6 +55,8 @@
     bookmarks: loadBookmarks(),
     monthOpen: {},
     query: "",
+    topics: null,
+    promptText: null,
   };
 
   function loadBookmarks() {
@@ -264,6 +267,7 @@
     const week = /^week\/(\d{4}-W\d{2})$/.exec(decoded);
     if (week) return { type: "week", value: week[1] };
     if (decoded === "saved") return { type: "saved", value: "saved" };
+    if (decoded === "prompt") return { type: "prompt", value: "prompt" };
     const query = /^q\/(.+)$/.exec(decoded);
     if (query) return { type: "search", value: query[1] };
     return { type: "issue", value: null };
@@ -375,6 +379,12 @@
     els.savedLink.toggleAttribute("aria-current", route.type === "saved");
     if (route.type === "saved") els.savedLink.setAttribute("aria-current", "page");
     else els.savedLink.removeAttribute("aria-current");
+    if (els.promptLink) {
+      els.promptLink.classList.toggle("is-active", route.type === "prompt");
+      if (route.type === "prompt") els.promptLink.setAttribute("aria-current", "page");
+      else els.promptLink.removeAttribute("aria-current");
+    }
+
     els.savedCount.textContent = state.bookmarks.length ? `${state.bookmarks.length} 則` : "尚未收藏";
 
     const savedItems = state.bookmarks
@@ -560,6 +570,199 @@
     </div>`;
   }
 
+
+  const GITHUB_EDIT = "https://github.com/jlee58tw/ai-news-radar/edit/main";
+
+  function inlineMarkdown(text) {
+    const escaped = escapeHtml(text);
+    return escaped
+      .replace(/\[([^\]]+)\]\((https?:[^)\s]+|\/[^)\s]*)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+      .replace(/`([^`]+)`/g, "<code>$1</code>")
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  }
+
+  function renderMarkdown(src) {
+    const lines = String(src).replace(/\r\n/g, "\n").split("\n");
+    const out = [];
+    let i = 0;
+    while (i < lines.length) {
+      const line = lines[i];
+      if (!line.trim()) {
+        i += 1;
+        continue;
+      }
+      const heading = /^(#{1,3})\s+(.+)$/.exec(line);
+      if (heading) {
+        const level = heading[1].length;
+        out.push(`<h${level}>${inlineMarkdown(heading[2])}</h${level}>`);
+        i += 1;
+        continue;
+      }
+      if (/^[-*]\s+/.test(line)) {
+        const items = [];
+        while (i < lines.length && /^[-*]\s+/.test(lines[i])) {
+          items.push(`<li>${inlineMarkdown(lines[i].replace(/^[-*]\s+/, ""))}</li>`);
+          i += 1;
+        }
+        out.push(`<ul>${items.join("")}</ul>`);
+        continue;
+      }
+      const para = [line];
+      i += 1;
+      while (i < lines.length && lines[i].trim() && !/^#{1,3}\s+/.test(lines[i]) && !/^[-*]\s+/.test(lines[i])) {
+        para.push(lines[i]);
+        i += 1;
+      }
+      out.push(`<p>${inlineMarkdown(para.join(" "))}</p>`);
+    }
+    return out.join("");
+  }
+
+  async function ensureConfig() {
+    if (state.topics && state.promptText != null) return;
+    const [topicsRes, promptRes] = await Promise.all([
+      fetch("config/topics.json"),
+      fetch("config/prompt.md"),
+    ]);
+    if (!topicsRes.ok) throw new Error(`無法讀取搜尋設定（${topicsRes.status}）`);
+    if (!promptRes.ok) throw new Error(`無法讀取提示詞（${promptRes.status}）`);
+    state.topics = await topicsRes.json();
+    state.promptText = await promptRes.text();
+  }
+
+  async function renderPrompt() {
+    setRight("");
+    els.view.innerHTML = `<div class="prompt-page reading"><p class="empty-note">正在載入搜尋設定…</p></div>`;
+    try {
+      await ensureConfig();
+    } catch (err) {
+      if (parseHash().type !== "prompt") return;
+      els.view.innerHTML = `<div class="prompt-page reading"><p class="status error">${escapeHtml(err.message || "載入失敗。")}</p></div>`;
+      return;
+    }
+    if (parseHash().type !== "prompt") return;
+
+    const cfg = state.topics || {};
+    const topics = Array.isArray(cfg.topics) ? cfg.topics : [];
+    const companies = Array.isArray(cfg.priority_companies) ? cfg.priority_companies : [];
+    const sources = Array.isArray(cfg.source_types) ? cfg.source_types : [];
+    const exclusions = Array.isArray(cfg.exclusions) ? cfg.exclusions : [];
+    const window = cfg.time_window || {};
+    const fmt = cfg.item_format || {};
+    const scope = cfg.scope || {};
+
+    const topicCards = topics
+      .map((topic) => {
+        const title = topic.name_zh || topic.name || "";
+        const en = topic.name_zh && topic.name && topic.name_zh !== topic.name
+          ? `<p class="topic-en">${escapeHtml(topic.name)}</p>`
+          : "";
+        const chips = (topic.keywords || [])
+          .map((kw) => `<li><span class="chip">${escapeHtml(kw)}</span></li>`)
+          .join("");
+        return `<article class="topic-card">
+          <h3>${escapeHtml(title)}</h3>
+          ${en}
+          <p>${escapeHtml(topic.description || "")}</p>
+          ${chips ? `<ul class="chip-row">${chips}</ul>` : ""}
+        </article>`;
+      })
+      .join("");
+
+    const companyCards = companies
+      .map((company) => {
+        const featured = company.priority === "especially" ? " is-featured" : "";
+        const note = company.notes
+          ? `<span class="co-note">${escapeHtml(company.notes)}</span>`
+          : company.priority === "especially"
+            ? `<span class="co-note">優先</span>`
+            : "";
+        return `<span class="company-chip${featured}"><span class="co-name">${escapeHtml(company.name || "")}</span>${note}</span>`;
+      })
+      .join("");
+
+    const sourceList = sources.map((item) => `<li>${escapeHtml(item)}</li>`).join("");
+    const exclusionList = exclusions.map((item) => `<li>${escapeHtml(item)}</li>`).join("");
+    const formatList = ["link", "summary", "takeaway", "highlight"]
+      .filter((key) => fmt[key])
+      .map((key) => `<li>${escapeHtml(fmt[key])}</li>`)
+      .join("");
+
+    els.view.innerHTML = `<article class="prompt-page reading">
+      <p class="page-kicker">搜尋設定</p>
+      <h1 class="page-title">${escapeHtml(cfg.title || "搜尋設定 / Prompt")}</h1>
+      <p class="page-meta">目標 ${escapeHtml(String(cfg.item_count || 10))} 則／天 · ${escapeHtml(scope.name || "AI SDLC")} · ${escapeHtml(cfg.language || "zh-Hant-TW")}</p>
+      ${cfg.description ? `<p class="page-note">${escapeHtml(cfg.description)}</p>` : ""}
+      <p class="prompt-note">這是每日排程實際使用的搜尋提示與主題清單，以 repo 裡的 <code>config/</code> 為準。若要新增主題或修改規則，請在 GitHub 編輯對應檔案；變更會經過 PR 與 <code>validate</code> 檢查，合併並發佈後，網站這一頁與下一趟日報才會跟著更新。</p>
+      <ul class="edit-links">
+        <li><a href="${GITHUB_EDIT}/config/topics.json" target="_blank" rel="noopener">在 GitHub 編輯 topics.json</a></li>
+        <li><a href="${GITHUB_EDIT}/config/prompt.md" target="_blank" rel="noopener">在 GitHub 編輯 prompt.md</a></li>
+      </ul>
+
+      <section class="prompt-section" id="prompt-topics">
+        <h2>主題</h2>
+        <div class="topic-grid">${topicCards}</div>
+      </section>
+
+      <section class="prompt-section" id="prompt-companies">
+        <h2>優先公司</h2>
+        <div class="company-grid">${companyCards}</div>
+      </section>
+
+      <section class="prompt-section" id="prompt-sources">
+        <h2>來源類型</h2>
+        <ul class="rule-list">${sourceList}</ul>
+      </section>
+
+      <section class="prompt-section" id="prompt-rules">
+        <h2>時間範圍與規則</h2>
+        <ul class="rule-list">
+          ${window.default ? `<li>${escapeHtml(window.default)}</li>` : ""}
+          ${window.monday ? `<li>${escapeHtml(window.monday)}</li>` : ""}
+          ${window.fallback ? `<li>${escapeHtml(window.fallback)}</li>` : ""}
+          ${cfg.item_count_rule ? `<li>${escapeHtml(cfg.item_count_rule)}</li>` : ""}
+        </ul>
+        ${scope.description ? `<p class="page-note">${escapeHtml(scope.description)}</p>` : ""}
+      </section>
+
+      <section class="prompt-section" id="prompt-format">
+        <h2>條目格式</h2>
+        <ul class="rule-list">${formatList}</ul>
+      </section>
+
+      <section class="prompt-section" id="prompt-exclusions">
+        <h2>排除與限制</h2>
+        <ul class="rule-list">${exclusionList}</ul>
+      </section>
+
+      <section class="prompt-section" id="prompt-full">
+        <h2>完整提示詞</h2>
+        <div class="prompt-source md-body">${renderMarkdown(state.promptText || "")}</div>
+      </section>
+    </article>`;
+
+    setRight(`
+      <section class="rail-block">
+        <h2 class="rail-heading">本頁目錄</h2>
+        <ol class="toc-list">
+          <li><a href="#prompt" data-scroll="prompt-topics">主題</a></li>
+          <li><a href="#prompt" data-scroll="prompt-companies">優先公司</a></li>
+          <li><a href="#prompt" data-scroll="prompt-sources">來源類型</a></li>
+          <li><a href="#prompt" data-scroll="prompt-rules">時間範圍與規則</a></li>
+          <li><a href="#prompt" data-scroll="prompt-format">條目格式</a></li>
+          <li><a href="#prompt" data-scroll="prompt-exclusions">排除與限制</a></li>
+          <li><a href="#prompt" data-scroll="prompt-full">完整提示詞</a></li>
+        </ol>
+      </section>
+      <section class="rail-block">
+        <h2 class="rail-heading">編輯</h2>
+        <ul class="hot-list">
+          <li><a href="${GITHUB_EDIT}/config/topics.json" target="_blank" rel="noopener">編輯 topics.json</a></li>
+          <li><a href="${GITHUB_EDIT}/config/prompt.md" target="_blank" rel="noopener">編輯 prompt.md</a></li>
+        </ul>
+      </section>`);
+  }
+
   function render() {
     const route = parseHash();
     els.status.hidden = true;
@@ -588,6 +791,9 @@
         .map((b) => state.items.find((it) => it.issueDate === b.date && it.url === b.url))
         .filter(Boolean);
       renderCollection("收藏", "我的清單", items, "尚未收藏任何條目。點條目旁的星號即可加入。");
+    } else if (route.type === "prompt") {
+      if (els.search.value) els.search.value = "";
+      renderPrompt();
     } else {
       if (els.search.value && route.type === "issue") els.search.value = "";
       const date = route.value && state.digests[route.value] ? route.value : state.dates[0];

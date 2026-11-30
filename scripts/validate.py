@@ -21,6 +21,9 @@ TAIPEI = timezone(timedelta(hours=8))
 ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "data"
 SCHEMA_PATH = ROOT / "schema" / "digest.schema.json"
+TOPICS_PATH = ROOT / "config" / "topics.json"
+PROMPT_PATH = ROOT / "config" / "prompt.md"
+TOPICS_SCHEMA_PATH = ROOT / "schema" / "topics.schema.json"
 
 
 class Report:
@@ -251,8 +254,146 @@ def request_status(opener: urllib.request.OpenerDirector, url: str, method: str,
         return None
 
 
+
+def expect_list_of_str(obj: dict[str, Any], key: str, where: str, report: Report, min_items: int = 1) -> list[str] | None:
+    if key not in obj:
+        report.error(f"{where} 缺少欄位 {key}")
+        return None
+    value = obj[key]
+    if not isinstance(value, list) or len(value) < min_items:
+        report.error(f"{where}.{key} 必須是至少 {min_items} 筆的陣列")
+        return None
+    for i, item in enumerate(value):
+        if not isinstance(item, str) or not item.strip():
+            report.error(f"{where}.{key}[{i}] 必須是非空字串")
+    return value if isinstance(value, list) else None
+
+
+def validate_topics(report: Report) -> None:
+    rel = TOPICS_PATH.relative_to(ROOT)
+    if not TOPICS_PATH.is_file():
+        report.error(f"找不到 {rel}")
+        return
+    if not PROMPT_PATH.is_file() or not PROMPT_PATH.read_text(encoding="utf-8").strip():
+        report.error(f"找不到或空白：{PROMPT_PATH.relative_to(ROOT)}")
+    try:
+        data = json.loads(TOPICS_PATH.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        report.error(f"{rel} 無法解析 JSON：{exc}")
+        return
+    if not isinstance(data, dict):
+        report.error(f"{rel} 根節點必須是物件")
+        return
+
+    allowed = {
+        "title",
+        "description",
+        "language",
+        "audience",
+        "item_count",
+        "item_count_rule",
+        "scope",
+        "time_window",
+        "topics",
+        "priority_companies",
+        "source_types",
+        "exclusions",
+        "item_format",
+    }
+    extra = set(data) - allowed
+    if extra:
+        report.error(f"{rel} 含有不允許的欄位：{', '.join(sorted(extra))}")
+    for key in ("title", "item_count_rule"):
+        expect_str(data, key, str(rel), report)
+    for key in ("description", "language", "audience"):
+        if key in data:
+            expect_str(data, key, str(rel), report)
+
+    count = data.get("item_count")
+    if "item_count" not in data:
+        report.error(f"{rel} 缺少欄位 item_count")
+    elif not isinstance(count, int) or isinstance(count, bool) or count < 1 or count > 10:
+        report.error(f"{rel}.item_count 必須是 1 到 10 的整數")
+
+    scope = data.get("scope")
+    if not isinstance(scope, dict):
+        report.error(f"{rel}.scope 必須是物件")
+    else:
+        extra_scope = set(scope) - {"name", "description"}
+        if extra_scope:
+            report.error(f"{rel}.scope 含有不允許的欄位：{', '.join(sorted(extra_scope))}")
+        expect_str(scope, "name", f"{rel}.scope", report)
+        expect_str(scope, "description", f"{rel}.scope", report)
+
+    window = data.get("time_window")
+    if not isinstance(window, dict):
+        report.error(f"{rel}.time_window 必須是物件")
+    else:
+        extra_win = set(window) - {"default", "monday", "fallback"}
+        if extra_win:
+            report.error(f"{rel}.time_window 含有不允許的欄位：{', '.join(sorted(extra_win))}")
+        for key in ("default", "monday", "fallback"):
+            expect_str(window, key, f"{rel}.time_window", report)
+
+    topics = data.get("topics")
+    if not isinstance(topics, list) or not topics:
+        report.error(f"{rel}.topics 必須是非空陣列")
+    else:
+        seen_ids: set[str] = set()
+        for i, topic in enumerate(topics):
+            where = f"{rel}.topics[{i}]"
+            if not isinstance(topic, dict):
+                report.error(f"{where} 必須是物件")
+                continue
+            extra_topic = set(topic) - {"id", "name", "name_zh", "description", "keywords"}
+            if extra_topic:
+                report.error(f"{where} 含有不允許的欄位：{', '.join(sorted(extra_topic))}")
+            for key in ("id", "name", "description"):
+                expect_str(topic, key, where, report)
+            if "name_zh" in topic:
+                expect_str(topic, "name_zh", where, report)
+            tid = topic.get("id")
+            if isinstance(tid, str) and tid:
+                if tid in seen_ids:
+                    report.error(f"{where}.id 重複：{tid}")
+                seen_ids.add(tid)
+            expect_list_of_str(topic, "keywords", where, report)
+
+    companies = data.get("priority_companies")
+    if not isinstance(companies, list) or not companies:
+        report.error(f"{rel}.priority_companies 必須是非空陣列")
+    else:
+        for i, company in enumerate(companies):
+            where = f"{rel}.priority_companies[{i}]"
+            if not isinstance(company, dict):
+                report.error(f"{where} 必須是物件")
+                continue
+            extra_co = set(company) - {"name", "priority", "notes"}
+            if extra_co:
+                report.error(f"{where} 含有不允許的欄位：{', '.join(sorted(extra_co))}")
+            expect_str(company, "name", where, report)
+            priority = company.get("priority")
+            if priority not in {"especially", "also"}:
+                report.error(f"{where}.priority 必須是 especially 或 also")
+            if "notes" in company and not isinstance(company["notes"], str):
+                report.error(f"{where}.notes 必須是字串")
+
+    expect_list_of_str(data, "source_types", str(rel), report)
+    expect_list_of_str(data, "exclusions", str(rel), report)
+
+    fmt = data.get("item_format")
+    if not isinstance(fmt, dict):
+        report.error(f"{rel}.item_format 必須是物件")
+    else:
+        extra_fmt = set(fmt) - {"link", "summary", "takeaway", "highlight"}
+        if extra_fmt:
+            report.error(f"{rel}.item_format 含有不允許的欄位：{', '.join(sorted(extra_fmt))}")
+        for key in ("link", "summary", "takeaway", "highlight"):
+            expect_str(fmt, key, f"{rel}.item_format", report)
+
+
 def main() -> int:
-    parser = argparse.ArgumentParser(description="驗證 data/ 日報 JSON")
+    parser = argparse.ArgumentParser(description="驗證 data/ 日報 JSON 與 config/ 搜尋設定")
     parser.add_argument(
         "--check-links",
         action="store_true",
@@ -277,12 +418,16 @@ def main() -> int:
             digests[data["date"]] = data
 
     check_duplicate_urls(digests, report)
+    validate_topics(report)
 
     if args.check_links and digests:
         check_links(digests, report)
 
     if report.ok:
-        print(f"通過：{len(digests)} 份日報、{len(index_dates)} 筆索引" + ("（含連結檢查）" if args.check_links else ""))
+        print(
+            f"通過：{len(digests)} 份日報、{len(index_dates)} 筆索引、config/topics.json"
+            + ("（含連結檢查）" if args.check_links else "")
+        )
         return 0
     print(f"失敗：{len(report.errors)} 個錯誤、{len(report.warnings)} 則警告", file=sys.stderr)
     return 1
