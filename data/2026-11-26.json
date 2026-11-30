@@ -16,7 +16,8 @@
         "testing",
         "shadow-testing",
         "migration"
-      ]
+      ],
+      "image": "https://assets.claude.com/faac348155bf01d5c59ab38cbd05294eb2fa8197.jpg"
     },
     {
       "title": "Atlassian：6,000 名工程師、100 萬次代理工作階段的經驗",
@@ -29,7 +30,8 @@
         "Atlassian",
         "SDLC",
         "eval"
-      ]
+      ],
+      "image": "https://atlassianblog.wpengine.com/wp-content/uploads/2026/11/csd-29913_fy27_blog_header_1120x545.png"
     },
     {
       "title": "Docker：證明你的 AI 代理護欄真的有效",
@@ -42,7 +44,8 @@
         "Docker",
         "sandbox",
         "security"
-      ]
+      ],
+      "image": "https://www.docker.com/app/uploads/brand/social/docker-og-default.png"
     },
     {
       "title": "Claude Code v2.1.332：MCP 伺服器可以提供技能，並新增 PreSkillShellCommand hook",
@@ -56,7 +59,8 @@
         "Claude Code",
         "MCP",
         "tooling"
-      ]
+      ],
+      "image": "https://opengraph.githubassets.com/919324041eedcaf4a424c836139814d4046b4da5b938e45291280317bc14f2e0/anthropics/claude-code/releases/tag/v2.1.332"
     },
     {
       "title": "GitHub：Copilot code review 的費用將預設由組織負擔",
@@ -70,7 +74,8 @@
         "Copilot",
         "review",
         "billing"
-      ]
+      ],
+      "image": "https://github.blog/wp-content/themes/github-2021-child/dist/img/social-v3-improvements.jpg"
     },
     {
       "title": "Anthropic 推出 Claude Ship：PR 開出去之後，審查、修復與核准可以接起來",
@@ -83,7 +88,8 @@
         "Anthropic",
         "review",
         "PR"
-      ]
+      ],
+      "image": "https://claude.com/resources/articles/introducing-claude-ship/opengraph-image/og"
     },
     {
       "title": "Anthropic Siren：衡量並降低代理逃出沙箱的機率",
@@ -97,7 +103,8 @@
         "sandbox",
         "security",
         "eval"
-      ]
+      ],
+      "image": "https://safeguards.anthropic.com/2026/siren/social-card.png"
     },
     {
       "title": "OpenAI 在 QCon SF：用代理六週做出 Ads 產品，並用三種正式環境沙箱做驗證",
@@ -111,7 +118,8 @@
         "InfoQ",
         "sandbox",
         "testing"
-      ]
+      ],
+      "image": "https://res.infoq.com/news/2026/11/qcon-sf-openai-lessons/en/headerimage/generatedHeaderImage-1795453078651.jpg"
     },
     {
       "title": "VS Code 1.148：為代理工作階段提供隔離的 Dev Container 和沙箱設定檔",
@@ -124,7 +132,8 @@
         "Microsoft",
         "VS Code",
         "sandbox"
-      ]
+      ],
+      "image": "https://code.visualstudio.com/assets/updates/1_148/release-highlights.webp"
     },
     {
       "title": "Google：Gemini API 支援伺服器端檔案切片，代理不必整份讀進沙箱",
@@ -138,7 +147,8 @@
         "Gemini",
         "sandbox",
         "tooling"
-      ]
+      ],
+      "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Introducing-File-Slicing-Controls-2784x1566.width-1300.png"
     }
   ],
   "highlight": "寫程式已經不是瓶頸，關鍵在驗證和隔離。Anthropic 用影子流量對差異、OpenAI 用三種正式環境沙箱做上線前檢查，都說明代理要能大規模改動，先得有可靠的比對機制；Siren 和 VS Code 則提醒我們，沙箱規則要寫清楚、要實際測過，而且不同主機該用不同的隔離強度。PR 開出去之後的審查、修復和核准，也可以開始自動化，但核准權限仍要由團隊的政策檔把關。"

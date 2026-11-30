@@ -15,7 +15,8 @@
         "Uber",
         "eval",
         "skills"
-      ]
+      ],
+      "image": "https://tb-static.uber.com/prod/udam-assets/b29beefb-8911-453c-9ba8-48a35e635241.png"
     },
     {
       "title": "Replaying merged changes: how we test whether a knowledge base makes coding agents better（Grab Engineering，2026/11/23）",
@@ -28,7 +29,8 @@
         "Grab",
         "eval",
         "knowledge-base"
-      ]
+      ],
+      "image": "https://engineering.grab.com/img/coding-agents-better/banner-img.png"
     },
     {
       "title": "How Meta Uses AI Agents to Scale ML Innovations Across Ads Ranking Models（Engineering at Meta，2026/11/18）",
@@ -41,7 +43,8 @@
         "Meta",
         "eval",
         "agents"
-      ]
+      ],
+      "image": "https://engineering.fb.com/wp-content/uploads/2026/11/Meta-Scaling-Techniques-image-2-2.png"
     },
     {
       "title": "How Airbnb uses cost per task to operate coding agents on Amazon Bedrock（AWS ML Blog，2026/11/18）",
@@ -55,7 +58,8 @@
         "AWS",
         "eval",
         "cost"
-      ]
+      ],
+      "image": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/18/ML-22452-featured-image.png"
     },
     {
       "title": "How we built a software factory that builds itself（CircleCI，2026/11/19）",
@@ -68,7 +72,8 @@
         "CircleCI",
         "review",
         "CI"
-      ]
+      ],
+      "image": "https://images.ctfassets.net/il1yandlcjgk/73D6tCr7iMWqoZq71vds9C/3d385699b1294b6e2f43eafccf1ee282/support-header-1_3x.png?w=1200&fm=jpg"
     },
     {
       "title": "Lessons from building Sashiko, an agentic code review system（Google Cloud Blog，2026/11/18）",
@@ -81,7 +86,8 @@
         "Google",
         "review",
         "eval"
-      ]
+      ],
+      "image": "https://storage.googleapis.com/gweb-cloudblog-publish/images/App_Dev.max-2500x2500.jpg"
     },
     {
       "title": "This Month in AWS DevOps Agent: November 2026（AWS Cloud Operations Blog，2026/11/20）",
@@ -95,7 +101,8 @@
         "eval",
         "incident",
         "shadow-testing"
-      ]
+      ],
+      "image": "https://d2908q01vomqb2.cloudfront.net/972a67c48192728a34979d9a35164c1295401b71/2026/11/21/This-Month-in-AWS-DevOps-Agent-November-2026.png"
     },
     {
       "title": "Built on Broken Assumptions (BOBA): Why Coding Agents Cannot Be Left Alone（arXiv / Amazon，2026/11）",
@@ -134,7 +141,8 @@
       "tags": [
         "LeadDev",
         "review"
-      ]
+      ],
+      "image": "https://res.cloudinary.com/leaddev/image/upload/f_auto/q_auto/dpr_auto/c_limit,w_2560,h_1440/next/2026/11/How-do-you-trust-AI-code-you-didnt-read-1-scaled.png"
     }
   ],
   "highlight": "這期的共同訊號是：AI SDLC 的競爭重點已經轉到評測與驗證的基礎設施。Uber 評測 skill，Grab 用歷史 MR 回放評估上下文，Airbnb 用每任務成本選模型，AWS 用歷史事故回放評測 on-call agent。BOBA 的數據也顯示，沒有外部驗證，agent 串起來的工作有一半會壞掉。對團隊來說，下一步值得投資的是一套「可回放、可比對」的評測方法，把隔離環境和流量比對同時當成 agent 的驗證工具和評測平台。"

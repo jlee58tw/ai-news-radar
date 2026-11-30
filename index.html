@@ -1,71 +1,78 @@
 <!DOCTYPE html>
-<html lang="zh-Hant-TW">
+<html lang="zh-Hant">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>AI SDLC 日報</title>
-  <meta name="description" content="每日整理領先團隊在 AI 軟體開發生命週期的做法與可借鏡之處。">
+  <meta name="description" content="平日整理的 AI 軟體開發生命週期動態：測試、審查、評估與工程實踐。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%238c3d2b'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='14' font-family='Georgia,serif' fill='%23f6f1e8'%3E日%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/app.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">跳到內容</a>
-  <header class="site-header">
-    <div class="inner">
-      <div class="brand">
-        <p class="eyebrow">Grok Bot 整理</p>
-        <h1>AI SDLC 日報</h1>
-        <p class="tagline">領先團隊怎麼把代理放進開發流程，以及我們可以學什麼。</p>
-      </div>
-      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="切換深色或淺色模式">
-        <span class="theme-icon" aria-hidden="true"></span>
-        <span class="theme-label">外觀</span>
+  <a class="skip-link" href="#main">跳到主要內容</a>
+  <div class="backdrop" id="backdrop" hidden></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button type="button" class="menu-btn" id="menu-btn" aria-controls="rail-left" aria-expanded="false" aria-label="開啟選單">
+        <span class="menu-icon" aria-hidden="true"></span>
       </button>
+      <a class="brand" href="#/" id="brand">
+        <span class="brand-mark" aria-hidden="true">日</span>
+        <span class="brand-text">
+          <span class="brand-name">AI SDLC 日報</span>
+          <span class="brand-tagline">工程實踐裡的 AI 動態</span>
+        </span>
+      </a>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="切換外觀">外觀</button>
     </div>
   </header>
 
-  <main id="main" class="inner">
-    <section class="toolbar" aria-label="日報篩選">
-      <div class="date-nav">
-        <button type="button" id="prev-date" class="nav-btn" aria-label="較舊的一天">‹</button>
-        <label class="date-field">
-          <span class="sr-only">選擇日期</span>
-          <input type="date" id="date-picker">
+  <div class="shell">
+    <aside class="rail rail-left" id="rail-left" aria-label="瀏覽與搜尋">
+      <form class="search-form" id="search-form" role="search">
+        <label class="search-field">
+          <span class="sr-only">搜尋所有日報</span>
+          <input type="search" id="search" placeholder="搜尋標題、摘要、來源或標籤" autocomplete="off">
         </label>
-        <button type="button" id="next-date" class="nav-btn" aria-label="較新的一天">›</button>
-      </div>
-      <label class="search-field">
-        <span class="sr-only">搜尋標題、摘要或標籤</span>
-        <input type="search" id="search" placeholder="搜尋標題、摘要、來源或標籤" autocomplete="off">
-      </label>
-    </section>
+      </form>
 
-    <div id="status" class="status" hidden></div>
-
-    <article id="digest" hidden>
-      <header class="digest-header">
-        <p class="digest-kicker" id="digest-kicker"></p>
-        <h2 id="digest-title"></h2>
-        <p class="digest-meta" id="digest-meta"></p>
-        <p class="digest-note" id="digest-note" hidden></p>
-      </header>
-
-      <section class="highlight" aria-labelledby="highlight-heading">
-        <h3 id="highlight-heading">今日重點</h3>
-        <p id="highlight-body"></p>
+      <section class="rail-block" aria-labelledby="issues-heading">
+        <h2 class="rail-heading" id="issues-heading">日報</h2>
+        <div id="issue-list"></div>
       </section>
 
-      <div class="tag-row" id="tag-filters" hidden>
-        <p class="tag-label">依公司或主題篩選</p>
-        <div class="chips" id="chips"></div>
-      </div>
+      <section class="rail-block" aria-labelledby="topics-heading">
+        <h2 class="rail-heading" id="topics-heading">主題</h2>
+        <ul class="rail-list" id="topic-list"></ul>
+      </section>
 
-      <ol class="items" id="items"></ol>
-      <p class="empty-filter" id="empty-filter" hidden>沒有符合目前搜尋或篩選的條目。</p>
-    </article>
-  </main>
+      <section class="rail-block" aria-labelledby="companies-heading">
+        <h2 class="rail-heading" id="companies-heading">公司</h2>
+        <ul class="rail-list" id="company-list"></ul>
+      </section>
 
-  <footer class="site-footer inner">
+      <section class="rail-block" aria-labelledby="saved-heading">
+        <h2 class="rail-heading" id="saved-heading">
+          <a class="rail-heading-link" id="saved-link" href="#saved">⭐ 收藏</a>
+        </h2>
+        <p class="rail-count" id="saved-count"></p>
+        <ul class="rail-list" id="saved-list"></ul>
+      </section>
+    </aside>
+
+    <main class="main" id="main" tabindex="-1">
+      <div id="status" class="status">正在載入日報…</div>
+      <div id="view" hidden></div>
+    </main>
+
+    <aside class="rail rail-right" id="rail-right" aria-label="本期導讀">
+      <div id="right-panel"></div>
+    </aside>
+  </div>
+
+  <footer class="site-footer">
     <p>內容由每日排程產出，資料來源為公開文章與官方公告。本站為靜態頁面，不追蹤訪客。</p>
     <p><a href="https://github.com/jlee58tw/ai-news-radar">原始碼與資料</a></p>
   </footer>
