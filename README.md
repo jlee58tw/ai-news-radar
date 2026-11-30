@@ -15,8 +15,8 @@ data/index.json            # 已發布日期清單（由新到舊）
 data/YYYY-MM-DD.json       # 當日日報
 schema/digest.schema.json  # 日報 JSON 契約
 scripts/validate.py        # 驗證資料與索引
-scripts/publish.sh         # 每日發佈：開 PR 並啟用自動合併
-.github/workflows/         # 驗證、Pages 發佈、自動合併、缺稿檢查
+scripts/publish.sh         # 每日發佈：以 deploy key 推送 digest 分支
+.github/workflows/         # 驗證、開 PR、自動合併、Pages 發佈、缺稿檢查
 ```
 
 每份日報包含標題、可選備註、1 到 10 則條目（目標 10 則），以及「今日重點」。每則有原文連結、來源、發布日期、摘要、可借鏡，與 tags（公司或主題，例如 `testing`、`sandbox`、`review`、`eval`）。
@@ -24,13 +24,15 @@ scripts/publish.sh         # 每日發佈：開 PR 並啟用自動合併
 ## 每日怎麼進到網站上
 
 1. Grok Bot 產出符合 schema 的 `YYYY-MM-DD.json`。
-2. 執行 `scripts/publish.sh path/to/YYYY-MM-DD.json`。
-3. 腳本把檔案複製到 `data/`、更新 `data/index.json`、跑驗證，再建立（或更新）分支 `digest/YYYY-MM-DD` 並開啟 PR。
-4. `Validate` 工作流程在 PR 與 `main` 上檢查 schema、索引是否一致，以及最近 14 天有沒有重複網址。
-5. 通過後，`digest/*` 的 PR 會自動 squash 合併進 `main`。
-6. `Deploy GitHub Pages` 工作流程把 `index.html`、`assets/`、`data/` 發佈到 GitHub Pages。
+2. 在已設定好 repo deploy key 的環境執行 `scripts/publish.sh path/to/YYYY-MM-DD.json`。
+3. 腳本只做本機工作：把檔案複製到 `data/`、更新 `data/index.json`、跑驗證，再以 SSH（`git@github-ai-news-radar:jlee58tw/ai-news-radar.git`）推送分支 `digest/YYYY-MM-DD`。此步驟不使用 `gh` 或 GitHub API token。
+4. 推送分支會觸發兩個 Actions：`Validate` 在該 commit 上跑驗證（結果會掛在 head SHA 上，滿足 `main` 規則集要求的 `validate` 檢查）；`Automerge digest PRs` 若尚無 PR 就開啟，並執行 `gh pr merge --auto --squash`。
+5. `validate` 通過後，PR 會自動 squash 合併進 `main`。
+6. `Deploy GitHub Pages` 把 `index.html`、`assets/`、`data/` 發佈到 GitHub Pages。若合併是由 `GITHUB_TOKEN` 完成、因而沒有自動觸發 Pages，開 PR 的工作流程會改以 `workflow_dispatch` 補發佈。
 
-同一天重跑是安全的：會覆蓋當天的 JSON、更新同一條分支與 PR。
+同一天重跑是安全的：會覆蓋當天的 JSON，並以 `--force-with-lease` 更新同一條分支；已開啟的 PR 會跟著更新。
+
+本機發佈只需對這個 repo 有寫入權限的 deploy key（SSH 設定見下方），不需要登入 `gh`。
 
 ## 本機指令
 
@@ -46,10 +48,20 @@ python3 scripts/validate.py
 python3 scripts/validate.py --check-links
 ```
 
-發佈某一天的日報（需已安裝並登入 [GitHub CLI](https://cli.github.com/)）：
+發佈某一天的日報（需已設定 SSH host `github-ai-news-radar` 與這個 repo 的 deploy key）：
 
 ```bash
 scripts/publish.sh /path/to/2026-12-01.json
+```
+
+SSH 設定示例（`IdentityFile` 指向僅限此 repo、具寫入權限的 deploy key）：
+
+```
+Host github-ai-news-radar
+  HostName github.com
+  User git
+  IdentityFile ~/.ssh/ai-news-radar-deploy
+  IdentitiesOnly yes
 ```
 
 本機預覽網站時，請用靜態伺服器開啟專案根目錄，例如：
@@ -64,12 +76,12 @@ python3 -m http.server 8080
 
 | 工作流程 | 時機 | 作用 |
 | --- | --- | --- |
-| `Validate` | PR、推送到 `main` | 跑 `scripts/validate.py` |
-| `Deploy GitHub Pages` | 推送到 `main` | 發佈靜態網站 |
-| `Automerge digest PRs` | `digest/*` 的 PR | `gh pr merge --auto --squash` |
+| `Validate` | PR、推送到 `main` 或 `digest/**` | 跑 `scripts/validate.py`，檢查結果掛在該 SHA 上 |
+| `Automerge digest PRs` | 推送到 `digest/**` | 開啟 PR（若尚無）並 `gh pr merge --auto --squash` |
+| `Deploy GitHub Pages` | 推送到 `main`，或必要時 `workflow_dispatch` | 發佈靜態網站 |
 | `Missing digest check` | 平日 10:30（台北時間） | 若 `main` 沒有當天的 JSON，開啟或留言「缺稿：YYYY-MM-DD」議題 |
 
-`main` 設有規則集，PR 必須通過 `validate` 檢查才能合併；管理者仍可直接推送到 `main`。
+`main` 設有規則集，PR 必須通過 `validate` 檢查才能合併；管理者仍可直接推送到 `main`。因為 Actions 用 `GITHUB_TOKEN` 開出的 PR 不會再觸發 `pull_request` 工作流程，驗證改在推送 `digest/**` 時對同一個 head SHA 執行。
 
 ## 網站操作
 

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# 將一份日報 JSON 發佈成 PR：複製到 data/、更新索引、驗證、推送 digest/YYYY-MM-DD 並開啟自動合併。
-# 同一天重跑是安全的：會覆蓋同檔、更新同一分支與 PR。
+# 將一份日報 JSON 推到 digest/YYYY-MM-DD。不使用 gh 或 GitHub API token。
+# 開 PR 與自動合併由 repo 的 GitHub Actions 在收到此分支推送後處理。
+# 同一天重跑是安全的：會覆蓋同檔，並以 --force-with-lease 更新同一分支。
 set -euo pipefail
 
 usage() {
@@ -16,14 +17,12 @@ SRC=$1
 ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 cd "$ROOT"
 
-if ! command -v gh >/dev/null 2>&1; then
-  echo "需要安裝 GitHub CLI（gh）" >&2
-  exit 1
-fi
 if ! command -v python3 >/dev/null 2>&1; then
   echo "需要 python3" >&2
   exit 1
 fi
+
+REMOTE_URL="git@github-ai-news-radar:jlee58tw/ai-news-radar.git"
 
 # 先把來源讀成絕對路徑，避免之後切換目錄或分支。
 SRC=$(cd "$(dirname "$SRC")" && pwd)/$(basename "$SRC")
@@ -44,8 +43,15 @@ PY
 DEST="data/${DATE}.json"
 BRANCH="digest/${DATE}"
 
+if git remote get-url deploy >/dev/null 2>&1; then
+  git remote set-url deploy "${REMOTE_URL}"
+else
+  git remote add deploy "${REMOTE_URL}"
+fi
+
+git fetch deploy main
 git checkout main
-git pull --ff-only origin main
+git merge --ff-only deploy/main
 
 python3 - "$SRC" "$DEST" << 'PY'
 import json, sys
@@ -74,7 +80,6 @@ PY
 
 python3 scripts/validate.py
 
-# 以 main 為基底重建當日分支，內容以這次資料為準。
 if git show-ref --verify --quiet "refs/heads/${BRANCH}"; then
   git branch -D "${BRANCH}"
 fi
@@ -87,25 +92,12 @@ else
   git commit -m "digest: ${DATE}"
 fi
 
-# 若遠端已有同名分支，用 --force-with-lease 對齊此次內容（同一天重跑）。
-git push --force-with-lease -u origin "${BRANCH}"
-
-PR_URL=$(gh pr list --head "${BRANCH}" --base main --state open --json url --jq '.[0].url // empty')
-if [[ -z "${PR_URL}" ]]; then
-  PR_URL=$(gh pr create --base main --head "${BRANCH}" \
-    --title "digest: ${DATE}" \
-    --body "每日 AI SDLC 日報（${DATE}）。
-
-驗證通過後將自動 squash 合併，並由 GitHub Pages 工作流程發佈。")
-  echo "已開啟 PR：${PR_URL}"
+if git ls-remote --exit-code --heads deploy "${BRANCH}" >/dev/null; then
+  git fetch deploy "refs/heads/${BRANCH}:refs/remotes/deploy/${BRANCH}"
+  git push --force-with-lease="refs/heads/${BRANCH}:refs/remotes/deploy/${BRANCH}" \
+    deploy "HEAD:refs/heads/${BRANCH}"
 else
-  echo "已有開放中的 PR：${PR_URL}"
+  git push deploy "HEAD:refs/heads/${BRANCH}"
 fi
 
-if gh pr merge --auto --squash "${PR_URL}"; then
-  echo "已啟用自動合併（squash）。"
-else
-  echo "警告：無法啟用自動合併。請確認 repo 已開啟 Allow auto-merge，且 Validate 檢查會被設為必要條件。" >&2
-fi
-
-echo "完成：${DATE} → ${PR_URL}"
+echo "已推送 ${BRANCH} 到 deploy（SSH）。PR 與自動合併由 GitHub Actions 處理。"

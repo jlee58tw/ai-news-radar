@@ -1,24 +1,59 @@
 name: Automerge digest PRs
 
 on:
-  pull_request:
-    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches:
+      - "digest/**"
 
 permissions:
   contents: write
   pull-requests: write
+  actions: write
+  checks: read
 
 jobs:
-  automerge:
-    name: automerge
-    if: >
-      github.event.pull_request.base.ref == 'main' &&
-      startsWith(github.event.pull_request.head.ref, 'digest/') &&
-      github.event.pull_request.draft == false
+  open-and-automerge:
+    name: open-and-automerge
     runs-on: ubuntu-latest
     steps:
-      - name: Enable auto-merge (squash)
+      - name: Open PR and enable auto-merge
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PR_URL: ${{ github.event.pull_request.html_url }}
-        run: gh pr merge --auto --squash "$PR_URL"
+          GH_REPO: ${{ github.repository }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          DATE="${BRANCH#digest/}"
+          BODY=$(printf '每日 AI SDLC 日報（%s）。\n\n驗證通過後將自動 squash 合併，並由 GitHub Pages 工作流程發佈。' "${DATE}")
+          PR_URL=$(gh pr list --head "${BRANCH}" --base main --state open --json url --jq '.[0].url // empty')
+          if [[ -z "${PR_URL}" ]]; then
+            PR_URL=$(gh pr create --base main --head "${BRANCH}" --title "digest: ${DATE}" --body "${BODY}")
+            echo "已開啟 PR：${PR_URL}"
+          else
+            echo "已有開放中的 PR：${PR_URL}"
+          fi
+          gh pr merge --auto --squash "${PR_URL}"
+          echo "已啟用自動合併（squash）。"
+          for i in $(seq 1 36); do
+            STATE=$(gh pr view "${PR_URL}" --json state --jq .state)
+            if [[ "${STATE}" == "MERGED" ]]; then
+              echo "PR 已合併。"
+              break
+            fi
+            sleep 5
+          done
+          STATE=$(gh pr view "${PR_URL}" --json state --jq .state)
+          if [[ "${STATE}" != "MERGED" ]]; then
+            echo "等待合併逾時，目前狀態：${STATE}" >&2
+            gh pr checks "${PR_URL}" || true
+            exit 1
+          fi
+          MERGE_SHA=$(gh pr view "${PR_URL}" --json mergeCommit --jq .mergeCommit.oid)
+          echo "merge sha=${MERGE_SHA}"
+          sleep 8
+          if gh run list --workflow "Deploy GitHub Pages" --branch main --limit 15 --json headSha --jq '.[].headSha' | grep -qx "${MERGE_SHA}"; then
+            echo "Pages 已由推送到 main 觸發。"
+          else
+            echo "Pages 未因合併自動觸發，改以 workflow_dispatch 發佈。"
+            gh workflow run "Deploy GitHub Pages" --ref main
+          fi
