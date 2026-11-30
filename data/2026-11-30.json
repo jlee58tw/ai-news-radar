@@ -1,0 +1,141 @@
+{
+  "date": "2026-11-30",
+  "generated_at": "2026-11-30T08:30:00+08:00",
+  "title": "AI SDLC 每日動態｜2026/11/30（一）",
+  "note": "美國感恩節週末，11/27 到 11/29 幾乎沒有像樣的新發布，所以這期放寬到 11/18 到 11/23 之間、之前還沒報過的重要文章。",
+  "items": [
+    {
+      "title": "How Uber Evals 1 Million Agent Skill Invocations a Month（Uber Engineering，2026/11/23）",
+      "url": "https://www.uber.com/us/en/blog/optimizing-ubers-agent-skills/",
+      "source": "Uber Engineering",
+      "published": "2026-11-23",
+      "summary": "Uber 內部的 skill 市集一年內從 1 個長到 5,000 多個，agent 每月呼叫 skill 超過 100 萬次。他們的做法有三個：固定不變的步驟改用腳本跑（Code Mode），不讓 LLM 逐一呼叫工具；用便宜模型的 subagent 處理查詢；agent 透過常駐的 log-papercut skill 自動回報卡關或 bug，回報會送回 skill 的負責人。評測組合建議是約 5% golden case、80% 真實 prompt 依軌跡評分、15% 由作者評判。",
+      "takeaway": "把 staging 隔離相關的固定操作（建環境、導流、比對）包成 skill，內部用腳本執行。再加一個 papercut 回報機制，持續找出 agent 在流程中卡住的地方。",
+      "tags": [
+        "Uber",
+        "eval",
+        "skills"
+      ]
+    },
+    {
+      "title": "Replaying merged changes: how we test whether a knowledge base makes coding agents better（Grab Engineering，2026/11/23）",
+      "url": "https://engineering.grab.com/replaying-merged-changes-knowledge-base-coding-agents-better",
+      "source": "Grab Engineering",
+      "published": "2026-11-23",
+      "summary": "Grab 拿 50 個已合併的 MR 當標準答案，讓 5 套 agent 在有、沒有服務知識庫兩種情況下重做規劃再評分。結果是加上知識庫後，每一套都贏過「沒有知識庫的最強模型」，包括便宜和上一代的模型。效果最大的是流程文件、影響範圍圖和線上實際設定值。",
+      "takeaway": "「用 git 歷史回放已合併的變更」是零成本的評測集，可以拿來量化我們給 agent 的上下文（例如服務相依圖、staging 設定說明）到底有沒有用。",
+      "tags": [
+        "Grab",
+        "eval",
+        "knowledge-base"
+      ]
+    },
+    {
+      "title": "How Meta Uses AI Agents to Scale ML Innovations Across Ads Ranking Models（Engineering at Meta，2026/11/18）",
+      "url": "https://engineering.fb.com/2026/11/18/ml-applications/ai-agents-to-scale-ml-innovations-across-ads-ranking-models/",
+      "source": "Engineering at Meta",
+      "published": "2026-11-18",
+      "summary": "Meta 讓 agent 把已驗證有效的建模技巧移植到大量廣告排序模型上。自 2026 年 3 月起，agent 負責了超過 60% 的移植工作。Meta 估計工程產能提升 3 倍，部分組合的訓練算力中位數降為四分之一，年底前預估省下超過 4,500 萬美元。agent 的成果和工程師的走同一套離線與線上評估標準，人只在規劃和優先順序的決策點把關。",
+      "takeaway": "「agent 的產出和人走同一道驗收關卡」是推廣 agent 最容易被接受的方式。我們可以讓 agent 的變更和人工變更走同一套 staging 驗證流程。",
+      "tags": [
+        "Meta",
+        "eval",
+        "agents"
+      ]
+    },
+    {
+      "title": "How Airbnb uses cost per task to operate coding agents on Amazon Bedrock（AWS ML Blog，2026/11/18）",
+      "url": "https://aws.amazon.com/blogs/machine-learning/how-airbnb-uses-cost-per-task-to-operate-coding-agents-on-amazon-bedrock/",
+      "source": "AWS",
+      "published": "2026-11-18",
+      "summary": "Airbnb 每週有數千人使用內部 agent 工具 AirChat。他們用 7 組固定的真實任務評測每個模型和推理強度，同時記錄品質分數和每個任務的成本。新模型上線後，會再用正式環境的用量和花費回頭驗證。有一次換成分數更高、每任務成本約六分之一的新模型，重度使用族群在該模型上的花費降到約七分之一。",
+      "takeaway": "選模型時看「每任務成本」而不是單價，上線後再用正式環境數據回頭驗證。這套方法可以直接用在我們 agent 的模型預設值和推理強度上限。",
+      "tags": [
+        "Airbnb",
+        "AWS",
+        "eval",
+        "cost"
+      ]
+    },
+    {
+      "title": "How we built a software factory that builds itself（CircleCI，2026/11/19）",
+      "url": "https://circleci.com/blog/chunk-factory/",
+      "source": "CircleCI",
+      "published": "2026-11-19",
+      "summary": "CircleCI 的 Chunk factory 讓多個 agent 圍繞一份核准過的計畫協作，自動處理審查回饋、修 CI 失敗和合併。現在相關 repo 每週合併的 PR 是今年夏天的將近 8 倍，變更從開出到合併的時間從約一天縮到一小時內。文章附有可參考的架構和元件。",
+      "takeaway": "瓶頸在「寫完到合併」之間。先讓計畫核准，再讓 agent 自動回應回饋、從失敗中恢復，跟我們想讓 agent 在隔離環境自行驗證、修正的方向一致。",
+      "tags": [
+        "CircleCI",
+        "review",
+        "CI"
+      ]
+    },
+    {
+      "title": "Lessons from building Sashiko, an agentic code review system（Google Cloud Blog，2026/11/18）",
+      "url": "https://cloud.google.com/blog/products/application-development/lessons-from-building-sashiko-an-agentic-code-review-system",
+      "source": "Google Cloud",
+      "published": "2026-11-18",
+      "summary": "Google 為 Linux kernel 開源了以 Gemini 驅動的 agent 式 code review 系統 Sashiko。導入前（6.2 到 6.19），平均 3.4% 的合併 commit 需要在 60 天內補修。導入後，Linux 7.1 降到 2.8%，7.2 降到 2.2%。Google 自己也強調這不能全歸功給 Sashiko。系統核心是驗證管線、社群維護的領域指南，以及從歷史問題和修正挖出來的基準測試。",
+      "takeaway": "用「60 天內需補修比例」這類事後指標衡量 AI 審查的效果，比主觀滿意度可靠。我們的 code review agent 也可以追蹤這個數字。",
+      "tags": [
+        "Google",
+        "review",
+        "eval"
+      ]
+    },
+    {
+      "title": "This Month in AWS DevOps Agent: November 2026（AWS Cloud Operations Blog，2026/11/20）",
+      "url": "https://aws.amazon.com/blogs/mt/this-month-in-aws-devops-agent-november-2026/",
+      "source": "AWS",
+      "published": "2026-11-20",
+      "summary": "AWS DevOps Agent 新增 Replay：可以拿過去的事故，用新的設定、skill 或整合重跑調查，再比較評分、找到根因的時間和使用的工具。Replay 不執行任何會改動系統的操作。另外新增自動 Review，從範圍、證據、完整性等五個面向評估調查品質。同時也支援從 Kiro、Claude Code 等 MCP 客戶端對話，還有沙箱內執行腳本。",
+      "takeaway": "「拿歷史事故回放、測試 agent 設定變更，而且不做任何改動」，概念上就是 incident 版的 shadow testing。可以參考它來設計我們 on-call agent 的評測方式。",
+      "tags": [
+        "AWS",
+        "eval",
+        "incident",
+        "shadow-testing"
+      ]
+    },
+    {
+      "title": "Built on Broken Assumptions (BOBA): Why Coding Agents Cannot Be Left Alone（arXiv / Amazon，2026/11）",
+      "url": "https://arxiv.org/abs/2611.02207",
+      "source": "arXiv / Amazon",
+      "published": "2026-11-01",
+      "summary": "研究用 280 條、每條 20 個連續需求的任務鏈測試 10 個 coding agent。單獨做時完成率平均 95%，串成鏈只剩 51%。原因是 agent 自己的測試通過就宣告完成，漏掉的錯誤會讓後續需求的失敗率約翻倍。請 agent 判斷實作對不對，正確率只有 53%。但只要外部說一聲「這是錯的」並修一輪，完成率就能升到 59%。",
+      "takeaway": "這是「agent 必須有外部驗證」最直接的數據。隔離環境中的真實流量比對，正好能提供 agent 自己測不出來的那句「這是錯的」。",
+      "tags": [
+        "Amazon",
+        "eval",
+        "testing"
+      ]
+    },
+    {
+      "title": "Diffs Are Cheap, Show Me the Trajectory（arXiv / Microsoft、GitHub，2026/11）",
+      "url": "https://arxiv.org/abs/2611.31316",
+      "source": "arXiv / Microsoft",
+      "published": "2026-11-23",
+      "summary": "研究測試讓審查 agent 除了看 diff，也看寫程式 agent 的執行軌跡（中間決策、失敗嘗試、驗證證據）。直接給完整軌跡，平均召回率只從 23.03% 小升到 25.87%，而且 6 種設定中只有 4 種有改善。改用整理過的四種軌跡呈現方式，召回率都比只看 diff 高 4.05 到 7.32 個百分點，但會花更多 token 和時間。",
+      "takeaway": "agent 的 PR 可以附上整理過的驗證紀錄（跑了哪些測試、staging 比對結果），而不是整份 log 或只給 diff，讓審查者和審查 agent 更容易抓到問題。",
+      "tags": [
+        "Microsoft",
+        "GitHub",
+        "review",
+        "eval"
+      ]
+    },
+    {
+      "title": "How do you trust AI code you didn't read?（LeadDev AI Code Review Report 2026，2026/11/18）",
+      "url": "https://leaddev.com/technical-direction/how-do-you-trust-ai-code-you-didnt-read",
+      "source": "LeadDev",
+      "published": "2026-11-18",
+      "summary": "LeadDev 調查了 377 位工程師和主管。一半的人說導入 AI 後每人 PR 數至少增加 25%；45% 認為 code review 量能是最大的交付瓶頸；只有 26% 說自己完全看懂所審的 AI 程式碼。68% 表示審查者開 PR 前不一定知道哪些變更需要細看。有足夠上下文判斷影響範圍的團隊，40% 回報審查變快，整體平均是 25%。",
+      "takeaway": "對 PR 自動標示風險等級和影響範圍（例如動到哪些下游服務、staging 測試結果如何），把審查者的注意力集中在真正需要細看的變更上。",
+      "tags": [
+        "LeadDev",
+        "review"
+      ]
+    }
+  ],
+  "highlight": "這期的共同訊號是：AI SDLC 的競爭重點已經轉到評測與驗證的基礎設施。Uber 評測 skill，Grab 用歷史 MR 回放評估上下文，Airbnb 用每任務成本選模型，AWS 用歷史事故回放評測 on-call agent。BOBA 的數據也顯示，沒有外部驗證，agent 串起來的工作有一半會壞掉。對團隊來說，下一步值得投資的是一套「可回放、可比對」的評測方法，把隔離環境和流量比對同時當成 agent 的驗證工具和評測平台。"
+}

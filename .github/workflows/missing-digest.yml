@@ -1,0 +1,42 @@
+name: Missing digest check
+
+on:
+  schedule:
+    # 10:30 Asia/Taipei on weekdays (no DST) = 02:30 UTC Mon–Fri
+    - cron: "30 2 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    name: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Open or comment on a missing-digest issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          DATE=$(TZ=Asia/Taipei date +%F)
+          TITLE="缺稿：${DATE}"
+          if [[ -f "data/${DATE}.json" ]]; then
+            echo "Found data/${DATE}.json"
+            exit 0
+          fi
+          echo "Missing data/${DATE}.json"
+          EXISTING=$(gh issue list --state open --search "in:title ${TITLE}" --json number,title --jq ".[] | select(.title==\"${TITLE}\") | .number" | head -n 1)
+          BODY="截止 $(TZ=Asia/Taipei date '+%Y-%m-%d %H:%M')（Asia/Taipei）仍未在 \`main\` 找到 \`data/${DATE}.json\`。
+
+請補跑每日日報流程（\`scripts/publish.sh\`），或確認當日排程是否失敗。"
+          if [[ -n "${EXISTING}" ]]; then
+            gh issue comment "${EXISTING}" --body "${BODY}"
+            echo "Commented on issue #${EXISTING}"
+          else
+            gh issue create --title "${TITLE}" --body "${BODY}"
+          fi

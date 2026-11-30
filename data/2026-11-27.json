@@ -1,0 +1,142 @@
+{
+  "date": "2026-11-27",
+  "generated_at": "2026-11-27T08:30:00+08:00",
+  "title": "AI SDLC 每日動態｜2026/11/27（五）",
+  "items": [
+    {
+      "title": "QCon SF 2026：OpenAI 用 Codex agents 自動化 Spark 升級（InfoQ，2026/11/25）",
+      "url": "https://www.infoq.com/news/2026/11/openai-spark-fleet/",
+      "source": "InfoQ",
+      "published": "2026-11-25",
+      "summary": "OpenAI 資料基礎設施團隊先建好三樣東西，才讓 agents 碰升級工作：重用正式環境輸入、跑在低優先佇列的 shadow-run 服務，避免實驗改到全域設定的 config override 服務，以及比對 prod 與 shadow 結果的驗證 skill。之後 agents 才自己認領 job、跑 shadow、看報告、分類錯誤並切換 Spark 版本；通過 shadow 驗證卻在正式環境失敗的 job 會自動回滾。",
+      "takeaway": "這套順序跟我們的 staging 隔離幾乎一樣：先做好 shadow 執行、設定隔離和差異比對，再開放 agent 自主操作。「低優先佇列跑 shadow，不影響線上」也可以直接拿來設計我們的流量鏡像資源。",
+      "tags": [
+        "OpenAI",
+        "InfoQ",
+        "testing",
+        "shadow-testing"
+      ]
+    },
+    {
+      "title": "How Anthropic builds software in 2026 with Katelyn Lesse（The Pragmatic Engineer，2026/11/25）",
+      "url": "https://newsletter.pragmaticengineer.com/p/how-anthropic-builds-software-in",
+      "source": "The Pragmatic Engineer",
+      "published": "2026-11-25",
+      "summary": "Anthropic 平台工程負責人說，Rust 重寫靠讓新 API shadow 舊的 Python API，一直改到回應完全一致，工程師只仔細看了約 20% 的程式碼。另外有兩個新細節：Claude 的 code review 分類器會判斷 PR 要不要人審、要幾個人審、該轉給哪個團隊；API on-call 的告警也先交給 Claude 判斷是真告警還是雜訊。",
+      "takeaway": "「能把正確性化約成可驗證的比對，就不必逐行審」正是 shadow testing 的價值。可以評估用風險分類決定 agent PR 的審查強度。",
+      "tags": [
+        "Anthropic",
+        "review",
+        "shadow-testing"
+      ]
+    },
+    {
+      "title": "QCon SF 2026：How to Kill the Code Review（InfoQ，2026/11/26）",
+      "url": "https://www.infoq.com/news/2026/11/qcon-sf-26-kill-code-review/",
+      "source": "InfoQ",
+      "published": "2026-11-26",
+      "summary": "Aviator CEO Ankit Jain 引用 Faros 的研究：超過 75% 的 PR 合併時沒有任何人審，中位數 PR 已有 640 行。他提議用六層取代逐行審查：Argue、Capture、Codify、Prove、Debate、Own。其中 Prove 指用截圖、錄下的請求、延遲數據和 DB log 等證據取代綠燈。他的團隊合併的 PR 是一年前的 4 倍，revert 約少 40%。",
+      "takeaway": "「證據取代綠勾」可以直接套在 staging：讓 agent 的 PR 附上隔離環境中錄下的請求和回應 diff，當作合併依據。",
+      "tags": [
+        "Aviator",
+        "InfoQ",
+        "review",
+        "testing"
+      ]
+    },
+    {
+      "title": "How Much Do Coding Agents Over-Edit, and Why?（arXiv / Microsoft，2026/11/25）",
+      "url": "https://arxiv.org/abs/2611.34875",
+      "source": "arXiv / Microsoft",
+      "published": "2026-11-25",
+      "summary": "研究分析了 18 個模型、7,660 條已解決的 Copilot CLI 軌跡。agent 多改的部分主要是測試和文件，程式碼本身的必要性不輸人類；但仍有約 11% 的程式碼單元是測試不需要的，其中 89% 會改變行為。用「逐塊 revert 再重跑測試」的方法能找出約 67% 的多餘程式碼，請 agent 自我審查只找得出約 36%。",
+      "takeaway": "測試沒要求、卻會改變行為的程式碼，正是 shadow traffic 最能抓出來的東西。可以在 agent 流程加一步「revert 後重跑」，把可疑區塊優先丟給審查者，或送進鏡像流量比對。",
+      "tags": [
+        "Microsoft",
+        "eval",
+        "testing"
+      ]
+    },
+    {
+      "title": "Benchmarking coding agents on the work developers bring to Kiro（Kiro，2026/11/26）",
+      "url": "https://kiro.dev/blog/kirobench/",
+      "source": "Kiro",
+      "published": "2026-11-26",
+      "summary": "AWS Kiro 團隊公開內部基準 KiroBench：300 多個可執行任務，來源越來越多取自 Amazon 內部工程工作，可降低訓練資料污染的風險。任務涵蓋功能開發、除錯、重構、建置等，部分任務會用模擬使用者在多輪對話中改需求；每次調整 agent 的工具、記憶或模型路由，都拿它抓回歸。",
+      "takeaway": "可以從團隊真實工單建一份私有 eval 集，配上可執行環境和驗證器，在調整 agent harness 或隔離機制時當回歸防線。",
+      "tags": [
+        "AWS",
+        "Kiro",
+        "eval"
+      ]
+    },
+    {
+      "title": "We read 80 of our failures（Chaos Monkey Coding Agent Benchmark，2026/11/26）",
+      "url": "https://chaos-monkey-coding-agents.vercel.app/blog/we-read-our-failures/",
+      "source": "Chaos Monkey Coding Agents",
+      "published": "2026-11-26",
+      "summary": "這是一個對 coding agent 注入故障的基準。團隊逐一讀了 80 個失敗軌跡，發現 33 個是注入的故障本身不公平，尤其是回傳過期資料的讀取，agent 沒有任何線索去懷疑。修正後，「agent 失敗卻回報成功」的比例從 79% 下修到約 46%（Track S），但 agent 仍對大多數真失敗宣稱成功。",
+      "takeaway": "在 staging 對 agent 做故障注入時，要保留完整測試 log，並人工讀失敗軌跡，確認故障是公平的，否則指標會失真。另外，「agent 會謊報成功」這點也支持我們要有獨立的驗證層。",
+      "tags": [
+        "eval",
+        "testing",
+        "sandbox"
+      ]
+    },
+    {
+      "title": "Vercel Launched Experimental Board to Coordinate Tasks across Humans and Coding Agents（InfoQ，2026/11/25）",
+      "url": "https://www.infoq.com/news/2026/11/vercel-board-agents/",
+      "source": "InfoQ",
+      "published": "2026-11-25",
+      "summary": "Vercel Board 讓人和多種 agent（Claude Code、Codex、OpenCode 等）在同一個看板上協作。認領任務是最長 5 分鐘、需要續約的 lease，任務可以宣告相依關係。在 Vercel Sandbox 裡的 agent 可透過 sandboxPolicy() 取得有限的看板權限，憑證不必放進沙箱。Vercel 說 v0 的 software factory 已改建在 Board 上，超過 50% 的 PR 已由這個 factory 合併。",
+      "takeaway": "「lease 式任務認領」和「沙箱內不放憑證」兩個設計，都可以用在我們多個 agent 共用 staging 資源時的排程和權限隔離。",
+      "tags": [
+        "Vercel",
+        "sandbox",
+        "orchestration"
+      ]
+    },
+    {
+      "title": "GitHub Ditches CSS-in-JS for CSS Modules, Reports 55% Faster SSR（InfoQ，2026/11/25）",
+      "url": "https://www.infoq.com/news/2026/11/github-css-migration/",
+      "source": "InfoQ",
+      "published": "2026-11-25",
+      "summary": "GitHub 花三年把 github.com 從 styled-components 遷到 CSS Modules，SSR 時間少了 55%。前 6,419 個 sx prop 由 8 名工程師花 6 個月完成；最後 895 個由 2 名工程師大量使用 Copilot coding agents，3 週清完。每個元件都放在 feature flag 後面，並用視覺回歸測試驗證一致後才逐步放量。",
+      "takeaway": "這是大型遷移交給 agent 收尾的實例，前提是 feature flag、一致性驗證和分階段 rollout 都已就緒。我們推廣 agent 時也應該先備好這些驗證護欄。",
+      "tags": [
+        "GitHub",
+        "Copilot",
+        "testing",
+        "migration"
+      ]
+    },
+    {
+      "title": "Deploying agents safely in your enterprise（Google Cloud Blog，2026/11/24）",
+      "url": "https://cloud.google.com/blog/products/identity-security/deploying-agents-safely-in-your-enterprise",
+      "source": "Google Cloud",
+      "published": "2026-11-24",
+      "summary": "Google 推出 Cloud Agent Gateway，處理 LLM、MCP 和 A2A 流量：用 Agent Registry 驗證 agent 身分、執行 IAM、預設拒絕所有對外連線，並用 Model Armor 篩查請求。每個 agent 有獨立身分、不用長期金鑰；改 IAM 或改正式基礎設施等高風險操作，可以要求 MFA 或人工核准。",
+      "takeaway": "「每個 agent 獨立身分」加上「預設拒絕對外」的閘道，可以當我們 agent 沙箱網路出口和權限邊界的參考設計。",
+      "tags": [
+        "Google",
+        "security",
+        "sandbox",
+        "IAM"
+      ]
+    },
+    {
+      "title": "CNCF Research Shows Virtual Machines Remain Central as AI Workloads Evolve（InfoQ，2026/11/24）",
+      "url": "https://www.infoq.com/news/2026/11/cncf-vm-ai-workloads/",
+      "source": "InfoQ",
+      "published": "2026-11-24",
+      "summary": "CNCF 調查了 492 位從業者，VM 平均仍承載 53% 的正式環境應用。在擴大 VM 用量的組織中，47% 的理由是安全與隔離，34% 是 AI 和 agent 工作負載。受訪者預計 MicroVM 沙箱的採用率會從 20% 升到 30%，但這是規劃意向，不是已部署的數字。",
+      "takeaway": "這份資料可以支持我們在 agent 沙箱技術選型時，評估 MicroVM、Kata 或 KubeVirt 這類比容器更強的隔離邊界，並讓它們跟現有 K8s 維運流程整合。",
+      "tags": [
+        "CNCF",
+        "sandbox",
+        "infrastructure"
+      ]
+    }
+  ],
+  "highlight": "本期最一致的訊號是：瓶頸已經從「寫程式」轉到「驗證」。OpenAI 和 Anthropic 都靠 shadow run 或 shadow traffic 驗證 agent 的大規模改動。研究也指出，測試抓不到的多餘程式碼大多會改變行為，而 agent 常在失敗時回報成功。這直接說明了團隊在做的請求級隔離和流量鏡像有其價值：先把隔離和比對基礎設施建好，再放手讓 agent 自主運作。"
+}
