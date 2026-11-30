@@ -813,3 +813,183 @@ body.drawer-open .menu-icon::after {
     width: calc(100% - 1.5rem);
   }
 }
+
+.prompt-page {
+  max-width: 46rem;
+  margin-right: auto;
+}
+
+.prompt-note {
+  margin: 0.85rem 0 1.4rem;
+  padding: 0.75rem 0.9rem;
+  background: var(--accent-soft);
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.prompt-note a {
+  color: var(--accent);
+}
+
+.edit-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+  margin: 0 0 1.6rem;
+  padding: 0;
+  list-style: none;
+}
+
+.edit-links a {
+  color: var(--accent);
+  font-size: 0.9rem;
+}
+
+.prompt-section {
+  margin: 0 0 1.9rem;
+}
+
+.prompt-section > h2 {
+  margin: 0 0 0.7rem;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+}
+
+.rule-list {
+  margin: 0;
+  padding-left: 1.15rem;
+}
+
+.rule-list li {
+  margin: 0.3rem 0;
+  line-height: 1.7;
+}
+
+.topic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14.5rem, 1fr));
+  gap: 0.75rem;
+}
+
+.topic-card {
+  padding: 0.8rem 0.9rem 0.95rem;
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.topic-card h3 {
+  margin: 0 0 0.2rem;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.topic-card .topic-en {
+  margin: 0 0 0.4rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.topic-card p {
+  margin: 0 0 0.5rem;
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: var(--thumb-bg);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.company-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.company-chip {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 0.55rem;
+  background: var(--bg-raised);
+  font-size: 0.92rem;
+}
+
+.company-chip.is-featured {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+  background: var(--accent-soft);
+}
+
+.company-chip .co-name {
+  font-weight: 650;
+}
+
+.company-chip .co-note {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.md-body h1,
+.md-body h2,
+.md-body h3 {
+  font-family: var(--font-serif);
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.md-body h2 {
+  margin: 1.4rem 0 0.55rem;
+  font-size: 1.2rem;
+}
+
+.md-body p,
+.md-body li {
+  line-height: 1.8;
+}
+
+.md-body p {
+  margin: 0 0 0.85rem;
+}
+
+.md-body ul,
+.md-body ol {
+  margin: 0 0 0.85rem;
+  padding-left: 1.2rem;
+}
+
+.md-body a {
+  color: var(--accent);
+}
+
+.md-body code {
+  font-size: 0.88em;
+  padding: 0.05em 0.3em;
+  border-radius: 0.25rem;
+  background: var(--thumb-bg);
+}
+
+.prompt-source {
+  margin-top: 0.4rem;
+  padding: 1rem 1.1rem;
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow-x: auto;
+}
