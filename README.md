@@ -1,6 +1,6 @@
 # AI SDLC 日報
 
-把 Grok Bot 平日整理的 [AI SDLC 每日動態](https://jlee58tw.github.io/ai-news-radar/) 發佈成靜態網頁，方便回看、搜尋與依公司或主題篩選。
+把 Grok Bot 平日整理的 [AI SDLC 每日動態](https://jlee58tw.github.io/ai-news-radar/) 發佈成靜態網頁，方便回看、搜尋，並依公司或主題瀏覽。版面採三欄閱讀式設計：左側可搜尋全部日報、依月份展開日期，並列出主題、公司與本機收藏；中欄是當期內容或跨日清單；寬螢幕右側提供本期目錄與前後期連結。
 
 日報內容只來自 Grok Bot 的每日排程，不從 RSS 自動抓稿。網站本身沒有編譯步驟：`index.html` 用相對路徑讀取 `data/` 裡的 JSON。
 
@@ -19,14 +19,14 @@ scripts/publish.sh         # 每日發佈：以 deploy key 推送 digest 分支
 .github/workflows/         # 驗證、開 PR、自動合併、Pages 發佈、缺稿檢查
 ```
 
-每份日報包含標題、可選備註、1 到 10 則條目（目標 10 則），以及「今日重點」。每則有原文連結、來源、發布日期、摘要、可借鏡，與 tags（公司或主題，例如 `testing`、`sandbox`、`review`、`eval`）。
+每份日報包含標題、可選備註、1 到 10 則條目（目標 10 則），以及「今日重點」。每則有原文連結、來源、發布日期、摘要、可借鏡，與 tags（公司或主題，例如 `testing`、`sandbox`、`review`、`eval`）。條目可選填 `image`（https 預覽圖，通常取自原文 og:image）；網站在沒有預覽圖時會依標籤產生一致的 SVG 封面。深層連結支援 `#YYYY-MM-DD`、`#tag/名稱`、`#company/Uber`、`#week/YYYY-Www` 與 `#saved`。
 
 ## 每日怎麼進到網站上
 
 1. Grok Bot 產出符合 schema 的 `YYYY-MM-DD.json`。
 2. 在已設定好 repo deploy key 的環境執行 `scripts/publish.sh path/to/YYYY-MM-DD.json`。
 3. 腳本只做本機工作：把檔案複製到 `data/`、更新 `data/index.json`、跑驗證，再以 SSH（`git@github-ai-news-radar:jlee58tw/ai-news-radar.git`）推送分支 `digest/YYYY-MM-DD`。此步驟不使用 `gh` 或 GitHub API token。
-4. 推送分支會觸發兩個 Actions：`Validate` 在該 commit 上跑驗證（結果會掛在 head SHA 上，滿足 `main` 規則集要求的 `validate` 檢查）；`Automerge digest PRs` 若尚無 PR 就開啟，並執行 `gh pr merge --auto --squash`。
+4. 推送分支會觸發兩個 Actions：`Validate` 在該 commit 上跑驗證（結果會掛在 head SHA 上，滿足 `main` 規則集要求的 `validate` 檢查）；`Automerge digest and site PRs` 若尚無 PR 就開啟，等 `validate` 通過後再 `gh pr merge --squash`。
 5. `validate` 通過後，PR 會自動 squash 合併進 `main`。
 6. `Deploy GitHub Pages` 把 `index.html`、`assets/`、`data/` 發佈到 GitHub Pages。若合併是由 `GITHUB_TOKEN` 完成、因而沒有自動觸發 Pages，開 PR 的工作流程會改以 `workflow_dispatch` 補發佈。
 
@@ -76,8 +76,8 @@ python3 -m http.server 8080
 
 | 工作流程 | 時機 | 作用 |
 | --- | --- | --- |
-| `Validate` | PR、推送到 `main` 或 `digest/**` | 跑 `scripts/validate.py`，檢查結果掛在該 SHA 上 |
-| `Automerge digest PRs` | 推送到 `digest/**` | 開啟 PR（若尚無）並 `gh pr merge --auto --squash` |
+| `Validate` | PR、推送到 `main`、`digest/**` 或 `site/**` | 跑 `scripts/validate.py`，檢查結果掛在該 SHA 上 |
+| `Automerge digest and site PRs` | 推送到 `digest/**` 或 `site/**` | 開啟 PR（若尚無），等 `validate` 通過後 `gh pr merge --squash` |
 | `Deploy GitHub Pages` | 推送到 `main`，或必要時 `workflow_dispatch` | 發佈靜態網站 |
 | `Missing digest check` | 平日 10:30（台北時間） | 若 `main` 沒有當天的 JSON，開啟或留言「缺稿：YYYY-MM-DD」議題 |
 

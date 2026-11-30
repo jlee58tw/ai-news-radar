@@ -6,6 +6,7 @@ on:
     branches:
       - main
       - "digest/**"
+      - "site/**"
   workflow_dispatch:
 
 jobs:

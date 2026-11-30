@@ -70,7 +70,7 @@ def validate_item(item: Any, where: str, report: Report) -> str | None:
     if not isinstance(item, dict):
         report.error(f"{where} 必須是物件")
         return None
-    extra = set(item) - {"title", "url", "source", "published", "summary", "takeaway", "tags"}
+    extra = set(item) - {"title", "url", "source", "published", "summary", "takeaway", "tags", "image"}
     if extra:
         report.error(f"{where} 含有不允許的欄位：{', '.join(sorted(extra))}")
     for key in ("title", "url", "source", "published", "summary", "takeaway"):
@@ -89,6 +89,10 @@ def validate_item(item: Any, where: str, report: Report) -> str | None:
         for i, tag in enumerate(tags):
             if not isinstance(tag, str) or not tag.strip():
                 report.error(f"{where}.tags[{i}] 必須是非空字串")
+    if "image" in item:
+        image = item["image"]
+        if not isinstance(image, str) or not HTTPS_RE.match(image) or not image.strip():
+            report.error(f"{where}.image 必須是 https:// 開頭的字串：{image!r}")
     return url if isinstance(url, str) else None
 
 

@@ -1,246 +1,719 @@
 (() => {
-  const DATA = "data";
-  const THEME_KEY = "ai-sdlc-theme";
+  "use strict";
 
-  const $ = (id) => document.getElementById(id);
-  const statusEl = $("status");
-  const digestEl = $("digest");
-  const picker = $("date-picker");
-  const searchEl = $("search");
-  const chipsEl = $("chips");
-  const itemsEl = $("items");
-  const emptyFilterEl = $("empty-filter");
-  const prevBtn = $("prev-date");
-  const nextBtn = $("next-date");
-  const themeBtn = $("theme-toggle");
+  const INDEX_URL = "data/index.json";
+  const THEME_KEY = "ai-sdlc-theme";
+  const BOOKMARK_KEY = "ai-sdlc-bookmarks";
+  const TOPIC_TAGS = new Set([
+    "testing",
+    "shadow-testing",
+    "migration",
+    "SDLC",
+    "eval",
+    "sandbox",
+    "security",
+    "MCP",
+    "tooling",
+    "review",
+    "billing",
+    "PR",
+    "orchestration",
+    "infrastructure",
+    "skills",
+    "knowledge-base",
+    "agents",
+    "cost",
+    "CI",
+    "incident",
+    "IAM",
+  ]);
+  const WEEKDAYS = ["日", "一", "二", "三", "四", "五", "六"];
+
+  const els = {
+    status: document.getElementById("status"),
+    view: document.getElementById("view"),
+    issueList: document.getElementById("issue-list"),
+    topicList: document.getElementById("topic-list"),
+    companyList: document.getElementById("company-list"),
+    savedList: document.getElementById("saved-list"),
+    savedCount: document.getElementById("saved-count"),
+    savedLink: document.getElementById("saved-link"),
+    search: document.getElementById("search"),
+    searchForm: document.getElementById("search-form"),
+    right: document.getElementById("right-panel"),
+    railLeft: document.getElementById("rail-left"),
+    menuBtn: document.getElementById("menu-btn"),
+    backdrop: document.getElementById("backdrop"),
+    themeToggle: document.getElementById("theme-toggle"),
+  };
 
   const state = {
     dates: [],
-    current: null,
-    digest: null,
+    digests: {},
+    items: [],
+    bookmarks: loadBookmarks(),
+    monthOpen: {},
     query: "",
-    tags: new Set(),
   };
 
-  function showStatus(message, isError = false) {
-    statusEl.hidden = !message;
-    statusEl.textContent = message || "";
-    statusEl.style.color = isError ? "var(--accent)" : "var(--muted)";
-    digestEl.hidden = Boolean(message);
+  function loadBookmarks() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(BOOKMARK_KEY) || "[]");
+      if (!Array.isArray(raw)) return [];
+      return raw.filter((b) => b && typeof b.date === "string" && typeof b.url === "string");
+    } catch {
+      return [];
+    }
   }
 
-  function preferredTheme() {
-    const saved = localStorage.getItem(THEME_KEY);
-    if (saved === "light" || saved === "dark") return saved;
-    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  function saveBookmarks() {
+    localStorage.setItem(BOOKMARK_KEY, JSON.stringify(state.bookmarks));
+  }
+
+  function bookmarkKey(date, url) {
+    return `${date}::${url}`;
+  }
+
+  function isBookmarked(date, url) {
+    const key = bookmarkKey(date, url);
+    return state.bookmarks.some((b) => bookmarkKey(b.date, b.url) === key);
+  }
+
+  function toggleBookmark(date, url) {
+    if (isBookmarked(date, url)) {
+      state.bookmarks = state.bookmarks.filter((b) => bookmarkKey(b.date, b.url) !== bookmarkKey(date, url));
+    } else {
+      state.bookmarks = [{ date, url }, ...state.bookmarks];
+    }
+    saveBookmarks();
+    const route = parseHash();
+    if (route.type === "saved") {
+      render();
+      return;
+    }
+    renderSidebar();
+    const on = isBookmarked(date, url);
+    document.querySelectorAll(".star").forEach((btn) => {
+      if (btn.dataset.date !== date || btn.dataset.url !== url) return;
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      btn.setAttribute("aria-label", on ? "取消收藏" : "加入收藏");
+      btn.textContent = on ? "★" : "☆";
+    });
   }
 
   function applyTheme(theme) {
-    document.documentElement.dataset.theme = theme;
-    const next = theme === "dark" ? "淺色" : "深色";
-    themeBtn.setAttribute("aria-label", `切換成${next}模式`);
-    themeBtn.querySelector(".theme-label").textContent = theme === "dark" ? "深色" : "淺色";
+    const next = theme === "dark" ? "dark" : "light";
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem(THEME_KEY, next);
+    els.themeToggle.textContent = next === "dark" ? "淺色" : "深色";
+    els.themeToggle.setAttribute("aria-label", next === "dark" ? "切換為淺色外觀" : "切換為深色外觀");
   }
 
-  function formatTaipei(iso) {
-    const date = new Date(iso);
-    if (Number.isNaN(date.getTime())) return iso;
-    return new Intl.DateTimeFormat("zh-Hant-TW", {
-      timeZone: "Asia/Taipei",
-      year: "numeric",
-      month: "numeric",
-      day: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-      hour12: false,
-    }).format(date) + "（Asia/Taipei）";
-  }
-
-  function formatDay(ymd) {
-    const [y, m, d] = ymd.split("-").map(Number);
-    const weekday = new Intl.DateTimeFormat("zh-Hant-TW", {
-      timeZone: "Asia/Taipei",
-      weekday: "short",
-    }).format(new Date(Date.UTC(y, m - 1, d, 0, 0, 0)));
-    return `${Number(y)} 年 ${Number(m)} 月 ${Number(d)} 日（${weekday}）`;
+  function initTheme() {
+    const stored = localStorage.getItem(THEME_KEY);
+    if (stored === "dark" || stored === "light") {
+      applyTheme(stored);
+      return;
+    }
+    applyTheme(window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
   }
 
   function escapeHtml(value) {
     return String(value)
-      .replaceAll("&", "&amp;")
-      .replaceAll("<", "&lt;")
-      .replaceAll(">", "&gt;")
-      .replaceAll('"', "&quot;");
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
   }
 
-  function uniqueTags(items) {
-    const seen = new Set();
-    const list = [];
-    for (const item of items) {
-      for (const tag of item.tags || []) {
-        if (!seen.has(tag)) {
-          seen.add(tag);
-          list.push(tag);
-        }
-      }
-    }
-    return list;
+  function formatDateLong(iso) {
+    const [y, m, d] = iso.split("-").map(Number);
+    const date = new Date(Date.UTC(y, m - 1, d));
+    const dow = WEEKDAYS[date.getUTCDay()];
+    return `${y}年${m}月${d}日（${dow}）`;
   }
 
-  function matches(item) {
-    if (state.tags.size) {
-      const tags = new Set(item.tags || []);
-      for (const tag of state.tags) {
-        if (!tags.has(tag)) return false;
-      }
+  function formatDateShort(iso) {
+    const [, m, d] = iso.split("-").map(Number);
+    return `${m}月${d}日`;
+  }
+
+  function setRight(html) {
+    els.right.innerHTML = html || "";
+    document.querySelector(".shell").classList.toggle("has-right", Boolean(html && html.trim()));
+  }
+
+  function weekdayOf(iso) {
+    const [y, m, d] = iso.split("-").map(Number);
+    return WEEKDAYS[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
+  }
+
+  function monthKey(iso) {
+    return iso.slice(0, 7);
+  }
+
+  function formatMonth(key) {
+    const [y, m] = key.split("-").map(Number);
+    return `${y}年${m}月`;
+  }
+
+  function isoWeekParts(iso) {
+    const [y, m, d] = iso.split("-").map(Number);
+    const date = new Date(Date.UTC(y, m - 1, d));
+    const dayNum = date.getUTCDay() || 7;
+    date.setUTCDate(date.getUTCDate() + 4 - dayNum);
+    const weekYear = date.getUTCFullYear();
+    const yearStart = new Date(Date.UTC(weekYear, 0, 1));
+    const week = Math.ceil(((date - yearStart) / 86400000 + 1) / 7);
+    return { weekYear, week };
+  }
+
+  function isoWeekId(iso) {
+    const { weekYear, week } = isoWeekParts(iso);
+    return `${weekYear}-W${String(week).padStart(2, "0")}`;
+  }
+
+  function mondayOfIsoWeek(weekYear, week) {
+    const jan4 = new Date(Date.UTC(weekYear, 0, 4));
+    const day = jan4.getUTCDay() || 7;
+    const monday = new Date(jan4);
+    monday.setUTCDate(jan4.getUTCDate() - (day - 1) + (week - 1) * 7);
+    return monday;
+  }
+
+  function formatIso(date) {
+    return date.toISOString().slice(0, 10);
+  }
+
+  function weekRangeLabel(weekId) {
+    const match = /^(\d{4})-W(\d{2})$/.exec(weekId);
+    if (!match) return weekId;
+    const year = Number(match[1]);
+    const week = Number(match[2]);
+    const start = mondayOfIsoWeek(year, week);
+    const end = new Date(start);
+    end.setUTCDate(start.getUTCDate() + 6);
+    return `${year} 年第 ${week} 週 · ${formatDateShort(formatIso(start))}–${formatDateShort(formatIso(end))}`;
+  }
+
+  function isTopicTag(tag) {
+    return TOPIC_TAGS.has(tag);
+  }
+
+  function hashHue(text) {
+    let h = 2166136261;
+    for (const ch of text) {
+      h ^= ch.charCodeAt(0);
+      h = Math.imul(h, 16777619);
     }
-    const q = state.query.trim().toLowerCase();
-    if (!q) return true;
-    const hay = [item.title, item.source, item.summary, item.takeaway, ...(item.tags || [])]
-      .join("\n")
+    return Math.abs(h) % 360;
+  }
+
+  function initials(source) {
+    const skip = new Set(["the", "at", "of", "and", "a", "an", "/"]);
+    const words = String(source)
+      .split(/[\s/]+/)
+      .filter((w) => w && !skip.has(w.toLowerCase()));
+    if (!words.length) return String(source).slice(0, 2).toUpperCase();
+    if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
+    return (words[0][0] + words[1][0]).toUpperCase();
+  }
+
+  function fallbackSvg(item) {
+    const key = (item.tags && item.tags[0]) || item.source || "AI";
+    const hue = hashHue(key);
+    const bg = `hsl(${hue} 32% 32%)`;
+    const fg = "hsl(36 40% 95%)";
+    const monogram = escapeHtml(initials(item.source || key));
+    const label = escapeHtml(String(key).slice(0, 14));
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
+      <rect width="160" height="160" fill="${bg}"/>
+      <circle cx="126" cy="-8" r="58" fill="rgba(255,255,255,0.08)"/>
+      <circle cx="12" cy="150" r="46" fill="rgba(0,0,0,0.12)"/>
+      <text x="80" y="86" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="600" fill="${fg}">${monogram}</text>
+      <text x="80" y="132" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="${fg}" fill-opacity="0.82">${label}</text>
+    </svg>`;
+    return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+  }
+
+  function itemId(item) {
+    return `item-${item.issueDate}-${simpleHash(item.url)}`;
+  }
+
+  function simpleHash(text) {
+    let h = 0;
+    for (const ch of text) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+    return h.toString(36);
+  }
+
+  function parseHash() {
+    const raw = (location.hash || "").replace(/^#\/?/, "");
+    if (!raw) return { type: "issue", value: null };
+    let decoded = raw;
+    try {
+      decoded = decodeURIComponent(raw);
+    } catch {
+      decoded = raw;
+    }
+    if (/^\d{4}-\d{2}-\d{2}$/.test(decoded)) return { type: "issue", value: decoded };
+    const tag = /^tag\/(.+)$/.exec(decoded);
+    if (tag) return { type: "tag", value: tag[1] };
+    const company = /^company\/(.+)$/.exec(decoded);
+    if (company) return { type: "company", value: company[1] };
+    const week = /^week\/(\d{4}-W\d{2})$/.exec(decoded);
+    if (week) return { type: "week", value: week[1] };
+    if (decoded === "saved") return { type: "saved", value: "saved" };
+    const query = /^q\/(.+)$/.exec(decoded);
+    if (query) return { type: "search", value: query[1] };
+    return { type: "issue", value: null };
+  }
+
+  function setHash(path) {
+    const next = `#${path}`;
+    if (location.hash === next || (path === "" && (location.hash === "" || location.hash === "#"))) return;
+    location.hash = next;
+  }
+
+  function closeDrawer() {
+    document.body.classList.remove("drawer-open");
+    els.backdrop.hidden = true;
+    els.menuBtn.setAttribute("aria-expanded", "false");
+    els.menuBtn.setAttribute("aria-label", "開啟選單");
+  }
+
+  function openDrawer() {
+    document.body.classList.add("drawer-open");
+    els.backdrop.hidden = false;
+    els.menuBtn.setAttribute("aria-expanded", "true");
+    els.menuBtn.setAttribute("aria-label", "關閉選單");
+    els.search.focus();
+  }
+
+  function matchesQuery(item, query) {
+    if (!query) return true;
+    const hay = [item.title, item.summary, item.takeaway, item.source, item.issueDate, ...(item.tags || [])]
+      .join(" ")
       .toLowerCase();
-    return hay.includes(q);
+    return query
+      .toLowerCase()
+      .split(/\s+/)
+      .filter(Boolean)
+      .every((token) => hay.includes(token));
   }
 
-  function renderChips() {
-    const tags = uniqueTags(state.digest.items);
-    chipsEl.innerHTML = "";
-    $("tag-filters").hidden = tags.length === 0;
-    for (const tag of tags) {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "chip";
-      btn.textContent = tag;
-      btn.setAttribute("aria-pressed", state.tags.has(tag) ? "true" : "false");
-      btn.addEventListener("click", () => {
-        if (state.tags.has(tag)) state.tags.delete(tag);
-        else state.tags.add(tag);
-        renderItems();
-        renderChips();
-      });
-      chipsEl.appendChild(btn);
+  function counts() {
+    const topics = new Map();
+    const companies = new Map();
+    for (const item of state.items) {
+      for (const tag of item.tags || []) {
+        const map = isTopicTag(tag) ? topics : companies;
+        map.set(tag, (map.get(tag) || 0) + 1);
+      }
     }
+    const sortCount = (map) =>
+      [...map.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "zh-Hant"));
+    return { topics: sortCount(topics), companies: sortCount(companies) };
   }
 
-  function renderItems() {
-    const visible = state.digest.items.filter(matches);
-    itemsEl.innerHTML = visible.map((item) => {
-      const tags = (item.tags || [])
-        .map((tag) => `<li>${escapeHtml(tag)}</li>`)
-        .join("");
-      return `<li class="item">
-        <h3><a href="${escapeHtml(item.url)}" rel="noopener noreferrer">${escapeHtml(item.title)}</a></h3>
-        <p class="item-meta"><span>${escapeHtml(item.source)}</span><span>${escapeHtml(item.published)}</span></p>
-        <p class="summary">${escapeHtml(item.summary)}</p>
-        <p class="takeaway"><strong>可借鏡</strong>${escapeHtml(item.takeaway)}</p>
-        ${tags ? `<ul class="item-tags">${tags}</ul>` : ""}
-      </li>`;
-    }).join("");
-    emptyFilterEl.hidden = visible.length !== 0;
+  function renderRailLinks(entries, type, activeValue) {
+    if (!entries.length) return `<p class="rail-count">尚無資料</p>`;
+    return entries
+      .map(([name, count]) => {
+        const href = `#${type}/${encodeURIComponent(name)}`;
+        const active = activeValue === name ? " is-active" : "";
+        const current = activeValue === name ? ' aria-current="page"' : "";
+        return `<li><a class="rail-link${active}" href="${href}"${current}><span>${escapeHtml(name)}</span><span class="count">${count}</span></a></li>`;
+      })
+      .join("");
   }
 
-  function renderDigest() {
-    const d = state.digest;
-    $("digest-kicker").textContent = formatDay(d.date);
-    $("digest-title").textContent = d.title;
-    $("digest-meta").textContent = `共 ${d.items.length} 則 · 產生於 ${formatTaipei(d.generated_at)}`;
-    const note = $("digest-note");
-    if (d.note) {
-      note.hidden = false;
-      note.textContent = d.note;
+  function renderSidebar() {
+    const route = parseHash();
+    const { topics, companies } = counts();
+    const months = new Map();
+    for (const date of state.dates) {
+      const key = monthKey(date);
+      if (!months.has(key)) months.set(key, []);
+      months.get(key).push(date);
+    }
+
+    const currentDate = route.type === "issue" ? route.value || state.dates[0] : null;
+    if (currentDate && state.monthOpen[monthKey(currentDate)] === undefined) {
+      state.monthOpen[monthKey(currentDate)] = true;
+    }
+    if (!Object.keys(state.monthOpen).length && state.dates[0]) {
+      state.monthOpen[monthKey(state.dates[0])] = true;
+    }
+
+    els.issueList.innerHTML = [...months.entries()]
+      .map(([key, dates]) => {
+        const open = state.monthOpen[key] !== false;
+        const items = dates
+          .map((date) => {
+            const active = currentDate === date ? " is-active" : "";
+            const current = currentDate === date ? ' aria-current="page"' : "";
+            return `<li><a class="issue-link${active}" href="#${date}"${current}><span>${formatDateShort(date)}</span><span class="dow">週${weekdayOf(date)}</span></a></li>`;
+          })
+          .join("");
+        return `<div class="month-group">
+          <button type="button" class="month-toggle" data-month="${key}" aria-expanded="${open ? "true" : "false"}">
+            <span>${formatMonth(key)}</span>
+            <span class="chevron" aria-hidden="true">▾</span>
+          </button>
+          <ul class="issue-dates">${items}</ul>
+        </div>`;
+      })
+      .join("");
+
+    const activeTag = route.type === "tag" ? route.value : null;
+    const activeCompany = route.type === "company" ? route.value : null;
+    els.topicList.innerHTML = renderRailLinks(topics, "tag", activeTag);
+    els.companyList.innerHTML = renderRailLinks(companies, "company", activeCompany);
+
+    els.savedLink.classList.toggle("is-active", route.type === "saved");
+    els.savedLink.toggleAttribute("aria-current", route.type === "saved");
+    if (route.type === "saved") els.savedLink.setAttribute("aria-current", "page");
+    else els.savedLink.removeAttribute("aria-current");
+    els.savedCount.textContent = state.bookmarks.length ? `${state.bookmarks.length} 則` : "尚未收藏";
+
+    const savedItems = state.bookmarks
+      .map((b) => state.items.find((it) => it.issueDate === b.date && it.url === b.url))
+      .filter(Boolean)
+      .slice(0, 8);
+    els.savedList.innerHTML = savedItems
+      .map((item) => {
+        return `<li><a class="rail-link" href="#${item.issueDate}"><span>${escapeHtml(item.title)}</span></a></li>`;
+      })
+      .join("");
+  }
+
+  function thumbHtml(item) {
+    const fallback = fallbackSvg(item);
+    const src = item.image ? escapeHtml(item.image) : fallback;
+    return `<div class="card-thumb">
+      <img src="${src}" alt="" loading="lazy" decoding="async" data-fallback="${escapeHtml(fallback)}">
+    </div>`;
+  }
+
+  function tagsHtml(item) {
+    return (item.tags || [])
+      .map((tag) => {
+        const type = isTopicTag(tag) ? "tag" : "company";
+        return `<a href="#${type}/${encodeURIComponent(tag)}">${escapeHtml(tag)}</a>`;
+      })
+      .join(" · ");
+  }
+
+  function starHtml(item) {
+    const on = isBookmarked(item.issueDate, item.url);
+    return `<button type="button" class="star" data-date="${escapeHtml(item.issueDate)}" data-url="${escapeHtml(item.url)}" aria-pressed="${on ? "true" : "false"}" aria-label="${on ? "取消收藏" : "加入收藏"}">${on ? "★" : "☆"}</button>`;
+  }
+
+  function renderCard(item, opts = {}) {
+    const showIssue = opts.showIssue;
+    const issueLink = showIssue
+      ? `<a class="issue-chip" href="#${item.issueDate}">${formatDateLong(item.issueDate)}</a>`
+      : "";
+    return `<article class="card" id="${itemId(item)}">
+      ${thumbHtml(item)}
+      <div class="card-body">
+        <div class="card-top">
+          <h3 class="card-title"><a href="${escapeHtml(item.url)}" target="_blank" rel="noopener">${escapeHtml(item.title)}</a></h3>
+          ${starHtml(item)}
+        </div>
+        <p class="card-meta">${escapeHtml(item.source)} · ${formatDateShort(item.published)}${item.tags && item.tags.length ? " · " + tagsHtml(item) : ""}</p>
+        ${issueLink}
+        <p class="card-summary">${escapeHtml(item.summary)}</p>
+        <div class="takeaway">
+          <p class="takeaway-label">可借鏡</p>
+          <p>${escapeHtml(item.takeaway)}</p>
+        </div>
+      </div>
+    </article>`;
+  }
+
+  function renderIssue(date) {
+    const digest = state.digests[date];
+    if (!digest) {
+      els.view.innerHTML = `<div class="reading"><p class="empty-note">找不到 ${escapeHtml(date)} 的日報。</p></div>`;
+      setRight("");
+      return;
+    }
+    const idx = state.dates.indexOf(date);
+    const newer = idx > 0 ? state.dates[idx - 1] : null;
+    const older = idx >= 0 && idx < state.dates.length - 1 ? state.dates[idx + 1] : null;
+    const weekId = isoWeekId(date);
+    const items = (digest.items || []).map((item, i) => ({
+      ...item,
+      issueDate: digest.date,
+      issueTitle: digest.title,
+      _index: i + 1,
+    }));
+
+    els.view.innerHTML = `<article class="reading">
+      <p class="page-kicker">每日動態</p>
+      <h1 class="page-title">${escapeHtml(digest.title)}</h1>
+      <p class="page-meta">${formatDateLong(digest.date)} · ${items.length} 則</p>
+      ${digest.note ? `<p class="page-note">${escapeHtml(digest.note)}</p>` : ""}
+      <a class="week-link" href="#week/${weekId}">查看本週綜覽（${weekId}）</a>
+      <section class="highlight" aria-labelledby="highlight-heading">
+        <h2 id="highlight-heading">今日重點</h2>
+        <p>${escapeHtml(digest.highlight)}</p>
+      </section>
+      <div class="item-list">
+        ${items.map((item) => renderCard(item)).join("")}
+      </div>
+    </article>`;
+
+    const tagCounts = new Map();
+    for (const item of items) {
+      for (const tag of item.tags || []) tagCounts.set(tag, (tagCounts.get(tag) || 0) + 1);
+    }
+    const hot = [...tagCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 8);
+    const toc = items
+      .map((item) => {
+        return `<li><a href="#${date}" data-scroll="${itemId(item)}"><span class="toc-index">${String(item._index).padStart(2, "0")}</span>${escapeHtml(item.title)}</a></li>`;
+      })
+      .join("");
+    const nav = `${newer ? `<a href="#${newer}"><span class="dir">較新一期</span>${formatDateLong(newer)}</a>` : ""}
+      ${older ? `<a href="#${older}"><span class="dir">較舊一期</span>${formatDateLong(older)}</a>` : ""}`;
+    setRight(`
+      <section class="rail-block">
+        <h2 class="rail-heading">本期目錄</h2>
+        <ol class="toc-list">${toc}</ol>
+      </section>
+      <section class="rail-block">
+        <h2 class="rail-heading">本期熱門</h2>
+        <ul class="hot-list">${hot
+          .map(([tag, n]) => {
+            const type = isTopicTag(tag) ? "tag" : "company";
+            return `<li><a href="#${type}/${encodeURIComponent(tag)}">${escapeHtml(tag)}（${n}）</a></li>`;
+          })
+          .join("")}</ul>
+      </section>
+      <section class="rail-block">
+        <h2 class="rail-heading">前後期</h2>
+        <div class="nextprev">${nav}</div>
+      </section>`);
+  }
+
+  function renderCollection(title, kicker, items, emptyText) {
+    setRight("");
+    if (!items.length) {
+      els.view.innerHTML = `<div class="reading">
+        <p class="page-kicker">${escapeHtml(kicker)}</p>
+        <h1 class="page-title">${escapeHtml(title)}</h1>
+        <p class="empty-note">${escapeHtml(emptyText)}</p>
+      </div>`;
+      return;
+    }
+    const dates = new Set(items.map((it) => it.issueDate));
+    els.view.innerHTML = `<div class="reading">
+      <p class="page-kicker">${escapeHtml(kicker)}</p>
+      <h1 class="page-title">${escapeHtml(title)}</h1>
+      <p class="page-meta">共 ${items.length} 則，跨 ${dates.size} 期</p>
+      <div class="item-list">
+        ${items.map((item) => renderCard(item, { showIssue: true })).join("")}
+      </div>
+    </div>`;
+  }
+
+  function renderWeek(weekId) {
+    const items = state.items.filter((it) => isoWeekId(it.issueDate) === weekId);
+    setRight("");
+    if (!items.length) {
+      els.view.innerHTML = `<div class="reading">
+        <p class="page-kicker">每週綜覽</p>
+        <h1 class="page-title">${escapeHtml(weekRangeLabel(weekId))}</h1>
+        <p class="empty-note">這個星期還沒有日報。</p>
+      </div>`;
+      return;
+    }
+    const byTag = new Map();
+    for (const item of items) {
+      const tags = item.tags && item.tags.length ? item.tags : ["未分類"];
+      for (const tag of tags) {
+        if (!byTag.has(tag)) byTag.set(tag, []);
+        byTag.get(tag).push(item);
+      }
+    }
+    const groups = [...byTag.entries()].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0], "zh-Hant"));
+    const match = /^(\d{4})-W(\d{2})$/.exec(weekId);
+    const weekTitle = match ? `${match[1]} 年第 ${Number(match[2])} 週` : weekId;
+    const range = weekRangeLabel(weekId);
+    const rangeDates = range.includes(" · ") ? range.split(" · ").slice(1).join(" · ") : range;
+    els.view.innerHTML = `<div class="reading">
+      <p class="page-kicker">每週綜覽</p>
+      <h1 class="page-title">${escapeHtml(weekTitle)}</h1>
+      <p class="page-meta">${escapeHtml(rangeDates)} · 共 ${items.length} 則</p>
+      ${groups
+        .map(([tag, group]) => {
+          const type = tag !== "未分類" && isTopicTag(tag) ? "tag" : "company";
+          const href = tag === "未分類" ? "#" : `#${type}/${encodeURIComponent(tag)}`;
+          return `<section class="group-block">
+            <h2 class="group-title"><a href="${href}">${escapeHtml(tag)}</a> · ${group.length}</h2>
+            <div class="item-list">${group.map((item) => renderCard(item, { showIssue: true })).join("")}</div>
+          </section>`;
+        })
+        .join("")}
+    </div>`;
+  }
+
+  function render() {
+    const route = parseHash();
+    els.status.hidden = true;
+    els.view.hidden = false;
+
+    if (route.type === "search") {
+      const query = route.value || "";
+      if (els.search.value !== query) els.search.value = query;
+      state.query = query;
+      const items = state.items.filter((it) => matchesQuery(it, query));
+      renderCollection(`搜尋「${query}」`, "全站搜尋", items, `沒有符合「${query}」的條目。`);
+    } else if (route.type === "tag") {
+      if (els.search.value) els.search.value = "";
+      const items = state.items.filter((it) => (it.tags || []).includes(route.value));
+      renderCollection(route.value, "主題", items, `還沒有標為「${route.value}」的條目。`);
+    } else if (route.type === "company") {
+      if (els.search.value) els.search.value = "";
+      const items = state.items.filter((it) => (it.tags || []).includes(route.value));
+      renderCollection(route.value, "公司", items, `還沒有與「${route.value}」相關的條目。`);
+    } else if (route.type === "week") {
+      if (els.search.value) els.search.value = "";
+      renderWeek(route.value);
+    } else if (route.type === "saved") {
+      if (els.search.value) els.search.value = "";
+      const items = state.bookmarks
+        .map((b) => state.items.find((it) => it.issueDate === b.date && it.url === b.url))
+        .filter(Boolean);
+      renderCollection("收藏", "我的清單", items, "尚未收藏任何條目。點條目旁的星號即可加入。");
     } else {
-      note.hidden = true;
-      note.textContent = "";
-    }
-    $("highlight-body").textContent = d.highlight;
-    renderChips();
-    renderItems();
-    digestEl.hidden = false;
-    document.title = d.title;
-  }
-
-  function updateNav() {
-    const dates = state.dates;
-    const i = dates.indexOf(state.current);
-    // dates are newest-first
-    nextBtn.disabled = i <= 0;
-    prevBtn.disabled = i < 0 || i >= dates.length - 1;
-    picker.min = dates[dates.length - 1] || "";
-    picker.max = dates[0] || "";
-    picker.value = state.current || "";
-    const allowed = new Set(dates);
-    picker.oninput = () => {
-      if (allowed.has(picker.value)) {
-        loadDate(picker.value, true);
+      if (els.search.value && route.type === "issue") els.search.value = "";
+      const date = route.value && state.digests[route.value] ? route.value : state.dates[0];
+      if (route.value && !state.digests[route.value] && state.dates[0]) {
+        els.view.innerHTML = `<div class="reading"><p class="empty-note">找不到 ${escapeHtml(route.value)} 的日報。</p></div>`;
+        setRight("");
       } else {
-        picker.value = state.current;
+        renderIssue(date);
       }
-    };
+    }
+    renderSidebar();
+    bindThumbs();
+    document.title = document.querySelector(".page-title")
+      ? `${document.querySelector(".page-title").textContent} · AI SDLC 日報`
+      : "AI SDLC 日報";
   }
 
-  async function loadDate(date, pushHash) {
-    showStatus("載入中…");
+  function bindThumbs() {
+    els.view.querySelectorAll("img[data-fallback]").forEach((img) => {
+      img.addEventListener("error", () => {
+        if (img.dataset.failed) return;
+        img.dataset.failed = "1";
+        img.src = img.dataset.fallback;
+      });
+    });
+  }
+
+  async function load() {
+    initTheme();
     try {
-      const res = await fetch(`${DATA}/${date}.json`);
-      if (!res.ok) throw new Error(`找不到 ${date} 的日報`);
-      state.current = date;
-      state.digest = await res.json();
-      state.tags = new Set();
-      showStatus("");
-      renderDigest();
-      updateNav();
-      if (pushHash) {
-        const url = `${location.pathname}${location.search}#${date}`;
-        history.pushState({ date }, "", url);
+      const indexRes = await fetch(INDEX_URL);
+      if (!indexRes.ok) throw new Error(`無法讀取索引（${indexRes.status}）`);
+      const index = await indexRes.json();
+      const dates = Array.isArray(index.dates) ? index.dates : [];
+      if (!dates.length) throw new Error("索引中沒有日報");
+      const digests = {};
+      const results = await Promise.all(
+        dates.map(async (date) => {
+          const res = await fetch(`data/${date}.json`);
+          if (!res.ok) throw new Error(`無法讀取 ${date}（${res.status}）`);
+          return [date, await res.json()];
+        })
+      );
+      const items = [];
+      for (const [date, digest] of results) {
+        digests[date] = digest;
+        (digest.items || []).forEach((item, i) => {
+          items.push({ ...item, issueDate: digest.date || date, issueTitle: digest.title, _index: i + 1 });
+        });
       }
+      state.dates = dates;
+      state.digests = digests;
+      state.items = items;
+      render();
     } catch (err) {
-      showStatus(err.message || "載入失敗。", true);
+      els.status.hidden = false;
+      els.status.classList.add("error");
+      els.status.textContent = err && err.message ? err.message : "載入失敗。";
+      els.view.hidden = true;
     }
   }
 
-  async function init() {
-    applyTheme(preferredTheme());
-    themeBtn.addEventListener("click", () => {
-      const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-      localStorage.setItem(THEME_KEY, next);
-      applyTheme(next);
-    });
+  els.themeToggle.addEventListener("click", () => {
+    applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+  });
 
-    searchEl.addEventListener("input", () => {
-      state.query = searchEl.value;
-      if (state.digest) renderItems();
-    });
-    prevBtn.addEventListener("click", () => {
-      const i = state.dates.indexOf(state.current);
-      if (i < state.dates.length - 1) loadDate(state.dates[i + 1], true);
-    });
-    nextBtn.addEventListener("click", () => {
-      const i = state.dates.indexOf(state.current);
-      if (i > 0) loadDate(state.dates[i - 1], true);
-    });
-    window.addEventListener("popstate", () => {
-      const date = dateFromHash() || state.dates[0];
-      if (date && date !== state.current) loadDate(date, false);
-    });
+  els.menuBtn.addEventListener("click", () => {
+    if (document.body.classList.contains("drawer-open")) closeDrawer();
+    else openDrawer();
+  });
 
-    try {
-      const res = await fetch(`${DATA}/index.json`);
-      if (!res.ok) throw new Error("找不到日報索引。");
-      const index = await res.json();
-      state.dates = Array.isArray(index.dates) ? index.dates : [];
-      if (!state.dates.length) throw new Error("還沒有日報資料。");
-      const requested = dateFromHash();
-      const initial = state.dates.includes(requested) ? requested : state.dates[0];
-      await loadDate(initial, false);
-    } catch (err) {
-      showStatus(err.message || "載入失敗。", true);
+  els.backdrop.addEventListener("click", closeDrawer);
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeDrawer();
+  });
+
+  els.railLeft.addEventListener("click", (event) => {
+    const toggle = event.target.closest(".month-toggle");
+    if (toggle) {
+      const key = toggle.dataset.month;
+      const open = toggle.getAttribute("aria-expanded") !== "true";
+      state.monthOpen[key] = open;
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      return;
     }
-  }
+    const link = event.target.closest("a[href^='#']");
+    if (link && window.matchMedia("(max-width: 799px)").matches) closeDrawer();
+  });
 
-  function dateFromHash() {
-    const raw = location.hash.replace(/^#/, "").trim();
-    return /^\d{4}-\d{2}-\d{2}$/.test(raw) ? raw : "";
-  }
+  els.searchForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const query = els.search.value.trim();
+    if (query) setHash(`q/${encodeURIComponent(query)}`);
+    else setHash(state.dates[0] || "");
+  });
 
-  init();
+  let searchTimer = 0;
+  els.search.addEventListener("input", () => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => {
+      const query = els.search.value.trim();
+      if (query) setHash(`q/${encodeURIComponent(query)}`);
+      else if (parseHash().type === "search") setHash(state.dates[0] || "");
+    }, 220);
+  });
+
+  document.addEventListener("click", (event) => {
+    const star = event.target.closest(".star");
+    if (star) {
+      event.preventDefault();
+      toggleBookmark(star.dataset.date, star.dataset.url);
+      return;
+    }
+    const scrollLink = event.target.closest("[data-scroll]");
+    if (scrollLink) {
+      event.preventDefault();
+      const target = document.getElementById(scrollLink.dataset.scroll);
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  });
+
+  window.addEventListener("hashchange", () => {
+    render();
+    window.scrollTo(0, 0);
+  });
+
+  load();
 })();

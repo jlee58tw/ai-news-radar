@@ -1,9 +1,10 @@
-name: Automerge digest PRs
+name: Automerge digest and site PRs
 
 on:
   push:
     branches:
       - "digest/**"
+      - "site/**"
 
 permissions:
   contents: write
@@ -24,11 +25,22 @@ jobs:
           SHA: ${{ github.sha }}
         run: |
           set -euo pipefail
-          DATE="${BRANCH#digest/}"
-          BODY=$(printf '每日 AI SDLC 日報（%s）。\n\n驗證通過後將自動 squash 合併，並由 GitHub Pages 工作流程發佈。' "${DATE}")
+          if [[ "${BRANCH}" == digest/* ]]; then
+            SLUG="${BRANCH#digest/}"
+            TITLE="digest: ${SLUG}"
+            BODY=$(printf '每日 AI SDLC 日報（%s）。\n\n驗證通過後將自動 squash 合併，並由 GitHub Pages 工作流程發佈。' "${SLUG}")
+          elif [[ "${BRANCH}" == site/* ]]; then
+            SLUG="${BRANCH#site/}"
+            TITLE="site: ${SLUG}"
+            BODY=$(printf '網站改版或靜態頁面更新（%s）。\n\n驗證通過後將自動 squash 合併，並由 GitHub Pages 工作流程發佈。' "${BRANCH}")
+          else
+            echo "不支援的分支：${BRANCH}" >&2
+            exit 1
+          fi
+
           PR_URL=$(gh pr list --head "${BRANCH}" --base main --state open --json url --jq '.[0].url // empty')
           if [[ -z "${PR_URL}" ]]; then
-            PR_URL=$(gh pr create --base main --head "${BRANCH}" --title "digest: ${DATE}" --body "${BODY}")
+            PR_URL=$(gh pr create --base main --head "${BRANCH}" --title "${TITLE}" --body "${BODY}")
             echo "已開啟 PR：${PR_URL}"
           else
             echo "已有開放中的 PR：${PR_URL}"

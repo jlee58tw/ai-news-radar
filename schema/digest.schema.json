@@ -56,6 +56,12 @@
             "pattern": "^https://",
             "minLength": 9
           },
+          "image": {
+            "type": "string",
+            "pattern": "^https://",
+            "minLength": 9,
+            "description": "可選的文章預覽圖（https URL，通常為原文 og:image）"
+          },
           "source": {
             "type": "string",
             "minLength": 1
