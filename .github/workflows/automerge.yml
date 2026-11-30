@@ -16,11 +16,12 @@ jobs:
     name: open-and-automerge
     runs-on: ubuntu-latest
     steps:
-      - name: Open PR and enable auto-merge
+      - name: Open PR and merge after validate
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
           BRANCH: ${{ github.ref_name }}
+          SHA: ${{ github.sha }}
         run: |
           set -euo pipefail
           DATE="${BRANCH#digest/}"
@@ -32,22 +33,43 @@ jobs:
           else
             echo "已有開放中的 PR：${PR_URL}"
           fi
-          gh pr merge --auto --squash "${PR_URL}"
-          echo "已啟用自動合併（squash）。"
+
+          echo "等待 head SHA ${SHA} 上的 validate 檢查通過..."
+          CONCLUSION=""
           for i in $(seq 1 36); do
-            STATE=$(gh pr view "${PR_URL}" --json state --jq .state)
-            if [[ "${STATE}" == "MERGED" ]]; then
-              echo "PR 已合併。"
+            CONCLUSION=$(gh api "repos/${GH_REPO}/commits/${SHA}/check-runs" --jq '[.check_runs[] | select(.name=="validate")] | last | .conclusion // "pending"')
+            echo "validate=${CONCLUSION}"
+            if [[ "${CONCLUSION}" == "success" ]]; then
               break
+            fi
+            if [[ "${CONCLUSION}" == "failure" || "${CONCLUSION}" == "cancelled" || "${CONCLUSION}" == "timed_out" || "${CONCLUSION}" == "startup_failure" ]]; then
+              echo "validate 失敗：${CONCLUSION}" >&2
+              exit 1
             fi
             sleep 5
           done
+          if [[ "${CONCLUSION}" != "success" ]]; then
+            echo "等待 validate 逾時" >&2
+            exit 1
+          fi
+
+          # 不使用 --auto：在自己的檢查仍進行中時，GitHub 會把 PR 標成 unstable 而拒絕 enableAutoMerge。
+          # validate 已掛在同一個 SHA 上，滿足 main 規則集，可以直接 squash。
+          if gh pr merge --squash "${PR_URL}"; then
+            echo "已 squash 合併。"
+          else
+            echo "第一次合併未成功，稍候再試。"
+            sleep 8
+            gh pr merge --squash "${PR_URL}"
+          fi
+
           STATE=$(gh pr view "${PR_URL}" --json state --jq .state)
           if [[ "${STATE}" != "MERGED" ]]; then
-            echo "等待合併逾時，目前狀態：${STATE}" >&2
+            echo "合併後狀態異常：${STATE}" >&2
             gh pr checks "${PR_URL}" || true
             exit 1
           fi
+
           MERGE_SHA=$(gh pr view "${PR_URL}" --json mergeCommit --jq .mergeCommit.oid)
           echo "merge sha=${MERGE_SHA}"
           sleep 8
