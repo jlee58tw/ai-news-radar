@@ -1,0 +1,151 @@
+{
+  "date": "2026-12-01",
+  "generated_at": "2026-12-01T08:50:00+08:00",
+  "title": "AI SDLC 每日動態｜2026/12/01（二）",
+  "note": "本期以 11/29 到 11/30 的新文章為主，另外補了兩篇 11/25、11/27 還沒報過的（Netflix Quasar、Meta FAIR SWE-sweep）。",
+  "items": [
+    {
+      "title": "More agents, fewer blind spots: Inside GitHub Copilot code review（GitHub Blog，2026/11/30）",
+      "url": "https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
+      "source": "GitHub",
+      "published": "2026-11-30",
+      "summary": "GitHub 發現在同樣的價格下，用幾個獨立、模型互補的小 reviewer 往往比一個強模型抓到更多 bug，再用「投票」或「agent 彙整」去重並剔除誤報。他們依此重做了 Lite、Balanced 兩個方案，並新增 Max 方案（8 個 reviewer 混用 GPT 與 Claude）。Max 中位數約 12 分鐘，適合合併前的最後一輪；方案設計參考了 140 萬個 PR 的線上實驗。",
+      "takeaway": "自家 AI review 可以先用 2 到 3 個不同模型的 reviewer 加投票門檻，並在 PR 迭代中用便宜檔、合併前用重檔，同時追蹤 addressed／ignored／false positive 比例。",
+      "tags": [
+        "GitHub",
+        "code review",
+        "multi-agent"
+      ],
+      "image": "https://github.blog/wp-content/uploads/2026/11/85f849f54f3addc4e52244098b988f47a71aa707256a113882161675f9f1f1fe-1920x1080-1.png?fit=1920%2C1080"
+    },
+    {
+      "title": "Cursor is now Grok Build（Grok，2026/11/30）",
+      "url": "https://grok.com/news/cursor-is-now-grok-build",
+      "source": "Grok / Cursor",
+      "published": "2026-11-30",
+      "summary": "SpaceX 在 8 月完成收購 Cursor 後，把 Cursor 更名為 Grok Build 桌面版，原本的 IDE、agent session 與第三方模型照常可用。Agents Window 完全重寫，不再建在 VS Code 內核上，官方說反應速度快 3 倍；TUI 換上 Cursor 的 agent harness，支援 Anthropic、Google 與開源模型、跨 session 記憶、agent 間訊息與大量平行 workflow。",
+      "takeaway": "團隊若用 Cursor，要留意授權、帳號與企業設定的品牌轉換；Agents Window「管理上百個平行 agent」的設計方向，也值得拿來檢視內部平台的 session 管理。",
+      "tags": [
+        "Cursor",
+        "Grok Build",
+        "coding agents",
+        "工具發布"
+      ],
+      "image": "https://grok.com/grok-marketing-site/images/news-covers/grok/cursor-is-now-grok-build-3eebf200.png"
+    },
+    {
+      "title": "Claude projects now in beta on Team and Enterprise plans（Anthropic，2026/11/30）",
+      "url": "https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise",
+      "source": "Anthropic",
+      "published": "2026-11-30",
+      "summary": "新版 projects 開放給 Team 與 Enterprise：每個 project 有一個 coordinator 主對話，Claude 會把需求拆成平行 thread，例如每個 repo 一個 thread、各自開 PR，雲端 thread 在關掉筆電後也會繼續跑。Team 方案 12/9 起預設開啟（Owner 可選擇停用），Enterprise 需 Owner 手動開；零資料保留、HIPAA 設定與經由 Bedrock 使用的組織目前不能用。",
+      "takeaway": "如果公司是 Team 方案，12/9 前要決定是否保持預設開啟；跨 repo 的 lint 或套件遷移，可以拿它試做「一個 repo 一個 PR」的批次變更。",
+      "tags": [
+        "Anthropic",
+        "Claude Code",
+        "coding agents",
+        "工具發布"
+      ],
+      "image": "https://assets.claude.com/b949699a9f8d65c228fce157ea6d88a7d954c297.png?rect=6%2C0%2C2388%2C1254&w=2388&h=1254&fit=crop"
+    },
+    {
+      "title": "How agents are reshaping software engineering（Google Blog，2026/11/30）",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/",
+      "source": "Google",
+      "published": "2026-11-30",
+      "summary": "Google Antigravity 負責人 Varun Mohan 介紹 Orchestrator：同一個任務中，由 Carbon 規劃與驗證、Hydrogen 寫程式，在 Terminal-Bench 4.0 上接近 Carbon 單獨跑的成功率，但快 19%、省 24% 額度。/swarm 則讓平行 agent 在隔離工作區跑，搭配 verifier agent 跑測試、挑戰 diff。他強調，測試跑 45 分鐘或本地環境脆弱時，agent 就無法自我修正。",
+      "takeaway": "與其靜態路由選定一個模型，不如在任務中途依情況切換「規劃／驗證模型」與「執行模型」；投資快速、決定性的測試與隔離環境，是讓 agent 能自我修正的前提。",
+      "tags": [
+        "Google",
+        "Antigravity",
+        "coding agents",
+        "multi-agent"
+      ],
+      "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Varun_Antigravity_Hero_2784x1566.width-1300.png"
+    },
+    {
+      "title": "We measured what agents are doing to our code（Tessl，2026/11/30）",
+      "url": "https://tessl.io/blog/we-measured-what-agents-are-doing-to-our-code",
+      "source": "Tessl",
+      "published": "2026-11-30",
+      "summary": "Tessl 過去 30 天有 70% 合併 PR 來自 agent，他們每週量測 5 個 codebase 的「侵蝕度」（過度複雜函式占總複雜度的比例）與重複程式碼。結果平均複雜度幾乎不動（2.34→2.36），但過度複雜函式占比從 51% 升到 54%；backend 重複行數從約 1.7 萬增加到 7.9 萬。後來換了 agent 模型、團隊也在發版前清理程式碼，新增複雜度落到已過度複雜函式的比例從 65% 降到 40%。",
+      "takeaway": "程式碼健康儀表板不要只看平均值，要加上「長尾」指標（過度複雜函式數、侵蝕度），並在換 agent 模型時當作比較基準。",
+      "tags": [
+        "productivity measurement",
+        "code quality",
+        "coding agents"
+      ],
+      "image": "https://cdn.sanity.io/images/ojuglg5y/production/f45c4a04608b2664198f2d4a052424b30499519d-3840x2160.png?w=1200&fit=max&auto=format"
+    },
+    {
+      "title": "Keeping Coding Agents Honest（AuthZed，2026/11/30）",
+      "url": "https://authzed.com/blog/keeping-coding-agents-honest",
+      "source": "AuthZed",
+      "published": "2026-11-30",
+      "summary": "SpiceDB 團隊的原則是：與其告訴 agent，不如讓 build 和測試失敗。人工 reviewer 指出 agent 用錯 context key 之後，他們直接寫 analyzer 讓 lint 擋掉所有 context.WithValue，並在 agent 可重新產生的公開介面前加相容性檢查。他們也建議把每條 AGENTS.md 裡的 NEVER／ALWAYS 都改寫成決定性檢查。",
+      "takeaway": "盤點 reviewer 最常重複留的 review 意見，挑一條請 agent 寫成 lint 規則，並把錯誤訊息寫成 agent 看得懂的修正指示。",
+      "tags": [
+        "code review",
+        "testing",
+        "guardrails"
+      ],
+      "image": "https://authzed.com/images/blogs/og/keeping-coding-agents-honest.png"
+    },
+    {
+      "title": "Netflix Builds Quasar to Measure the Blast Radius of Library API Changes（InfoQ，2026/11/27）",
+      "url": "https://www.infoq.com/news/2026/11/netflix-quasar-api-impact/",
+      "source": "InfoQ / Netflix",
+      "published": "2026-11-27",
+      "summary": "Netflix 的 Quasar 在 CI 中用 SCIP 建立跨 repo 的符號索引（存成 S3 Parquet，用 Athena 查詢），PR 分析時比對 API 差異，列出受影響的 repo、依賴版本與呼叫位置；例如移除一個 deprecated 方法會影響 137 個 repo。結果透過 REST、GraphQL 與 MCP server 提供給開發者和 coding agent，下一步是讓 agent 在開 PR 之前就先做影響分析。",
+      "takeaway": "把「這個改動會影響誰」做成 agent 可呼叫的 MCP 工具，讓 agent 在改公開 API 前先查影響範圍；但要記得反射與動態載入是靜態索引的盲點。",
+      "tags": [
+        "Netflix",
+        "developer platforms",
+        "MCP"
+      ],
+      "image": "https://res.infoq.com/news/2026/11/netflix-quasar-api-impact/en/card_header_image/generatedCard-1793857237972.jpg"
+    },
+    {
+      "title": "SWE-sweep: Can Agents Autonomously Find and Fix Bugs?（arXiv / Meta FAIR，2026/11/25）",
+      "url": "https://arxiv.org/abs/2611.35250",
+      "source": "arXiv / Meta FAIR",
+      "published": "2026-11-25",
+      "summary": "Meta FAIR 等提出新 benchmark：不給 issue，讓 agent 在同時有大量 bug 的 codebase 裡自己找、自己修，涵蓋 100 個 repo、22 種語言、4,068 個 bug。測了 7 個模型，最好的 agent 只解出 4.7%；難點主要在「發現 bug」而非修復，簡單的 test-time scaling 有效但報酬遞減。",
+      "takeaway": "目前不要期待 agent 自主「巡檢修 bug」；比較實際的做法是由告警、測試失敗或 issue 觸發，給它明確的問題來源。",
+      "tags": [
+        "research",
+        "testing",
+        "benchmark"
+      ]
+    },
+    {
+      "title": "Truss: a programming language designed for agent-written software（Bret Taylor，2026/11/30）",
+      "url": "https://github.com/finiteloop/truss",
+      "source": "GitHub / Bret Taylor",
+      "published": "2026-11-30",
+      "summary": "Sierra 共同創辦人 Bret Taylor 利用感恩節假期發表 Truss 原型：假設程式碼由 agent 撰寫，語言設計從「方便人寫」改為「方便人驗證」。套件以 contract 描述形式化驗證的行為，provider 實作時需附 proof，編譯器驗證其符合 contract，並把驗證延伸到程式碼產生階段。",
+      "takeaway": "還不是可以採用的工具，但方向值得參考：agent 寫程式時，把 token 花在產生可檢查的證據（contract、proof、測試），而不是只追求寫得快。",
+      "tags": [
+        "formal verification",
+        "coding agents",
+        "語言設計"
+      ],
+      "image": "https://opengraph.githubassets.com/5c062c5b81f31821b67faf36005424167b212d30cc0ceda8ce6ad57781a5336e/finiteloop/truss"
+    },
+    {
+      "title": "Lenny's Podcast: Coding is solved—now what do we do?（Simon Willison，2026/11/29）",
+      "url": "https://simonwillison.net/2026/nov/29/lennys-podcast/",
+      "source": "Simon Willison",
+      "published": "2026-11-29",
+      "summary": "Simon Willison 第二次上 Lenny's Podcast，談過去一年 coding agent 普及後的變化：工程師唯一在消失的技能是「坐下來打程式碼」，判斷該做什麼、權衡取捨、效能與安全仍是工程師的責任，「工作現在變成管理」。他也認為「50% 工程師 95% 程式碼由 AI 寫」的預測已經成真（至少在他觀察到的工程師中）。",
+      "takeaway": "評估工程師與規劃訓練時，把重點從寫程式速度轉到需求拆解、驗證 agent 產出與安全判斷。",
+      "tags": [
+        "practitioner",
+        "engineering productivity",
+        "podcast"
+      ],
+      "image": "https://img.youtube.com/vi/izuAcwXLDso/maxresdefault.jpg"
+    }
+  ],
+  "highlight": "今天的共同訊號是「用決定性的驗證約束 agent」：GitHub 用多個 reviewer 投票降誤報，AuthZed 把 review 意見變成 lint，Google 強調快速決定性測試是 agent 自我修正的前提，Tessl 則提醒要盯程式碼健康的長尾指標。對團隊來說，最划算的下一步是把最常重複的 review 意見寫成 CI 檢查，並加上一個長尾複雜度指標來觀察 agent 產出的品質。"
+}
