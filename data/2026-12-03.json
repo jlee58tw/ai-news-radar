@@ -1,0 +1,150 @@
+{
+  "date": "2026-12-03",
+  "generated_at": "2026-12-03T08:55:00+08:00",
+  "title": "AI SDLC 每日動態｜2026-12-03",
+  "items": [
+    {
+      "title": "Backstage 在鹽湖城：BackstageCon／KubeCon NA 2026 重點回顧（Spotify）",
+      "url": "https://backstage.io/blog/2026/12/01/backstagecon-kubecon-na-26-salt-lake-city/",
+      "image": "https://backstage.io/img/sharing-opengraph.png",
+      "source": "Backstage Blog",
+      "published": "2026-12-01",
+      "summary": "Spotify 與 Red Hat 的維護者整理 BackstageCon 重點：Spotify 用 AI 把十年累積的內部 Backstage 程式碼搬到新的前端系統，Stepstone 自動維護型錄擁有者資料，AWS 則討論「代理做更多事之後，開發者入口網站還要做什麼」。",
+      "takeaway": "大型遷移可以學 Spotify 和 Red Hat 的做法：用確定性的 codemod 打底，再讓 AI 處理剩下的長尾，並把擁有者資料自動化，讓代理查得到正確的負責團隊。",
+      "tags": [
+        "developer-platforms",
+        "Spotify",
+        "Backstage",
+        "migration"
+      ]
+    },
+    {
+      "title": "AWS re:Invent：從構想到上線的新路徑（Kiro Crew for Teams、新版 Amplify）",
+      "url": "https://aws.amazon.com/blogs/aws/aws-builds-new-paths-from-idea-to-app-for-developers/",
+      "image": "https://d2908q01vomqb2.cloudfront.net/da4b9237bacccdf19c0760cab7aec4a8359010b0/2026/11/27/faster-path.png",
+      "source": "AWS News Blog",
+      "published": "2026-11-30",
+      "summary": "AWS 在 re:Invent 主題演講推出新版 AWS Amplify 與團隊共用的 Kiro Crew for Teams；Kiro Crew 是可長時間執行多步驟任務的開發工作區，Kiro bots 則是擁有自己執行緒、記憶與工作區的常駐代理。文中也介紹讓代理在本機以毫秒回應執行 AWS 指令的 AWS Emulator。",
+      "takeaway": "給代理一個本機模擬的雲端環境，可以讓它安全地反覆試錯，不必碰真實帳號；這個模式值得套用在我們的測試環境。",
+      "tags": [
+        "coding-agents",
+        "AWS",
+        "Kiro",
+        "developer-platforms"
+      ]
+    },
+    {
+      "title": "AWS Ops Agent 程式碼變更風險分析正式上線",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/ops-agent-code-change-analysis/",
+      "source": "AWS What's New",
+      "published": "2026-12-02",
+      "summary": "AWS Ops Agent（原 DevOps Agent）會在部署前，根據它從儲存庫與環境學到的程式相依和應用拓撲審查程式碼變更，檢查是否會弄壞監控指標與告警、是否被 IAM 或資源政策擋下、資料流在正式環境是否會失敗。可透過 webhook 或自動 PR 分析觸發，並能依分支設定靜態分析或較深的驗證測試。",
+      "takeaway": "程式碼審查之外再加一層「正式環境感知」的部署前風險檢查，並依分支調整審查深度，以兼顧成本和準確度。",
+      "tags": [
+        "ci-cd-deployment",
+        "code-review",
+        "AWS"
+      ]
+    },
+    {
+      "title": "Sonar：SonarQube Cloud 推出 GitHub PR 代理式程式碼審查 Beta（Gitar）",
+      "url": "https://community.sonarsource.com/t/now-available-in-beta-agentic-code-reviews-on-github-pull-requests/192393",
+      "image": "https://europe1.discourse-cdn.com/sonarsource/uploads/sonarcommunity/optimized/3X/6/e/6e18e4038af428395b57269f0620f6aaacc03a92_2_1023x301.png",
+      "source": "Sonar Community",
+      "published": "2026-12-02",
+      "summary": "Sonar 在既有的確定性靜態分析旁邊加上第二層審查：由變更驗證代理 Gitar 在 GitHub PR 上做代理式審查，透過已安裝的 SonarQube GitHub App 執行，不需新權限，Beta 期間 60 天免費，分批開放。",
+      "takeaway": "「確定性規則＋AI 代理」雙層審查正成為主流做法，可以比較我們現有的 lint 和 SAST 搭配 AI 審查時的分工與誤報率。",
+      "tags": [
+        "code-review",
+        "Sonar",
+        "GitHub"
+      ]
+    },
+    {
+      "title": "GitHub：AI 寫越來越多程式碼時，要怎麼安全地開發？",
+      "url": "https://blog.github.com/security/application-security/how-do-you-build-securely-when-ai-is-writing-more-of-the-code/",
+      "image": "https://blog.github.com/media/blog/how-do-you-build-securely-when-ai-is-writing-more-of-the-code/hero.png",
+      "source": "The GitHub Blog",
+      "published": "2026-12-02",
+      "summary": "GitHub 表示 2026 年 1 到 10 月偵測到超過 2 億個漏洞，比去年同期增加 100%（內部數據）。文章說明他們如何在每個 PR 上以 CodeQL 為基礎，再加上 AI 掃描，涵蓋 CodeQL 不支援的語言與商業邏輯漏洞，並附上修正建議，同時也要處理沒被改動的舊程式碼。",
+      "takeaway": "代理產出的 PR 一律強制經過安全檢查，並用「靜態分析＋AI 掃描」補足覆蓋範圍，不要只靠測試通過就合併。",
+      "tags": [
+        "code-review",
+        "security",
+        "GitHub"
+      ]
+    },
+    {
+      "title": "Grafana Labs 開源 agento11y：本機 AI 程式碼代理的可觀測性與安全防護",
+      "url": "https://grafana.com/blog/agento11y-open-source-safety-and-observability-for-local-coding-agents-by-grafana-labs/",
+      "image": "https://a-us.storyblok.com/f/1022730/1280x720/e20d2da8d2/agent011y-oss-meta.png/m/1200x630/filters:format(jpeg):quality(80)/",
+      "source": "Grafana Labs Blog",
+      "published": "2026-12-02",
+      "summary": "agento11y 是開源 CLI，可以包住 Claude Code、Codex、Cursor、Copilot、Pi 等代理，統一記錄它們碰了哪些專案、跑了哪些指令、用了哪些工具與 MCP 伺服器以及花費多少，並用 guard 規則擋下 rm -rf、刪除檔案、危險權限變更等操作，規則可以先用 `agento11y guards test` 測試。",
+      "takeaway": "開發者筆電上的代理也該納入可觀測性和政策管理；可以先試用它做跨代理的稽核紀錄和團隊共用的禁止規則。",
+      "tags": [
+        "coding-agents",
+        "observability",
+        "security",
+        "Grafana"
+      ]
+    },
+    {
+      "title": "OpenAI：Codex Cloud 可以使用瀏覽器與桌面來建置、測試和重現錯誤",
+      "url": "https://community.openai.com/t/icymi-codex-cloud-gets-a-browser-and-desktop/1423525",
+      "image": "https://us1.discourse-cdn.com/openai1/optimized/4X/d/2/2/d2271d456229a88e2f11664b9d07acad6bca69db_2_1024x537.png",
+      "source": "OpenAI Developer Community",
+      "published": "2026-12-01",
+      "summary": "Codex Cloud 現在能在雲端 VM 裡操作瀏覽器和桌面，用來建置和測試功能或重現 bug，使用者可以觀看過程、開啟 Web App 的即時預覽，或用 SSH 連進去。DevDay 之後的其他更新包括 OIDC 短期憑證、透過 Tailscale 連資料庫，以及支援 GitHub Enterprise Cloud 和 GitLab。",
+      "takeaway": "讓代理自己點過 UI 再交件（端對端驗證），能減少「測試通過但畫面壞掉」的 PR；憑證則改用 OIDC 短期權杖。",
+      "tags": [
+        "coding-agents",
+        "testing",
+        "OpenAI",
+        "Codex"
+      ]
+    },
+    {
+      "title": "AWS Strands 團隊開源 Strands Factory：自主處理日常工程工作的軟體工廠",
+      "url": "https://www.infoq.com/news/2026/12/aws-strands-rust-preview/",
+      "image": "https://res.infoq.com/news/2026/12/aws-strands-rust-preview/en/card_header_image/generatedCard-1796146300777.jpg",
+      "source": "InfoQ",
+      "published": "2026-12-01",
+      "summary": "Strands Factory 是建立在 Strands Harness／SDK 上的參考架構，讓代理負責分流 issue、重現 bug、撰寫修正、審查 PR 和定期清理程式碼庫，並部署在 Bedrock AgentCore Runtime。工程師可以從 GitHub、Slack、Web UI、CLI 或編輯器（ACP／MCP）呼叫它，每個 issue、PR 或討論串都有持久的工作階段。",
+      "takeaway": "「每個 issue／PR 一個持久工作階段＋團隊記憶」的架構，是自建背景代理平台時可以直接參考的藍圖。",
+      "tags": [
+        "coding-agents",
+        "AWS",
+        "developer-platforms"
+      ]
+    },
+    {
+      "title": "QCon SF 2026：Kent Beck 談「Features with Futures」",
+      "url": "https://www.infoq.com/news/2026/12/qcon-sf-kent-beck-features/",
+      "image": "https://res.infoq.com/news/2026/12/qcon-sf-kent-beck-features/en/headerimage/generatedHeaderImage-1796118139911.jpg",
+      "source": "InfoQ",
+      "published": "2026-12-01",
+      "summary": "Kent Beck 認為 AI 程式碼工具（他稱為「精靈」）會飛快地消耗未來的選擇權（futures），一個人幾小時內就可能把專案推到過去要 10 到 100 人花上數年才會出現的「完全僵局」。他主張工具應該配合人的需求，而不是人去配合工具。",
+      "takeaway": "把重構與保留選擇權的工作排進代理的工作流程（例如交錯安排功能與整理迭代），不要只用功能數量衡量 AI 的產出。",
+      "tags": [
+        "productivity-measurement",
+        "talks",
+        "QCon"
+      ]
+    },
+    {
+      "title": "Tracing Decisions to Value：代理寫程式時，如何衡量人的貢獻（arXiv）",
+      "url": "https://arxiv.org/abs/2612.01940",
+      "source": "arXiv（CMU、Google、JetBrains Research 等）",
+      "published": "2026-12-01",
+      "summary": "論文指出 DORA、SPACE、DX Core 4 衡量的是交付與開發者體驗，沒有衡量「引導代理的決策」及其價值；作者主張生產力衡量也要「左移」，利用代理留下的決策軌跡和低成本的替代方案來估算決策價值，並提出三個待解問題。",
+      "takeaway": "開始保存代理工作階段中的關鍵決策（需求、設計限制、harness 設定），作為日後評估工程師貢獻的依據，不要只看 PR 數量。",
+      "tags": [
+        "productivity-measurement",
+        "research",
+        "arXiv"
+      ]
+    }
+  ],
+  "highlight": "今天的主軸是「代理產出變多之後，把關也要跟上」：AWS、Sonar、GitHub 都在 PR 和部署前加上 AI 與確定性檢查並行的雙層把關，Grafana 則把關注點延伸到開發者本機上的代理。建議優先盤點我們的 PR 防線和代理行為稽核。"
+}
