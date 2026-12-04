@@ -1,0 +1,156 @@
+{
+  "date": "2026-12-04",
+  "generated_at": "2026-12-04T08:45:18+08:00",
+  "title": "AI SDLC 每日動態｜2026-12-04",
+  "items": [
+    {
+      "title": "GitHub：Copilot code review 新增相依套件漏洞與授權合規掃描（Public Preview）",
+      "url": "https://github.blog/changelog/2026-12-03-copilot-code-review-dependency-scans/",
+      "image": "https://blog.github.com/media/changelog/copilot-code-review-dependency-scans/header.jpeg",
+      "source": "GitHub Changelog",
+      "published": "2026-12-03",
+      "summary": "PR 新增或更新套件時，Copilot code review 會比對 GitHub Advisory Database，在留言中列出漏洞、嚴重度與第一個修補版本（低嚴重度不報），並把不在常見開源授權清單內的授權標出來。兩項掃描預設關閉，要在組織或 repo 的 Copilot → Code review 設定中開啟，也會計入審查用的 AI credits。",
+      "takeaway": "把供應鏈檢查前移到「加入相依套件的那個 PR」，可以先在幾個 repo 開啟、跟現有的 Dependabot／授權政策比對誤報和漏報，再決定要不要全面推行。",
+      "tags": [
+        "code-review",
+        "GitHub",
+        "supply-chain",
+        "security"
+      ]
+    },
+    {
+      "title": "Databricks：只試一次不夠，讓程式代理「再試一次」會改變排行榜",
+      "url": "https://www.databricks.com/blog/one-attempt-isnt-enough-letting-coding-agents-try-again-changes-leaderboard",
+      "image": "https://www.databricks.com/sites/default/files/2026-12/2026-11-Blog-Try-Again-Beyond-One-Shot-Coding-Benchmarks-OG-1200x628-2x-1.png",
+      "source": "Databricks Blog",
+      "published": "2026-12-03",
+      "summary": "Databricks 在 SWE-bench-Live 和內部的 Databricks Bench V2 上，沿用同一個工作區讓 Codex 和 Claude Code 最多嘗試五次，每次失敗只告訴代理通過了幾項檢查、不說是哪一項。光是這樣，通過率就提升 50% 以上，而且模型排名會翻盤：第一次嘗試領先的模型不一定最後勝出。",
+      "takeaway": "內部評估程式代理或選模型時，除了一次通過率，也要量「經過幾輪回饋後的累積成功率」，這比較接近工程師實際的使用方式。",
+      "tags": [
+        "productivity-measurement",
+        "coding-agents",
+        "evaluation",
+        "benchmark"
+      ]
+    },
+    {
+      "title": "TanStack Oracles：用屬性測試、模型測試、fuzzing 與 mutation testing 驗證代理寫的程式",
+      "url": "https://tanstack.com/blog/introducing-tanstack-oracles",
+      "image": "https://tanstack.com/cdn-cgi/image/width=1200,height=630,fit=cover,quality=80,format=auto/blog-assets/introducing-tanstack-oracles/header.png",
+      "source": "TanStack Blog（Kyle Mathews）",
+      "published": "2026-12-03",
+      "summary": "Kyle Mathews 推出 Oracles 早期預覽版：開發者描述軟體「應該怎麼表現」，框架結合 property-based、model-based testing、fuzzing 和 mutation testing，讓程式代理據此找 bug，也能拿不同實作互相比對。他說已經在 100 多個 repo（包含許多 npm 下載量最高的套件）上試過，每一個都找到了 bug。",
+      "takeaway": "代理讓實作變便宜之後，瓶頸就轉到驗證；可以先挑一個核心模組，把「行為需求」寫成屬性或模型測試，讓代理的修改都要先過這一關。",
+      "tags": [
+        "testing",
+        "coding-agents",
+        "verification",
+        "open-source"
+      ]
+    },
+    {
+      "title": "Google Antigravity：代理自主最佳化程式碼庫，TPU kernel 最高加速 2.69 倍",
+      "url": "https://antigravity.google/blog/autonomous-codebase-optimization-with-teamwork/",
+      "image": "https://antigravity.google/assets/image/blog/teamwork-codebase-optimization-wide.png",
+      "source": "Google Antigravity Blog",
+      "published": "2026-12-03",
+      "summary": "Antigravity 與 Google Research 用 /teamwork 讓 Gemini 代理自己判斷要最佳化什麼、怎麼便宜地衡量進度：DeepSeek-V4 TPU kernel 最高加速 2.69 倍；在 Borg 正式環境資料的離線重播中，找到能讓 TPU 工作中斷減少 55.1% 的排程修改候選；DPC4 預取器基準則提升 5.0%，超越人類最佳設計（3.5%）。這項能力會在 Antigravity 下一版推出。",
+      "takeaway": "要讓代理做效能最佳化，先投資「便宜又可信的代理指標」（快速 microbenchmark、離線重播），昂貴的完整基準只留到最後確認時用。",
+      "tags": [
+        "coding-agents",
+        "Google",
+        "performance",
+        "evaluation"
+      ]
+    },
+    {
+      "title": "How Ramp builds with AI：自建程式代理 Inspect、審查代理和作者代理互相辯論（The Pragmatic Engineer）",
+      "url": "https://newsletter.pragmaticengineer.com/p/how-ramp-builds-with-ai",
+      "image": "https://substackcdn.com/image/youtube/w_728,c_limit/wFj0jbgSJmU",
+      "source": "The Pragmatic Engineer（Gergely Orosz）",
+      "published": "2026-12-02",
+      "summary": "Ramp 的 CTO 和應用 AI 負責人介紹自建的程式代理 Inspect、managed agents 平台 Laminar 和模型路由 Ramp Router；CTO 每月合併 100 到 300 個 PR，其中一大部分來自 Inspect 的自動化。Inspect 開出 PR 之後，審查代理會跟寫程式的代理辯論修改內容，有些前端修 bug 的 PR 還會附上 AI 旁白的前後對照影片。",
+      "takeaway": "可以學 Ramp 在 PR 上附「可驗證的證據」（例如前後對照錄影），再讓審查代理與作者代理先交叉質疑，降低人工審查的負擔。",
+      "tags": [
+        "coding-agents",
+        "code-review",
+        "developer-platforms",
+        "podcast"
+      ]
+    },
+    {
+      "title": "Flashduty：怎麼評估一個 AI SRE",
+      "url": "https://www.flashduty.com/en/now/blog/how-we-evaluate-ai-sre",
+      "image": "https://www.flashduty.com/blog/how-we-evaluate-ai-sre-cover.png",
+      "source": "Flashduty Blog",
+      "published": "2026-12-02",
+      "summary": "Flashduty 整理評估事故調查代理的四個難題：沒有標準答案、現場資料會過期、修復 commit 與事後檢討會洩漏答案、同樣設定重跑結論不一樣；他們的做法是只用已查明根因的事故出題、以事故當下為時間切點、每題重跑多次並盲評。一項「用證據鏈寫結論」的修改，在六次小試驗中看起來有效，但在 18 次盲評中沒有提升正確率，最後沒有上線。",
+      "takeaway": "我們若導入事故回應代理，應先從已結案、根因明確的事故建立題庫，並用多次重跑加盲評來判斷提示詞修改是否真的有效，不要靠幾次試跑的印象。",
+      "tags": [
+        "incident-response",
+        "evaluation",
+        "AI SRE"
+      ]
+    },
+    {
+      "title": "Cloudflare 開源 Kitesurf：在 Workers 上執行、給 AI 代理用的瀏覽器引擎（InfoQ）",
+      "url": "https://www.infoq.com/news/2026/12/cloudflare-kitesurf-open-source/",
+      "image": "https://res.infoq.com/news/2026/12/cloudflare-kitesurf-open-source/en/headerimage/generatedHeaderImage-1795686850225.jpg",
+      "source": "InfoQ",
+      "published": "2026-12-02",
+      "summary": "Cloudflare 以 Apache 2.0 開源 Kitesurf：這個瀏覽器引擎不跑 Chromium 容器，而是在 Workers 上執行，提供 Chrome DevTools Protocol，可以用 Wrangler 在本機建置，讓 Puppeteer 或代理 harness 直接連線。它由 Blitz、Stylo、Boa 等元件組成，目標是用比 Chromium 更少的 CPU 和記憶體載入頁面並執行 JavaScript。",
+      "takeaway": "代理做 UI 驗證、重現 bug 時，瀏覽器常是成本與擴展性的瓶頸；可以評估這類輕量、相容 CDP 的引擎，處理不需要完整 Chromium 的自動化工作。",
+      "tags": [
+        "testing",
+        "Cloudflare",
+        "browser-automation",
+        "open-source"
+      ]
+    },
+    {
+      "title": "e2e 0.23：透過 ACP，用自己的 Claude Code 或 Codex 訂閱執行代理式 E2E 測試（InfoQ）",
+      "url": "https://www.infoq.com/news/2026/12/e2e-agent-tests/",
+      "image": "https://res.infoq.com/news/2026/12/e2e-agent-tests/en/headerimage/generatedHeaderImage-1796216550846.jpg",
+      "source": "InfoQ",
+      "published": "2026-12-02",
+      "summary": "開源代理式測試框架 e2e（前身是 TesterArmy）推出 @e2e-dev/acp，透過 Agent Client Protocol 讓測試步驟用既有的 Claude Code 或 Codex 訂閱執行，不需另外申請模型 API key；代理只能使用 e2e 自己的步驟工具，已快取的步驟重播時完全不呼叫模型。新版也支援透過 BrowserStack 使用 iOS、Android 實機，並新增 e2e doctor 預檢指令。",
+      "takeaway": "「第一次讓代理探索、之後快取重播」是控制代理式 E2E 測試成本與不穩定性的實用模式，值得放進我們的 CI 測試設計。",
+      "tags": [
+        "testing",
+        "ci-cd-deployment",
+        "coding-agents",
+        "ACP"
+      ]
+    },
+    {
+      "title": "GitHub：AI usage REST API 新增各模型 token 明細",
+      "url": "https://github.blog/changelog/2026-12-02-per-model-token-breakdown-in-the-ai-usage-rest-api/",
+      "image": "https://blog.github.com/changelog-social/improvements.jpg",
+      "source": "GitHub Changelog",
+      "published": "2026-12-02",
+      "summary": "企業、組織和使用者層級的 AI credit usage 端點，現在會依模型回傳六種原始 token 數（輸入、輸出、圖片輸入／輸出、快取讀取／寫入），定義與 AI usage report 相同，也支援時間、使用者、模型等篩選。資料大致從 2026/12/1 的用量開始。",
+      "takeaway": "可以把這些資料接進內部的工程生產力儀表板，把 token 成本跟 PR 產出、審查時間放在一起看，算出每項任務的 AI 成本。",
+      "tags": [
+        "productivity-measurement",
+        "GitHub",
+        "cost"
+      ]
+    },
+    {
+      "title": "Claude Code v2.1.336：Enterprise Admin Console 可集中派送 hooks 和狀態列設定",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.336",
+      "image": "https://opengraph.githubassets.com/eac1f31a527850716154d68ee05e610a1a6b0ffe296e28cfd256f725d9a06ebb/anthropics/claude-code/releases/tag/v2.1.336",
+      "source": "GitHub（anthropics/claude-code）",
+      "published": "2026-12-03",
+      "summary": "這一版讓 Anthropic Enterprise Admin Console 管理的組織能統一套用 hooks 和狀態列設定，支援 Amazon Bedrock、Mantle、Google Cloud Agent Platform、Microsoft Foundry 的自訂 base URL，也支援透過身分提供者登入 Bedrock proxy。另外新增 allowedAdminConsoleOrgUUIDs 受管設定，以及背景 shell 指令預設逾時的設定。",
+      "takeaway": "若要在團隊推廣程式代理，護欄（如 pre-commit 類 hook、稽核紀錄）應該由管理端集中派送，而不是靠每位工程師自己設定。",
+      "tags": [
+        "coding-agents",
+        "Anthropic",
+        "governance",
+        "release"
+      ]
+    }
+  ],
+  "highlight": "今天的共同主題是「驗證和評估才是真正的瓶頸」：Databricks 證明只看一次通過率會選錯模型，TanStack 和 e2e 在補代理寫的程式碼的測試，Flashduty 則提醒事故代理的提示詞修改要靠多次盲評才算數。建議先從我們最常讓代理修改的模組，補上行為測試和可重複的評估題庫。"
+}
