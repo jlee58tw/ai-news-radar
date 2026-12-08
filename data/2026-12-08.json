@@ -1,0 +1,148 @@
+{
+  "date": "2026-12-08",
+  "generated_at": "2026-12-08T08:58:00+08:00",
+  "title": "AI SDLC 每日動態｜2026-12-08",
+  "note": "上一份日報為 12/4（週五），本期涵蓋 12/4–12/8 的新動態。",
+  "items": [
+    {
+      "title": "Copilot Fusion：逐回合挑選模型，登上 Coding Agent 指數第一、成本約三分之一",
+      "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+      "image": "https://blog.github.com/media/blog/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/header.png",
+      "source": "The GitHub Blog",
+      "published": "2026-12-07",
+      "summary": "GitHub 說明 Copilot Fusion 如何在每一回合決定用哪些模型、單一/串接/互評哪種流程與推理強度；Fusion Max 在 Artificial Analysis Coding Agent Index 排第一，每任務成本約為 Claude Code + Opus 5.5 (max) 的三分之一，Terminal-Bench 4.1 解題率 71.2%。現已在所有 Copilot 方案 GA，分 Standard / High / Max 三級。",
+      "takeaway": "代理任務中多數呼叫是例行步驟，團隊可依任務難度分級路由模型，把貴模型留給關鍵回合，並同時追蹤每任務成本。",
+      "tags": [
+        "coding-agents",
+        "productivity-measurement",
+        "GitHub"
+      ]
+    },
+    {
+      "title": "Cursor（Grok Build）Cloud Agents 支援多人協作與即時引導",
+      "url": "https://cursor.com/changelog/multiplayer-slack",
+      "image": "https://ptht05hbb1ssoooe.public.blob.vercel-storage.com/assets/og/opengraph-default.png",
+      "source": "Cursor Changelog",
+      "published": "2026-12-07",
+      "summary": "在 Slack、Microsoft Teams 提及 @Build，或在 GitHub PR 提及 @cursor，隊友就能在討論串中補充脈絡或引導執行中的代理；在 Slack、Teams、Linear、GitHub、Jira 上，代理以團隊擁有的服務帳號執行，並套用各使用者的驗證、歸屬與計費，不暴露個人憑證。",
+      "takeaway": "共用頻道中的代理應以服務帳號執行、再依觸發者歸屬權限與成本，這是導入團隊共用代理時值得照搬的權限模型。",
+      "tags": [
+        "coding-agents",
+        "developer-platforms",
+        "Cursor"
+      ]
+    },
+    {
+      "title": "Meta ASEA：用代理優化廣告推論機群容量，瓶頸轉到驗證",
+      "url": "https://engineering.fb.com/2026/12/07/ml-applications/from-domain-expertise-to-ai-agents-scaling-ads-inference-fleet-optimization-at-meta/",
+      "image": "https://engineering.fb.com/wp-content/uploads/2026/12/From-Domain-Expertise-to-AI-Agents.png",
+      "source": "Engineering at Meta",
+      "published": "2026-12-07",
+      "summary": "Meta 推出 Ads Serving Efficiency Agent（ASEA），以頂層編排代理協調多個子代理，透過共用資料層與編碼工程師決策規則、排除條件與安全護欄的 domain skills 提出控制面優化；前四個月貢獻約三分之二的容量效率目標。Meta 的最大教訓是「代理找到效率的速度快過我們證明它安全的速度」。",
+      "takeaway": "把資深工程師的判斷規則與護欄寫成可重用的 skills，並提早投資驗證管線，因為代理一旦上線，瓶頸會從發現轉到驗證。",
+      "tags": [
+        "incident-response",
+        "ci-cd-deployment",
+        "Meta"
+      ]
+    },
+    {
+      "title": "Uber AutoClean：AI 代理清掉 16,000 個過期 feature flag、逾百萬行程式碼",
+      "url": "https://www.infoq.com/news/2026/12/uber-autoclean-flag-cleanup/",
+      "image": "https://res.infoq.com/news/2026/12/uber-autoclean-flag-cleanup/en/headerimage/generatedHeaderImage-1795671592871.jpg",
+      "source": "InfoQ（Uber Engineering）",
+      "published": "2026-12-04",
+      "summary": "Uber 的 AutoClean 串接 feature flag 管理系統找出可移除的 flag，代理透過 MCP 呼叫 PolyglotPiranha 做確定性改寫，再進 CI；失敗時先試確定性修復再交給代理，且 fixer 權限受限（例如測試 fixer 只能改測試檔），通過獨立驗證後才送人工審查。",
+      "takeaway": "「靜態工具做確定性改寫、AI 做傳播判斷」加上限縮範圍的 fixer，可以防止代理靠改測試讓 CI 變綠，值得用在我們的技術債清理。",
+      "tags": [
+        "coding-agents",
+        "testing",
+        "ci-cd-deployment",
+        "Uber"
+      ]
+    },
+    {
+      "title": "Microsoft Compose：以單一遷移合約協調代理，跨 350 個 repo 完成遷移",
+      "url": "https://arxiv.org/abs/2612.06202",
+      "source": "arXiv",
+      "published": "2026-12-03",
+      "summary": "Microsoft 研究人員提出 Compose：由使用者指示產生的合約記錄遷移目標與限制，各 repo 由代理做情境化修改，系統收集每個 repo 的變更與驗證證據，並將重複的修改分組、相關群組聚類以供跨 repo 審查。論文案例將 parser SDK 遷移到 350 個 repo，4,036 處修改歸為 11 個修改群組審查。",
+      "takeaway": "大型遷移時，讓人審「修改群組」而不是逐一審 PR，可以大幅降低審查負擔，適合我們的跨服務升級。",
+      "tags": [
+        "coding-agents",
+        "code-review",
+        "Microsoft",
+        "research"
+      ]
+    },
+    {
+      "title": "Google 開源 ABFS：大型 Git repo checkout 從 36 分鐘降到 8 秒",
+      "url": "https://www.infoq.com/news/2026/12/google-abfs-large-git-repos/",
+      "image": "https://res.infoq.com/news/2026/12/google-abfs-large-git-repos/en/headerimage/google-adk-java-1-0-1796468730920.jpeg",
+      "source": "InfoQ（Google）",
+      "published": "2026-12-05",
+      "summary": "Google 開源 ABFS（Another Build File Service），以內容定址的虛擬檔案系統按需串流檔案並共用建置快取；在 Android 程式碼庫上 checkout 從約 36 分鐘降到 8 秒內、完整建置從約 80 分鐘降到兩分多鐘，正擴展支援 Bazel 與 Chromium。",
+      "takeaway": "平行跑多個代理時，工作區建立與建置成本會成為瓶頸；lazy loading 加共享快取是讓一台機器同時開多個代理工作區的方向。",
+      "tags": [
+        "developer-platforms",
+        "ci-cd-deployment",
+        "Google"
+      ]
+    },
+    {
+      "title": "AWS Greenlight 預覽：起草並形式化驗證 AI 代理的工具呼叫政策",
+      "url": "https://www.infoq.com/news/2026/12/aws-greenlight-agents/",
+      "image": "https://res.infoq.com/news/2026/12/aws-greenlight-agents/en/headerimage/generatedHeaderImage-1796312480405.jpg",
+      "source": "InfoQ（AWS）",
+      "published": "2026-12-04",
+      "summary": "AWS Greenlight 以自動推理從程序文件、法規與既有軌跡起草代理工具呼叫政策，找出缺口與衝突，經人核准後在代理之外（AgentCore Gateway 或 Strands Box）強制執行；提供 Kiro power，以及 Claude Code、Codex 外掛。",
+      "takeaway": "像「退款不得超過 $500」這類硬規則不該只寫在 system prompt 裡，應移到代理外部的閘道強制執行，並可先用 log-only 模式試跑。",
+      "tags": [
+        "coding-agents",
+        "testing",
+        "AWS"
+      ]
+    },
+    {
+      "title": "GitHub Copilot CLI 1.0.122：allow-all 模式可強制搭配沙箱",
+      "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.122",
+      "image": "https://opengraph.githubassets.com/ed5d14c9da568562e380cfcd3ab7a2bec02aaf26f6a9f685225c1042acbf7e15/github/copilot-cli/releases/tag/v1.0.122",
+      "source": "GitHub Releases",
+      "published": "2026-12-07",
+      "summary": "組織可設定只有在強制沙箱下才允許 allow-all 模式，外部工具仍需另行授權；另新增 MCP 的 workspaceIndependent 設定讓本機 MCP 工具跨工作區更快可用，並讓本機工作階段保留組織指定的 Copilot Fusion 等級。",
+      "takeaway": "放寬代理自主權（allow-all）時以沙箱作為前提條件，是組織層級治理代理 CLI 的實用模式。",
+      "tags": [
+        "coding-agents",
+        "developer-platforms",
+        "GitHub"
+      ]
+    },
+    {
+      "title": "Claude Code v2.1.339：帳號切換防呆、auto mode 安全檢查轉移預告",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.339",
+      "image": "https://opengraph.githubassets.com/3d021634f4ce7775d050717559e65cb1fa8d3a563abc9e113a28a3d4dc4d0e2f/anthropics/claude-code/releases/tag/v2.1.339",
+      "source": "GitHub Releases",
+      "published": "2026-12-07",
+      "summary": "新版在對話要換到不同帳號或組織繼續前先提示，並預告 auto mode 內建安全檢查即將結束、改由伺服器端檢查取代，同時提醒會修改工具輸入的 hooks 將受影響；另修正 worktree 在仍有工作時被移除、Edit 改寫混合 CRLF/LF 檔案等問題。",
+      "takeaway": "若團隊有自訂 hooks 或透過 gateway 連線，應趁現在檢查 auto mode 安全檢查變更的影響。",
+      "tags": [
+        "coding-agents",
+        "Anthropic"
+      ]
+    },
+    {
+      "title": "OpenAI Codex CLI 0.174.0：終端機直接開 Cloud 任務、並排檢視 diff",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0",
+      "image": "https://opengraph.githubassets.com/0a9b5721666cf34ae864a78095834ef0b229bdd97c5258885a437cccc52c4697/openai/codex/releases/tag/rust-v0.174.0",
+      "source": "GitHub Releases",
+      "published": "2026-12-04",
+      "summary": "新增 codex --cloud 與 codex resume --cloud，可指定環境並在 Agent Command Center 一起瀏覽本機與雲端任務；/diff 可在對話旁檢視，/status 顯示即時用量、速率限制與目前權限，登入流程也支援 Vertex AI 與自訂 gateway。",
+      "takeaway": "本機與雲端代理任務在同一介面管理、並能隨時看用量與權限，是我們設計內部代理工具時可參考的操作體驗。",
+      "tags": [
+        "coding-agents",
+        "OpenAI"
+      ]
+    }
+  ],
+  "highlight": "代理越來越會「找」與「改」，真正的瓶頸已轉到驗證與治理：Meta、Uber、Microsoft 都把人力放在分組審查、限縮修復範圍與獨立驗證，AWS 與 GitHub 則把護欄移到代理之外強制執行。"
+}
