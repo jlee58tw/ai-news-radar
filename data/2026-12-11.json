@@ -1,0 +1,144 @@
+{
+  "date": "2026-12-11",
+  "generated_at": "2026-12-11T09:00:00+08:00",
+  "title": "AI SDLC 每日動態 2026-12-11",
+  "note": "涵蓋 2026/12/08–12/11（台北時間）的內容；上次發布為 12/08。",
+  "items": [
+    {
+      "title": "Uber Vibe：讓員工用代理做出 30,000 個內部 App 的平台",
+      "url": "https://www.uber.com/us/en/blog/ai-vibe-coding/",
+      "image": "https://tb-static.uber.com/prod/udam-assets/45398717-511b-4e96-98f8-0572fedde421.png",
+      "source": "Uber Engineering",
+      "published": "2026-12-10",
+      "summary": "Uber 介紹內部平台 Vibe：員工下提示、貼截圖，代理就能規劃、建置、驗證並部署內部 App。平台統一處理身分驗證、權限、建置、測試與分享，已累積 30,000 個 App，多數建置者不是工程師。",
+      "takeaway": "把 auth、權限、部署做成平台的預設，代理產出的工具才能安全地交給非工程同事用。",
+      "tags": [
+        "developer-platforms",
+        "coding-agents",
+        "Uber"
+      ]
+    },
+    {
+      "title": "Cloudflare 開源新版 security-audit skill：一次完整稽核約 15–100 美元",
+      "url": "https://blog.cloudflare.com/new-security-audit-skill/",
+      "image": "https://blog.cloudflare.com/_emdash/api/media/file/01M9E1GFQXRZM7QRQGZKB03H1B.png",
+      "source": "Cloudflare Blog",
+      "published": "2026-12-09",
+      "summary": "Cloudflare 釋出新版開源 security-audit skill，彙整內部大規模找漏洞的經驗，可在任何現代前沿模型上跑。官方估計稽核一個典型服務的模型費用約 15 到 100 美元。",
+      "takeaway": "可以直接拿來對自家 repo 做一輪 AI 安全稽核，並把每次稽核的成本列入預算。",
+      "tags": [
+        "testing",
+        "code-review",
+        "security",
+        "Cloudflare"
+      ]
+    },
+    {
+      "title": "Slack Speck：在 Slack 頻道裡規劃、寫碼、審查與合併，主要 repo 過半 PR 由它合併",
+      "url": "https://slack.engineering/speck-we-moved-the-agent-not-the-work/",
+      "image": "https://slack.engineering/wp-content/uploads/sites/7/2026/12/speck-blog-featured.png",
+      "source": "Engineering at Slack",
+      "published": "2026-12-09",
+      "summary": "Slack 的內部程式代理 Speck 讓任務從一則訊息開始，在 Slack Code 頻道內完成規劃、撰寫、審查、合併與監控。12 月第一週合併超過 5,000 個 PR，在主要 repo 佔所有 PR 的一半以上。",
+      "takeaway": "讓代理待在團隊原本討論的地方，減少人工在終端機和聊天室之間來回轉貼脈絡。",
+      "tags": [
+        "coding-agents",
+        "developer-platforms"
+      ]
+    },
+    {
+      "title": "Anthropic：PR 每 45 天翻倍，用結果數據決定哪些變更需要人審",
+      "url": "https://claude.dev/blog/our-prs-doubled-every-45-days/",
+      "image": "https://claude.dev/blog/our-prs-doubled-every-45-days/og.png",
+      "source": "claude.dev Blog（Anthropic）",
+      "published": "2026-12-08",
+      "summary": "Anthropic 的每週合併變更數在 23 週內成長超過 12 倍，於是改用可調整的核准政策，依變更結果判斷哪些安全、哪些需要人工審查。Claude Code CLI 和 Claude apps 落地的變更多了七倍以上，revert 卻減少約三分之二。",
+      "takeaway": "用 revert 率等結果指標來校準「哪些 PR 可以免人審」，而不是一律要求或一律放行。",
+      "tags": [
+        "code-review",
+        "productivity-measurement",
+        "Anthropic"
+      ]
+    },
+    {
+      "title": "Astryx（Meta）：兩個 AI 審查員失敗後，用 spec 讓代理 PR 可以被信任",
+      "url": "https://astryx.atmeta.com/blog/automating-reviews",
+      "image": "https://astryx.atmeta.com/images/Astryx-Banner.png",
+      "source": "Astryx Blog",
+      "published": "2026-12-10",
+      "summary": "Astryx 每兩天約收到 111 個 PR，模仿人類審查和規則清單兩種 AI 審查員都失敗。改用 spec 驅動開發後，審查代理把 PR 分成符合 spec 就接受、違反就拒絕、沒有 spec 涵蓋就交給人三類。",
+      "takeaway": "判斷題由人寫成 spec 一次定案，代理只負責執行，「沒有 spec」本身就是需要人審的訊號。",
+      "tags": [
+        "code-review",
+        "Meta"
+      ]
+    },
+    {
+      "title": "HubSpot：給代理一台真正的電腦，dev container 跑在可休眠的 VM 上",
+      "url": "https://hubspot.engineering/blog/giving-agents-a-real-computer/",
+      "image": "https://hubspot.engineering/blog/giving-agents-a-real-computer/og.png",
+      "source": "HubSpot Engineering",
+      "published": "2026-12-10",
+      "summary": "HubSpot 為程式代理建了完整雲端開發環境，跑在 Cloud Hypervisor VM 上，閒置時休眠到 S3、幾秒內喚醒。真正的憑證不進機器，由 deny-by-default 代理伺服器在對外請求時注入，agent harness 也留在 VM 外。",
+      "takeaway": "代理環境用「假憑證＋出口代理注入」的模式，可以大幅降低憑證外洩的風險。",
+      "tags": [
+        "developer-platforms",
+        "coding-agents",
+        "security"
+      ]
+    },
+    {
+      "title": "GitHub Copilot code review 嚴重度篩選正式上線",
+      "url": "https://blog.github.com/changelog/2026-12-09-filter-comments-by-severity-in-copilot-code-review-ga/",
+      "image": "https://blog.github.com/media/changelog/filter-comments-by-severity-in-copilot-code-review-ga/filter-comments-by-severity-header.jpeg",
+      "source": "GitHub Changelog",
+      "published": "2026-12-09",
+      "summary": "Repo 管理員現在可設定 Copilot code review 只顯示中高嚴重度或只顯示高嚴重度的留言，預設仍顯示全部。此設定已在 github.com 對所有可用 Copilot code review 的方案 GA。",
+      "takeaway": "如果團隊抱怨 AI 審查太囉嗦，先調成「中高嚴重度」，比直接關掉 AI 審查好。",
+      "tags": [
+        "code-review",
+        "GitHub"
+      ]
+    },
+    {
+      "title": "Anthropic「Unhobbling Agent Harnesses」：拿掉舊模型才需要的 harness 結構",
+      "url": "https://www.infoq.com/news/2026/12/anthropic-agent-harnesses/",
+      "image": "https://res.infoq.com/news/2026/12/anthropic-agent-harnesses/en/headerimage/generatedHeaderImage-1796924865388.jpg",
+      "source": "InfoQ",
+      "published": "2026-12-10",
+      "summary": "Anthropic 發布指南，認為新一代模型已能自我檢查、處理較長任務，harness 應移除過時的流程。在其客服測試中，每次工具呼叫都加審查讓成本增加約 89%，準確度卻沒有提升；指南也附上 prompt 與 harness 的稽核指令。",
+      "takeaway": "定期檢查自家 agent 的驗證步驟與規則，多餘的流程只會增加 token 成本。",
+      "tags": [
+        "coding-agents",
+        "Anthropic"
+      ]
+    },
+    {
+      "title": "Warp：打造會自我改進的軟體工廠，追蹤每個 PR 的成本並自動提改進 PR",
+      "url": "https://www.warp.dev/blog/build-self-improving-software-factory",
+      "image": "https://cdn.sanity.io/images/1ygbk6d0/production/d63e8327afe15a82688b31564a8af9a55ca84dae-3200x1600.png",
+      "source": "Warp Blog",
+      "published": "2026-12-09",
+      "summary": "Warp 建議把團隊的代理設定集中成一個「軟體工廠」，用每個 PR 的成本做量化指標，並讓代理替過去的任務評分。再用排程代理回顧對話、找出代理卡住的地方，自動開 PR 改進工廠設定。",
+      "takeaway": "把 agent 設定當成像 CI 一樣的共享資產集中管理，才有辦法量測和持續改進。",
+      "tags": [
+        "productivity-measurement",
+        "coding-agents"
+      ]
+    },
+    {
+      "title": "Claude Code v2.1.345：可恢復失敗的 workflow，企業登入改用 Entra ID／Workforce Identity",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.345",
+      "image": "https://opengraph.githubassets.com/61b661deb21d1d84f7fe9e4c13c53250ac7c048cd65aaa2e0338387530c5fce7/anthropics/claude-code/releases/tag/v2.1.345",
+      "source": "GitHub（anthropics/claude-code）",
+      "published": "2026-12-10",
+      "summary": "新版可在 /workflows 按 p 恢復失敗或中止的 workflow，已完成的代理不會重跑。/login 也新增 Vertex AI Workforce Identity 和 Microsoft Entra ID 登入，managed settings 則新增 webFetchAllowRulesSkipAsk。",
+      "takeaway": "長時間的多代理 workflow 要能從中斷點續跑，自建 agent 流程時也值得設計這個能力。",
+      "tags": [
+        "coding-agents",
+        "Anthropic"
+      ]
+    }
+  ],
+  "highlight": "這幾天的共同主題是「審查成了瓶頸」：Anthropic、Astryx 和 GitHub 都在用數據、spec 和嚴重度分級，決定哪些變更需要人審；Uber、Slack 和 HubSpot 則把代理做成有權限和隔離的平台。"
+}
