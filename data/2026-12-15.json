@@ -1,0 +1,146 @@
+{
+  "date": "2026-12-15",
+  "generated_at": "2026-12-15T09:05:00+08:00",
+  "title": "AI SDLC 每日動態｜2026-12-15",
+  "note": "涵蓋 12/10–12/14 的內容（上一期為 12/11）。本期沒有找到 Uber、Cloudflare 符合時間範圍的新文章。",
+  "items": [
+    {
+      "title": "Roblox：AI Code Review Agent 的架構、評測與規模化（Part 2）",
+      "url": "https://about.roblox.com/newsroom/2026/12/part-2-how-we-build-verify-and-scale-the-code-review-agent",
+      "image": "https://cms-media.roblox.com/assets/4800b4d0-92b4-4238-a8ae-da6c4a6f6c5c.webp",
+      "source": "Roblox Newsroom",
+      "published": "2026-12-14",
+      "summary": "Roblox 的 code review agent 每週審查逾 30,000 個變更，工程師採納 77% 的發現，過去一個月在工程師設定的護欄下自主核准了超過 15% 的已合併 PR。架構上以「exemplar 子代理」平行套用領域規則，並由至少兩家不同供應商的模型組成「parliament」交叉驗證，每次調整前都要先跑 600+ 筆歷史 PR 評測集。",
+      "takeaway": "把團隊踩過的坑寫成「程式樣式 + 失敗模式」範例，各自獨立檢查，不要全塞進一份 AGENTS.md；換模型或改 prompt 前，先用真實歷史 PR（含無問題的乾淨 PR）做回歸評測。",
+      "tags": [
+        "code-review",
+        "testing",
+        "AI 程式碼審查"
+      ]
+    },
+    {
+      "title": "Spotify：遷移做一半，AI agent 有 83% 的機率違反我們寫下的規則",
+      "url": "https://portal.spotify.com/blog/agents-broke-our-rules",
+      "image": "https://portal.spotify.com/_next/static/media/cover.1b4m3ngku9588.png",
+      "source": "Spotify Portal Blog",
+      "published": "2026-12-10",
+      "summary": "Spotify 在 Android 程式碼從 RxJava 遷往 Kotlin coroutines 的模組上做實驗：遷移前 88 次嘗試中有 73 次（83%）仍加入新的 RxJava，即使 AGENTS.md 明文禁止；遷移完成後 85 次中 0 次。agent 會跟著周遭程式碼走，而不是照文件規則做。",
+      "takeaway": "想讓 agent 遵守新標準，最有效的是把遷移做完並用 lint 強制規範，而不是在 AGENTS.md 多寫幾條規則。",
+      "tags": [
+        "coding-agents",
+        "developer-platforms",
+        "Spotify"
+      ]
+    },
+    {
+      "title": "Google Cloud：設計更好的迴圈，為多代理開發建立可靠護欄",
+      "url": "https://cloud.google.com/blog/topics/developers-practitioners/designing-better-loops-how-to-build-reliable-guardrails-for-multi-agent-coding",
+      "image": "https://storage.googleapis.com/gweb-cloudblog-publish/images/build-reliable-guardrails-for-multi-agent-.max-1400x1400.jpg",
+      "source": "Google Cloud Blog",
+      "published": "2026-12-11",
+      "summary": "Google 團隊做了 1,300+ 次評分實驗：通過 agent 自己寫的測試的 37 次執行中，有 27 次在隱藏答案集上失敗；用 prompt 要求「檢查 edge cases」會出現約 8 倍的過度宣稱，多加一個 reviewer agent 有時反而讓可靠性更差。真正有效的是機械式關卡，例如把 mutation testing 放進迴圈，並把存活的 mutant 當成修復清單回饋給 agent。",
+      "takeaway": "不要相信 agent 自寫測試的綠燈；在 CI 中加入 agent 看不到的驗收測試與 mutation testing gate。",
+      "tags": [
+        "testing",
+        "coding-agents",
+        "Google"
+      ]
+    },
+    {
+      "title": "Claude Code v2.1.347：新增 /eval-builder，用過去的 PR 測試 code review 設定",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.347",
+      "image": "https://opengraph.githubassets.com/9fcf1eae22e5655b0a76a2b3d33ef75223d214e50bbccd7b5285d58667407203/anthropics/claude-code/releases/tag/v2.1.347",
+      "source": "GitHub · anthropics/claude-code",
+      "published": "2026-12-14",
+      "summary": "新版加入 /eval-builder（付費方案 beta），可拿過去的 pull request 測試 /code-review，看修改 REVIEW.md 是否真的有幫助；同時新增拒絕 rm 家目錄或整顆磁碟等危險指令的檢查，以及 auto mode 被擋時的允許提示。",
+      "takeaway": "調整 review 規則時，用歷史 PR 做 A/B 比較，取代憑感覺修改 prompt。",
+      "tags": [
+        "code-review",
+        "coding-agents",
+        "Anthropic"
+      ]
+    },
+    {
+      "title": "GitHub Copilot 推出 Decision models（public preview）",
+      "url": "https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/",
+      "image": "https://blog.github.com/changelog-social/new-releases.jpg",
+      "source": "GitHub Changelog",
+      "published": "2026-12-12",
+      "summary": "Copilot SDK 的 decisions.ask 可在單一請求中針對共用 context 提出最多 32 個是非、選擇或評分問題，並回傳各答案的機率；CLI 也能用 copilot -p --decision 以 headless 方式在腳本與 workflow 中呼叫。",
+      "takeaway": "CI 或 issue triage 中的分類、路由判斷（要不要升級、該走哪個 workflow）可以改用便宜的結構化判斷模型，不必每次都花一整輪 chat。",
+      "tags": [
+        "ci-cd-deployment",
+        "developer-platforms",
+        "GitHub"
+      ]
+    },
+    {
+      "title": "InfoQ：在 AI 主導的系統現代化中建立信任——證據導向分析、明確標準與有界的 agent 迴圈",
+      "url": "https://www.infoq.com/articles/engineering-trust-ai-modernization/",
+      "image": "https://res.infoq.com/articles/engineering-trust-ai-modernization/en/headerimage/engineering-trust-ai-modernization-header-1796806798330.jpg",
+      "source": "InfoQ",
+      "published": "2026-12-14",
+      "summary": "QCon 認證架構師課程學員分享以 AI 做 legacy 現代化的經驗：每項架構發現都必須引用 repo 證據，否則標為未知；ORM 遷移時限制每個檔案的修復次數、遇到相同錯誤就中止，並回滾到上一個綠燈 commit。",
+      "takeaway": "用 agent 做大規模遷移時，把找引用交給 AST 工具、驗證交給 linter 與測試，LLM 只負責需要推理的轉換，並設定明確的重試上限與回滾點。",
+      "tags": [
+        "coding-agents",
+        "ci-cd-deployment",
+        "InfoQ"
+      ]
+    },
+    {
+      "title": "UNAGI：衡量 agentic coding 中開發者表現的框架（Microsoft 研究）",
+      "url": "https://arxiv.org/abs/2612.16094",
+      "source": "arXiv",
+      "published": "2026-12-10",
+      "summary": "Microsoft 研究者提出 UNAGI 方法論與實驗工具，衡量工程師如何指定目標、協調多個 agent 並驗證結果。24 人實驗發現，多數人在比自己認為「可持續」更多的平行 session 下拿到最高分，而自評上限從 1 到 10 個以上都有。",
+      "takeaway": "評估 AI 生產力時，要把短期產出與可持續負荷分開衡量，不要只看平行開了多少 agent。",
+      "tags": [
+        "productivity-measurement",
+        "研究"
+      ]
+    },
+    {
+      "title": "AWS 開源 Agent Tokenomics Framework，控管 AI agent 成本",
+      "url": "https://www.infoq.com/news/2026/12/aws-tokenomics-agent/",
+      "image": "https://res.infoq.com/news/2026/12/aws-tokenomics-agent/en/headerimage/generatedHeaderImage-1797261966031.jpg",
+      "source": "InfoQ",
+      "published": "2026-12-14",
+      "summary": "AWS 在 Bedrock AgentCore 上釋出參考實作：每輪對話把 token 與成本事件寫入 DynamoDB，並提供依使用者、agent、session 設定的配額與預算，在每次模型呼叫前檢查；prompt cache、模型路由等五種最佳化模式都能用 feature flag 切換並做基準比較。",
+      "takeaway": "在 agent 平台中內建每次呼叫前的配額檢查與成本事件，不要等帳單延遲數小時後才發現失控的執行。",
+      "tags": [
+        "developer-platforms",
+        "productivity-measurement",
+        "AWS"
+      ]
+    },
+    {
+      "title": "OpenAI 發布 GPT-6.3 Astra，Codex 新增 Persistent mode",
+      "url": "https://learn.chatgpt.com/docs/whats-new/gpt-63-astra",
+      "image": "https://learn.chatgpt.com/og/docs/whats-new/gpt-63-astra.png",
+      "source": "ChatGPT Learn",
+      "published": "2026-12-11",
+      "summary": "GPT-6.3 Astra 已在 ChatGPT、Codex 與 API 推出，主打程式、視覺設計，並能直接理解音訊與影片。Persistent mode 讓它針對單一請求連續工作數小時、自行檢查進度並嘗試不同做法，API 的 persistent reasoning beta 最多可運作 24 小時。",
+      "takeaway": "長時間自主執行的 token 用量會大幅增加，導入前要先定好目標驗收條件與成本上限。",
+      "tags": [
+        "coding-agents",
+        "OpenAI"
+      ]
+    },
+    {
+      "title": "Exa WebCode 2.0：評測 coding agent 的搜尋能力",
+      "url": "https://exa.ai/blog/webcode-2-0",
+      "image": "https://exa.ai/images/blog/webcode-2-0/cover.png",
+      "source": "Exa Blog",
+      "published": "2026-12-14",
+      "summary": "WebCode 2.0 是 600 題的 benchmark，題目都依賴模型訓練截止後才出現的函式庫與 API 變更；Exa 測試 Claude Code、Codex、Antigravity 與 GitHub Copilot，改用 Exa 搜尋後完成率提高 21–34%，每題解決成本也下降。（此為搜尋供應商自家的評測。）",
+      "takeaway": "agent 常卡在新版 SDK 或內部 API 的知識落差，可以讓 agent 能查到最新文件與 release notes，並把「依賴新 API」的題目放進內部評測。",
+      "tags": [
+        "testing",
+        "coding-agents",
+        "研究"
+      ]
+    }
+  ],
+  "highlight": "今日重點：Roblox、Spotify、Google 的結論一致——agent 的品質取決於你在迴圈中放了哪些機械式關卡（獨立評測、lint、mutation testing、回滾），而不是 prompt 寫得多好。"
+}
