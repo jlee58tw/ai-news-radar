@@ -1,0 +1,147 @@
+{
+  "date": "2026-12-21",
+  "generated_at": "2026-12-21T08:50:35+08:00",
+  "title": "AI SDLC 每日動態｜2026-12-21",
+  "note": "本期為週一，涵蓋 12/18（五）至 12/20 發布的內容（上一期為 12/18）。本期沒有找到 Spotify、Uber、Cloudflare 在時間範圍內、且屬於 AI SDLC 的新文章。",
+  "items": [
+    {
+      "title": "OpenAI 在 QCon AI NY：software factory 讓瓶頸從寫程式移到審查、合併、測試與部署",
+      "url": "https://www.infoq.com/news/2026/12/openai-software-factory/",
+      "image": "https://res.infoq.com/news/2026/12/openai-software-factory/en/headerimage/zhou-header-1200x630-1797448164974.jpg",
+      "source": "InfoQ",
+      "published": "2026-12-19",
+      "summary": "OpenAI 的 Jason Zhou 在 QCon AI New York 2026 分享 software factory 的經驗：OpenAI 累積第一個一百萬個 PR 約花六年，第二個一百萬個只花約六個月，但瓶頸「一直在移動」。他提到 agent 流量讓 OpenAI 的合併成功率掉到 90% 以下，因此小團隊花十週重建原始碼控制；測試方面因算力不足，合併前只跑精選的最小測試集、合併後才跑完整套件，並用「notarized pull」讓工程師在 main 壞掉時仍有可信的起點。他也說 OpenAI 多數變更可能已不經過傳統 IDE，審查 agent 會先以 shadow mode 和人工審查並行，直到決策可信為止。",
+      "takeaway": "導入 agent 後要預期瓶頸會移到 PR 審查、合併佇列、CI 與部署；可以先讓審查 agent 以只觀察的 shadow mode 累積和人工判斷的比對紀錄，再決定哪些變更可以不經人工。",
+      "tags": [
+        "coding-agents",
+        "code-review",
+        "ci-cd-deployment",
+        "OpenAI"
+      ]
+    },
+    {
+      "title": "Google 開源 SpannerCG：用 Spanner 上的程式碼圖，讓 coding agent 少用最多 50% token",
+      "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner/",
+      "image": "https://storage.googleapis.com/gweb-cloudblog-publish/images/cloud_databases_channel_hero_option1_2436x.max-2500x2500.png",
+      "source": "Google Cloud Blog",
+      "published": "2026-12-18",
+      "summary": "Google 推出開源的程式碼圖索引工具與 MCP 工具 SpannerCG，在 Spanner 上建立 repo 的符號、呼叫路徑與跨 repo 依賴關係圖，讓 Claude Code、Antigravity、Codex 等 agent 透過圖查詢取得精準的程式片段與影響範圍，取代多輪的檔案掃描。Google 內部在開源 repo 上的 A/B 測試顯示，agent 最多可少用 50% token、少做 65% 工具呼叫，但節省幅度會因程式碼結構、語言、模型推理強度與 harness 而異。平台團隊可在 CI/CD 中索引一次並隨 PR 合併增量同步，原始碼則留在客戶自己的環境內。",
+      "takeaway": "如果團隊的 agent 成本大量花在「找程式碼」，可以評估以共用的程式碼索引或依賴圖取代逐檔搜尋，並用自己的 repo 做有無索引的對照，確認實際節省幅度。",
+      "tags": [
+        "coding-agents",
+        "developer-platforms",
+        "Google"
+      ]
+    },
+    {
+      "title": "Databricks：用可靠性 software factory SLAyer 自動調查可用性下降並提出修正",
+      "url": "https://www.databricks.com/blog/using-lakebase-make-lakebase-more-reliable",
+      "image": "https://www.databricks.com/sites/default/files/2026-12/reliability-factory.png",
+      "source": "Databricks Blog",
+      "published": "2026-12-18",
+      "summary": "Databricks 打造名為 SLAyer 的可靠性 factory：每小時從正式環境遙測資料找出可用性下降，由 agent 調查根因，另一組 agent 檢查每個原因，證據支持時再開出 PR；所有調查、證據、判定與測試結果都存在 Lakebase Postgres，讓工作不受單一 agent 工作階段中斷影響。工程師在 Databricks App 上確認或退回每個原因，每個 PR 仍由工程師核准，不會自動部署。當同一個根因出現在三個以上且未被審查者退回的案例時，名為 Librarian 的 agent 會把它整理成可由程式檢查的特徵，之後符合的下降可直接交給工程師審查。",
+      "takeaway": "處理沒有觸發告警的小型故障時，可以把調查流程的狀態放進資料庫而不是聊天紀錄，並讓「提出原因」和「檢查原因」由不同 agent 負責；重複出現的根因則可沉澱成自動比對規則。",
+      "tags": [
+        "incident-response",
+        "coding-agents",
+        "Databricks"
+      ]
+    },
+    {
+      "title": "CodeRabbit：同樣人數下，每週合併 PR 從約 350 個增加到超過 10,000 個，途中撞上的八道牆",
+      "url": "https://www.coderabbit.ai/blog/we-went-28x-building-trust-while-shipping-fast",
+      "image": "https://www.coderabbit.ai/content/assets/we-went-28x-building-trust-while-shipping-fast/cover.png",
+      "source": "CodeRabbit Blog",
+      "published": "2026-12-18",
+      "summary": "CodeRabbit 的 David Loker 回顧團隊在人數不變下，每週合併 PR 從三月約 350 個增加到上週剛超過 10,000 個（28 倍），並依序說明遇到的瓶頸：信任不足、程式碼庫讓 agent 行為不一致、PR 太多太大、staging 環境不夠、CI 被拖垮甚至多次中斷、出貨速度超過人工監看正式環境的能力、缺乏成效衡量，以及人員適應。他們的做法包括把核心業務不變條件寫成 Lean 定理與 TLA+ 規格、事先定義哪些 PR 一定要人工審查、建立模擬環境 Hutch 與自動 QA、只測試受影響範圍、自動隔離 flaky test，以及追蹤完整與部分 revert。",
+      "takeaway": "加速寫程式後瓶頸會往下游移動，可以先盤點 staging、CI 與正式環境監看能否承受數倍的 PR 量；另外可從現在開始記錄每次 revert 與造成它的 PR，並規定碰到核心不變條件的變更一律由人審。",
+      "tags": [
+        "productivity-measurement",
+        "ci-cd-deployment",
+        "code-review",
+        "testing"
+      ]
+    },
+    {
+      "title": "Addy Osmani：為 coding agent 設計測試，測試越好，能放心交給 agent 的工作越多",
+      "url": "https://addyo.substack.com/p/testing-for-coding-agents",
+      "image": "https://substackcdn.com/image/fetch/$s_!SZPO!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fd698c3ce-b5a1-4445-8106-38fcf21fae1d_5120x3072.png",
+      "source": "Addy Osmani（Elevate）",
+      "published": "2026-12-20",
+      "summary": "Addy Osmani 認為提升 agent 成效最有效的方法，是讓它能自行檢查成果並修正；他指出 agent 適合的檢查要能一步執行、明確通過或失敗、失敗時提供有用訊息、結果確定且夠快。文章也提醒 agent 同時寫程式和測試時，兩者可能朝同一方向理解錯誤，因此建議先給定輸入與預期輸出、先寫測試並確認它會失敗，修 bug 前先寫重現測試；整合測試盡量用真實服務而非 mock，E2E 測試則約定「不改測試，只讓它通過」。他也介紹屬性測試與 TLA+ 規格，並強調 flaky test 應視為 bug。",
+      "takeaway": "把測試當成交給 agent 的驗收合約：驗收用的輸入與預期結果由人提供，整合測試用真實資料庫，關鍵使用者流程用 E2E 測試鎖住，並優先消除 flaky test，避免 agent 把偶發失敗當成可忽略。",
+      "tags": [
+        "testing",
+        "coding-agents"
+      ]
+    },
+    {
+      "title": "enaxia：在 100% 覆蓋率關卡下，讓自主 coding agent 合併的 PR 保持可靠",
+      "url": "https://enaxia.com/blog/autonomous-agents-100-percent-coverage-gate/",
+      "image": "https://enaxia.com/og/blog/autonomous-agents-100-percent-coverage-gate.png",
+      "source": "enaxia Engineering",
+      "published": "2026-12-19",
+      "summary": "enaxia 表示 12/12 至 12/18 合併了 853 個 PR，幾乎都由自主 coding agent 開啟，而每個 PR 都必須在真實的 workerd 環境中達到 100% 行、分支、函式與陳述式覆蓋率，且不允許 coverage-ignore 註解。他們認為 branches: 100 影響最大：永遠不會觸發的防禦性分支會讓 CI 失敗，迫使 agent 刪除它並收緊型別。約一半 PR 是測試相關變更，團隊刻意讓 PR 保持小而單一用途，讓嚴格關卡的檢查範圍可控。",
+      "takeaway": "當 agent 大量產出 PR 時，可以把覆蓋率門檻（特別是分支覆蓋率）設成自動關卡，取代逐行人工檢查；搭配小而單一用途的 PR，嚴格檢查的成本才負擔得起。",
+      "tags": [
+        "testing",
+        "ci-cd-deployment",
+        "coding-agents"
+      ]
+    },
+    {
+      "title": "Arize：coding agent harness 的演變，從大量提示與工具轉向行為修正與少數通用工具",
+      "url": "https://arize.com/blog/the-evolution-of-the-internals-of-coding-agent-harnesses/",
+      "image": "https://a-us.storyblok.com/f/573168272283007/1600x900/0144ea7d8b/harness-internals-hero.png",
+      "source": "Arize AI Blog",
+      "published": "2026-12-18",
+      "summary": "Arize 分析 OpenCode、Codex、Mistral Vibe 等開源 coding agent harness 的變化：模型變強後，harness 從大量指示模型怎麼寫程式，轉為著重修正模型行為；工具收斂成 shell 等少數通用工具，工具描述平均減少超過 50%。另一方面，harness 在非同步工作、沙箱與安全、壓縮與記憶等使用者功能上持續擴張，程式碼成長超過 20 倍；也有研究嘗試把 harness 縮到最小或串接工具呼叫，以提升效果並降低成本。",
+      "takeaway": "團隊自建或客製 agent 設定時，與其堆疊大量提示與專用工具，不如精簡工具、把力氣放在沙箱、權限、驗證與記憶等外圍機制上。",
+      "tags": [
+        "coding-agents",
+        "developer-platforms"
+      ]
+    },
+    {
+      "title": "The New Stack：從 AI 造成的正式環境事故，建立 code review 評分準則",
+      "url": "https://thenewstack.io/ai-code-review-rubric-2/",
+      "image": "https://cdn.thenewstack.io/media/2026/12/554a6974-planet-volumes-hs9aapz0qpa-unsplash.jpg",
+      "source": "The New Stack",
+      "published": "2026-12-19",
+      "summary": "一位工程師分享團隊如何從自家 AI 生成程式碼造成的事故出發，建立審查準則。例如 11/14 兩個 NestJS 後端同時故障，原因是多個模組各自建立資料庫 client 與連線池，加上 Prisma 預設讓閒置連線一直保持開啟，耗盡共用 MySQL 的連線。他們把「如果審查時問了什麼問題就能發現」整理成五個面向：資源生命週期、授權範圍、並行與冪等性、與既有架構一致、宣稱存在但實際沒有的功能；每個問題都附上明確的通過條件，並用自家已信任的程式碼校準，再把真實 diff 做成審查練習。",
+      "takeaway": "AI 寫的程式往往逐行看起來沒問題，問題出在檔案之間的關係；可以把團隊過去的事故轉成附有通過條件的審查問題，讓人工與 AI 審查都檢查資源數量、授權範圍與並行情境。",
+      "tags": [
+        "code-review",
+        "incident-response"
+      ]
+    },
+    {
+      "title": "OpenAI 在 QCon AI NY 主題演講：正式環境中 agent 的身分與授權",
+      "url": "https://www.infoq.com/news/2026/12/agent-identity-authorization/",
+      "image": "https://res.infoq.com/news/2026/12/agent-identity-authorization/en/headerimage/wang-header-1200x630-1797448082374.jpg",
+      "source": "InfoQ",
+      "published": "2026-12-18",
+      "summary": "OpenAI 的 Nancy Wang 指出，身分系統假設每個憑證背後都是人，但 agent 會代表多位使用者、產生子 agent，並長時間無人監督地執行，因此難的是授權：agent 可以做什麼、以誰的權限、用哪些憑證、有效多久。她以確認修補是否已部署到所有服務為例，說明共用服務帳號與直接沿用工程師權限都有問題，前者範圍過大，後者可能只看到部分服務卻回報全部已修補。她提出以請求為單位發出短期、最小權限的授權，讓授權紀錄補回稽核軌跡，並由沙箱外的監督元件處理憑證，使模型本身看不到密鑰。",
+      "takeaway": "讓 agent 執行跨服務的檢查或修復任務時，避免給它共用的長期憑證或工程師本人的權限；改為針對單一任務發出有期限、範圍最小的授權，並確保憑證不會進入模型的上下文。",
+      "tags": [
+        "coding-agents",
+        "developer-platforms",
+        "OpenAI"
+      ]
+    },
+    {
+      "title": "arXiv：把任務交給 GitHub Copilot cloud agent 的成本與後續修正",
+      "url": "https://arxiv.org/abs/2612.28460",
+      "source": "arXiv",
+      "published": "2026-12-17",
+      "summary": "這篇研究利用 AgentLogs 資料，分析 40,565 個公開 repo 中 363,624 個 Copilot cloud agent 任務的請求、成本與後續結果。約七成任務由撰寫程式（49.4%）與回報失敗（21.1%）發起；整體合併率 77%，代表約四分之一已結束的 agent PR 被拒絕。有後續引導的任務中，後續回合產生了 57% 的輸出 token，其中多為反覆修改（41.4%）。",
+      "takeaway": "評估 agent 成本時要把後續修正回合算進去；若團隊常需要多輪補充說明，先把任務與驗收條件寫清楚，可能比事後反覆修正更省成本與審查時間。",
+      "tags": [
+        "coding-agents",
+        "productivity-measurement",
+        "GitHub"
+      ]
+    }
+  ],
+  "highlight": "這期的共同訊號是：agent 讓寫程式變快之後，瓶頸移到驗證、審查與交付基礎建設。OpenAI 與 CodeRabbit 都描述瓶頸一路移到合併、CI、staging 與部署；Addy Osmani、enaxia 與 The New Stack 則分別從測試合約、覆蓋率關卡與事故衍生的審查準則，說明如何讓驗證自動化且可信。團隊可以先盤點下游流程的承載能力，並把驗收標準寫成 agent 能自行執行的檢查。"
+}
