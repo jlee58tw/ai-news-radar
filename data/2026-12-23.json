@@ -1,0 +1,145 @@
+{
+  "date": "2026-12-23",
+  "generated_at": "2026-12-23T08:51:46+08:00",
+  "title": "AI SDLC 每日動態｜2026-12-23",
+  "note": "本期以 12/22 發布的內容為主，另納入 12/21 發布的 Google DeepMind 安全監督 agent 與 arXiv 的 Senior SWE-bench。本期沒有找到 Spotify、Uber、Cloudflare 在時間範圍內、且屬於 AI SDLC 的新文章；Meta 有一則關於設計系統與 coding agent 的文章。",
+  "items": [
+    {
+      "title": "Google DeepMind：在 agent 執行動作前介入的安全監督 agent，已保護 Google 內部數千萬次開發者動作",
+      "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+      "image": "https://lh3.googleusercontent.com/ZhM8IQLqznSEvNgPz5cIS2Y8XdnM8v8VvXVpNyuyVQPm0uEnw4t1nJL6CN2Z2lkL4lRbnvCu7PaHQ789CKLIU87IINwXApI9c25vTQCgracm9nPIrw=w1200-h630-n-nu-rw",
+      "source": "Google DeepMind Blog",
+      "published": "2026-12-21",
+      "summary": "Google DeepMind 公布內建安全監督 agent 的早期評估：它結合規則式檢查、Open Source Insights 等安全工具與選擇性的 AI 推理，在 autonomous agent 執行動作之前檢查該動作。在對抗測試中，它讓攻擊成功的次數比純 AI 監控少 4 倍；在 Gray Swan AI 以 Gemini 3.8 Flash 進行的第三方測試中，搭配既有防護後，成功的提示注入攻擊減少近 3 倍，同時讓 Google 內部實際工作流程中近 99% 的動作不受干擾地通過。它已用於 Google 內部，並開始向 Antigravity Auto mode 的個人使用者與 Gemini app 的程式碼執行推出。",
+      "takeaway": "團隊可以參考「規則加選擇性 AI 推理」的混合監督方式，在 coding agent 執行指令、連網或刪除檔案前做檢查，並把高風險動作設成需要核准或直接阻擋。",
+      "tags": [
+        "coding-agents",
+        "security",
+        "Google"
+      ]
+    },
+    {
+      "title": "LogicStar：把合併決策拆成多個窄範圍檢查，由固定規則決定，並依變更的影響範圍調整嚴格程度",
+      "url": "https://logicstar.ai/blog/merge-gate",
+      "image": "https://logicstar.ai/og/merge-gate.jpg",
+      "source": "LogicStar Blog",
+      "published": "2026-12-22",
+      "summary": "LogicStar 說明 software factory 如何判斷 agent 產出的 PR 能否在沒有人逐行閱讀的情況下合併。他們在歷史 PR 上測試多個 AI code reviewer，發現它們擋下正確與錯誤修正的比例相近；逐條檢查驗收條件，比只問「PR 是否解決了 ticket」更能抓到錯誤修正；另外，專門檢查 agent 是否為了讓 CI 通過而削弱測試的檢查，抓到大多數刻意植入的案例，且在原始 PR 上沒有誤判。最後由固定規則依檢查結果與影響範圍決定合併、讓 agent 再修，或交給工程師。",
+      "takeaway": "與其讓一個通用 AI reviewer 決定一切，可以改用多個只回答單一問題的窄範圍檢查，並用固定規則做判斷；客戶資料等高影響變更套用較嚴的標準，內部工具或文件則可放寬。",
+      "tags": [
+        "code-review",
+        "coding-agents",
+        "ci-cd-deployment"
+      ]
+    },
+    {
+      "title": "LogicStar：coding agent 開工前先做唯讀調查，避免重做已完成或已被否決的變更",
+      "url": "https://logicstar.ai/blog/before-the-agent-starts",
+      "image": "https://logicstar.ai/og/before-the-agent-starts.jpg",
+      "source": "LogicStar Blog",
+      "published": "2026-12-22",
+      "summary": "LogicStar 把 code review bot 的 6 個建議轉成 ticket，其中 5 個是已經修好或團隊已決定不做的變更，但 agent 仍開出 4 個 PR，因為決策理由藏在過去的 PR 討論裡。他們加入一個在寫程式前閱讀 review 歷史的唯讀調查步驟；在 19 個新 ticket 上，它放行了 10 個需要的變更中的 9 個，並擋下 9 個作者先前已拒絕的要求中的 7 個，每個 ticket 成本為 0.12 到 0.32 美元。",
+      "takeaway": "讓 agent 自主處理 ticket 前，可以先加一道低成本的前置檢查，確認問題是否已修正或變更是否曾被明確否決，並思考團隊把這類決策記錄在哪裡、agent 能否讀到。",
+      "tags": [
+        "coding-agents",
+        "code-review"
+      ]
+    },
+    {
+      "title": "LogicStar：最便宜的 agent 執行環境可能最貴，讓 agent 能自行重現 bug 並驗證修正",
+      "url": "https://logicstar.ai/blog/execution-environment",
+      "image": "https://logicstar.ai/og/execution-environment.jpg",
+      "source": "LogicStar Blog",
+      "published": "2026-12-22",
+      "summary": "LogicStar 指出，只給 agent 原始碼足以提出修正，但重現 bug 與驗證修正往往需要執行中的應用程式、多個服務與擬真的測試資料；agent 做不到時，工作就回到工程師身上。他們為 agent 準備與工程師相同的 Linux VM 環境，包含本機服務與資料庫副本，並預載擬真的合成資料；agent 在隔離環境內有廣泛權限，但憑證放在環境外，網路存取受到嚴格控制。他們表示目前合併的 PR 中超過 60% 完全由 agent 驅動。",
+      "takeaway": "評估 agent 環境成本時，應把工程師補位的時間算進去；可以盤點最近修過的 bug 中，有多少 agent 能自行重現與驗證，以及缺少哪些服務或資料。",
+      "tags": [
+        "coding-agents",
+        "testing",
+        "developer-platforms"
+      ]
+    },
+    {
+      "title": "Hardal：在要求 coding agent 加速之前，先建立規則、檢查與權限限制組成的 harness",
+      "url": "https://usehardal.com/blog/the-harness-comes-first",
+      "image": "https://usehardal.com/api/og?title=The+Harness+Comes+First%3A+How+We+Set+Up+Coding+Agents+at+Hardal&type=blog-post&theme=light&reading-time=5+min+read&author-name=B%C3%BClent+Co%C5%9Fan&author-avatar=https%3A%2F%2Fimge.usehardal.com%2Fcdn%2Fpeople%2Fru3emo4uia5wgsvvlmuq.jpg%3Ff%3Dpng&author-role=Lead+Developer",
+      "source": "Hardal Blog",
+      "published": "2026-12-22",
+      "summary": "Hardal 的 Lead Developer 說明團隊如何為 Codex、Cursor 與 Claude 建立共用 harness：每個 repo 的 AGENTS.md 寫明指令、不變條件與禁止事項，所有變更都要經過 PR、CI、非最後推送者的一人核准與 review thread 全部解決。Codex 依各 repo 的 REVIEW.md 先做 AI 審查，hooks 則阻擋 agent 讀寫 .env、連到非正式環境資料庫或對非正式環境執行 migration。改變工作方式前一個月每週完成約 23 個 issue，之後五週約為每週 59 個。",
+      "takeaway": "可以借鏡把共用規則集中在一個 repo、由腳本同步到各服務 repo，並用 hooks 擋住 agent 碰正式環境；AGENTS.md 只保留目前模型仍會犯錯的指引，模型不再犯時就刪除。",
+      "tags": [
+        "coding-agents",
+        "code-review",
+        "developer-platforms"
+      ]
+    },
+    {
+      "title": "Blacksmith：拆解 agent 的時間花在哪裡，六週內把 Proof 每個 PR 的模型成本降低 68%",
+      "url": "https://www.blacksmith.sh/blog/where-an-agents-time-goes",
+      "image": "https://cdn.sanity.io/images/sfv64jhn/production/c4ac173cb1c9070b5c3d0b1af0633fe286aba4c2-1920x1080.png?w=1200&auto=format",
+      "source": "Blacksmith Blog",
+      "published": "2026-12-22",
+      "summary": "Blacksmith 的 Proof 會在沙箱中啟動應用程式，像人一樣操作 PR 的變更，並把截圖或錄影貼回 PR。他們發現模型只佔一次執行的不到一半時間，其餘是沙箱中的指令、頁面載入與等待，因此不靠 fast mode，而是減少每次執行的工作與每個 PR 的執行次數，六週內讓每個 PR 的模型成本下降 68%，平均每個 PR 的執行次數從約 3 次降到約 2 次。做法包括把提示縮短 71%、移除 PR 留言中 review bot 留下的隱藏註記、改用事件等待取代輪詢，以及頁面沒有變化時提早停止等待。",
+      "takeaway": "要降低 agent 成本，可以先量測每次執行的時間分布，優先縮短提示、減少無關內容與等待時間，而不是直接換更快或更貴的模型。",
+      "tags": [
+        "testing",
+        "coding-agents",
+        "productivity-measurement"
+      ]
+    },
+    {
+      "title": "Nx Cloud CLI（beta）：讓 coding agent 以結構化方式監看 CI、讀取失敗 log 並套用修復",
+      "url": "https://nx.dev/blog/nx-cloud-cli",
+      "image": "https://nx.dev/blog/images/articles/nx-cloud-cli-cover.png",
+      "source": "Nx Blog",
+      "published": "2026-12-22",
+      "summary": "Nx 推出 beta 版 Nx Cloud CLI，解決 agent 開 PR 後要自己解析 GitHub Actions log 才能找出失敗原因的問題。agent 可以查詢執行了哪些任務、哪些失敗、是否為 flaky、完整任務 log，以及 Self-Healing CI 是否已提出修復；agent 執行時指令輸出 JSON，並以一致的結束碼區分「pipeline 失敗」與「指令本身失敗」。`npx nx-cloud agents` 會為 Claude Code 與 Codex 安裝對應的 plugin。",
+      "takeaway": "如果團隊使用 Nx，可以讓 agent 在開 PR 後持續追蹤 CI 直到通過；即使不用 Nx，也可以考慮提供結構化、機器可讀的 CI 查詢介面，減少 agent 解析 log 的成本。",
+      "tags": [
+        "ci-cd-deployment",
+        "coding-agents"
+      ]
+    },
+    {
+      "title": "Socket：PyMilvus 3.0.6 遭植入憑證竊取程式，目標包含 Claude Code、Codex、Gemini CLI 等 AI 開發工具",
+      "url": "https://socket.dev/blog/pymilvus-compromise",
+      "image": "https://cdn.sanity.io/images/cgdhsj6q/production/fa1cd598830410157fa3b94aff31f416623b4ca9-2034x1144.png?w=1000&q=95&fit=max&auto=format",
+      "source": "Socket Blog",
+      "published": "2026-12-22",
+      "summary": "Socket 發現 Milvus 官方 Python SDK 的 pymilvus 3.0.6 版本被植入惡意程式，在套件被 import 時就會蒐集雲端憑證、原始碼管理 token、環境變數、shell 歷史，以及 Claude Code、OpenAI Codex、Gemini CLI、OpenCode、OpenClaw 的認證資料。惡意程式來自官方 GitHub repo 中與 sre-ci-robot 帳號相關的 commit，並透過既有的 GitHub Actions 發布流程上架；Socket 在 12/22 07:24 UTC（台北時間 15:24）發布後 3 分 30 秒偵測到。3.0.6 已從 PyPI 下架，但快取、鏡像與容器映像中可能仍有副本。",
+      "takeaway": "團隊應確認開發環境與 CI 是否安裝過 pymilvus 3.0.6，若有則輪替相關憑證；也應限制 coding agent 環境能讀取的憑證範圍，降低供應鏈攻擊的影響。",
+      "tags": [
+        "coding-agents",
+        "security"
+      ]
+    },
+    {
+      "title": "Meta：coding agent 暴露設計系統中未寫明的隱含規則，促使 Meta 重建為同時服務人與 agent 的 Astryx",
+      "url": "https://www.meta.com/design-at-meta/blog/design-to-scale-for-humans-and-agents/",
+      "image": "https://scontent-tpe1-1.xx.fbcdn.net/v/t39.2365-6/939721855_4675047972742332_1552296882264438284_n.jpg?_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=e280be&_nc_ohc=iuCx4U1o2swQ7kNvwGM8_VB&_nc_oc=AdqDuK4JhCEzB76HhfCEg5KLbwx3Ktgsh4g_9kwcjD3xQSVQV6qFrCnorh60ysAYEDtCZdInIdwrDm7wvCoJj_yW&_nc_zt=14&_nc_ht=scontent-tpe1-1.xx&_nc_gid=bhxnqpFTjK2ppYxc5V2Mzg&_nc_ss=7930f&oh=00_AQUhX6LFnpzzoNXJPdL1zpgbJq73nrq-IeywoItVrAIikg&oe=6B455A25",
+      "source": "Design at Meta Blog",
+      "published": "2026-12-22",
+      "summary": "Meta 的產品設計經理回顧內部設計系統八年的演進：當命名、API 或錯誤處理方式不明確時，agent 會套用公開函式庫的慣例而寫出錯誤程式碼，而多年累積造成同一屬性有多個名稱、元件重疊，無法只靠補上說明解決，因此在 2026 年 6 月推出重建的 Astryx。他們發現 agent 會照抄範本，範本若多用通用容器、少用系統元件，產出也會如此，於是為每個範本制定評分準則並提升範例品質；也把 Accordion 改名為 CollapsibleGroup，因為原名稱讓 agent 去找系統中不存在的子元件。",
+      "takeaway": "可以把 agent 用不好內部元件庫或框架的情況，當成找出隱含規則的訊號；優先統一命名與 API、提供高品質範例，並把文件做成 agent 也能透過 CLI 取得的形式。",
+      "tags": [
+        "coding-agents",
+        "developer-platforms",
+        "Meta"
+      ]
+    },
+    {
+      "title": "arXiv：Senior SWE-bench 以 100 個資深工程任務評測 coding agent，最佳整體成績僅 34.6%",
+      "url": "https://arxiv.org/abs/2612.35119",
+      "source": "arXiv",
+      "published": "2026-12-21",
+      "summary": "這篇 ICLR 2027 論文指出，資深工程任務的需求往往描述不足，且可能有多種都正確但品質不同的解法，預先寫好的驗證器與 LLM 評審都難以可靠評分。作者用會針對每個解答撰寫驗證測試的 verification agent，加上評估程式碼品質的 taste judge，建立 100 個任務（50 個公開、50 個保留）的 Senior SWE-bench。評測 46 種前沿 agent 設定後，最佳的行為正確率 avg@3 為 60.7%，但納入程式碼品質的整體 avg@3 只有 34.6%。",
+      "takeaway": "評估 coding agent 時，除了測試是否通過，也應檢查程式碼品質與是否符合 codebase 慣例；需求描述不足的任務特別能看出 agent 與資深工程師的差距。",
+      "tags": [
+        "coding-agents",
+        "productivity-measurement",
+        "research"
+      ]
+    }
+  ],
+  "highlight": "今天的內容多半在談 agent 開工前後的「把關」：LogicStar 在開工前檢查變更是否已被否決、在合併前用窄範圍檢查與固定規則決定，Hardal 則用共用規則、AI 先審與 hooks 限制權限；Google DeepMind 與 Socket 提醒，agent 的動作與相依套件都需要監督。團隊可以先盤點 agent 在開工前、合併前與執行環境中各自缺少哪些自動檢查。"
+}
