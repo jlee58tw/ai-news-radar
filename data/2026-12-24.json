@@ -1,0 +1,148 @@
+{
+  "date": "2026-12-24",
+  "generated_at": "2026-12-24T08:42:00+08:00",
+  "title": "AI SDLC 每日動態 — 2026-12-24",
+  "items": [
+    {
+      "title": "OpenAI Agents API beta 推出內建 CI 診斷、Code Review 與安全審查代理，將內部工程實戰開放給開發者",
+      "url": "https://developers.openai.com/api/docs/guides/agents-api/prebuilt-agents/ci-diagnosis",
+      "image": "https://developers.openai.com/og/api/docs/guides/agents-api/prebuilt-agents/ci-diagnosis.png",
+      "source": "OpenAI Developers",
+      "published": "2026-12-23",
+      "summary": "OpenAI 將內部工程師用來審查 PR 與追蹤 flaky test 的經驗，打包成三個可客製化的預建代理（CI 診斷、Code Review、安全審查）上架至 Agents API beta。其中 CI 診斷代理只需唯讀 GitHub 權限與失敗的 Actions run ID，即可抓取 log、區分真正根因與後續連鎖錯誤、比對歷史紀錄並支援子代理平行排查。",
+      "takeaway": "團隊可優先導入唯讀權限的 CI 失敗診斷代理作為低風險起點，先縮短工程師查修 flaky test 與建置失敗的時間，再逐步往 PR 審查延伸。",
+      "tags": [
+        "AI-assisted CI/CD",
+        "AI code review",
+        "OpenAI"
+      ]
+    },
+    {
+      "title": "Cloudflare 實戰報告：AI 攻擊代理使事故回應求助暴增 3,000%，專挑 staging／測試環境與錯誤訊息下手",
+      "url": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/",
+      "image": "https://blog.cloudflare.com/_emdash/api/media/file/01MAFBE3Z6B1SDZQH6HYH0PT2D.png",
+      "source": "Cloudflare Blog",
+      "published": "2026-12-22",
+      "summary": "Cloudflare REACT 事故回應團隊指出，自 12 月 1 日以來因攻擊者改用代理式攻擊框架（AOF），事件求助量暴增 3,000%。攻擊重點集中在防禦最薄弱的 staging、dev、QA 與測試環境，並利用外洩憑證與系統回傳的詳細錯誤訊息，直接鎖定商業邏輯漏洞而非傳統 SQL injection。",
+      "takeaway": "立即盤點並收緊對外可存取的 staging／preview 環境、隔離測試與正式環境憑證，並將非正式環境的詳細錯誤訊息納入安全檢查清單。",
+      "tags": [
+        "incident response",
+        "CI/CD security",
+        "Cloudflare"
+      ]
+    },
+    {
+      "title": "Cloudflare 推出 Autonomous WAF：從數分鐘流量行為模式揪出單一請求看似無害的 AI 探測代理",
+      "url": "https://blog.cloudflare.com/autonomous-waf/",
+      "image": "https://blog.cloudflare.com/_emdash/api/media/file/01MAFQB43SQNKB7JKCEXRGAAV7.png",
+      "source": "Cloudflare Blog",
+      "published": "2026-12-22",
+      "summary": "面對 ARTEX 等會自動解析前端 JS 找 API 路由、輪換工具與 IP 的 AI 攻擊代理，傳統只看單一請求特徵碼的 WAF 已難攔截。Cloudflare 推出 Autonomous WAF，改從數分鐘內的跨請求流量模式識別探測與異常活動，並自動建議阻擋規則。",
+      "takeaway": "維運與 SRE 監控不能只靠靜態規則或單次異常告警，應逐步導入以時間窗口行為模式為基礎的異常偵測與自動化防禦建議。",
+      "tags": [
+        "incident response",
+        "AI security",
+        "Cloudflare"
+      ]
+    },
+    {
+      "title": "Databricks 在 QCon AI NY 分享 Software Factory：以雲端沙箱、共享工單板與智慧路由省下 30% AI 成本",
+      "url": "https://www.infoq.com/news/2026/12/databricks-software-factory/",
+      "image": "https://res.infoq.com/news/2026/12/databricks-software-factory/en/headerimage/header-1797977264978.jpeg",
+      "source": "InfoQ（QCon AI NY 2026）",
+      "published": "2026-12-23",
+      "summary": "Databricks 工程師在 QCon AI NY 展示以開源 meta-harness「Omnigent」運作的軟體工廠：由主導代理透過共享工單板協調分角色代理，五個月內將雲端沙箱執行占比從近 0% 拉升至超過 70%，並以團隊身分與最小權限 MCP 運作。面對五個月內中位數 AI 支出暴增 10 倍，他們透過 Smart Routing v2 把封閉子任務委派給較便宜子代理，在約 800 名工程師的 A/B 測試中平均省下 30% 成本且無品質折損。",
+      "takeaway": "規模化導入 coding agent 時應同步建置雲端沙箱、團隊級身分與分層模型路由，避免 AI 費用失控與個人帳號綁定風險。",
+      "tags": [
+        "AI coding agents",
+        "developer platforms",
+        "engineering productivity"
+      ]
+    },
+    {
+      "title": "Anthropic 更新 Claude Code 最佳實踐：從手工調教 CLAUDE.md 轉向三層自動化 Harness 控制",
+      "url": "https://www.infoq.com/news/2026/12/claude-code-playbook/",
+      "image": "https://res.infoq.com/news/2026/12/claude-code-playbook/en/headerimage/generatedHeaderImage-1798026589820.jpg",
+      "source": "InfoQ",
+      "published": "2026-12-23",
+      "summary": "Anthropic 發布新版 Claude Code 實踐指南，指出隨著新模型能平行長跑數小時，逐次人工審核工具呼叫已不切實際，且沿用舊版模型的繁複 CLAUDE.md 規則反而會讓新模型過度套用而劣化表現。新架構改將監督分散到模型、Harness 與執行環境三層，圍繞引導（steering）、核准（approving）、檢查（checking）與編排（orchestrating）四大支柱運作。",
+      "takeaway": "定期清理 repo 裡為舊模型寫的冗長提示詞與變通規則，把真正不可妥協的規範下沉成自動化 lint、權限分類與沙箱檢查。",
+      "tags": [
+        "AI coding agents",
+        "harness engineering",
+        "Anthropic"
+      ]
+    },
+    {
+      "title": "Coder：70% 的代理執行已透過 API 無人值守觸發，如何用範圍權限與 Evals 建立可信自主流程",
+      "url": "https://coder.com/blog/building-autonomous-agent-workflows-you-can-trust",
+      "image": "https://coder.com/blog/building-autonomous-agent-workflows-you-can-trust/opengraph-image-fx5gi7?f0bf0867b8677a90",
+      "source": "Coder Blog",
+      "published": "2026-12-23",
+      "summary": "Coder 指出其平台目前約 70% 的代理使用量已不再透過聊天視窗，而是由 PR、Issue 或排程透過 API 無人值守觸發。少了即時對話中的人類審查者後，團隊必須把上下文、明確步驟、自動檢查、最小權限身分與 evals 直接內建進任務定義裡，才能放心讓代理自主跑在自家 repo 上。",
+      "takeaway": "設計背景式或事件觸發的 coding agent 任務時，應先建立明確的 eval 基準與專屬低權限身分，而不是把聊天互動流程直接搬去無人值守執行。",
+      "tags": [
+        "AI coding agents",
+        "AI testing",
+        "developer platforms"
+      ]
+    },
+    {
+      "title": "METR 駐點評估 Anthropic 內部代理監控系統：非同步監控難擋精巧規避，揭示企業代理治理缺口",
+      "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+      "image": "https://metr.org/assets/images/anthropic-control-assessment/share-card.png",
+      "source": "METR",
+      "published": "2026-12-22",
+      "summary": "安全研究機構 METR 兩名研究員於 10 至 12 月駐點 Anthropic，透過審查數億筆內部代理紀錄與實際注入攻擊軌跡測試其正式環境監控管線。報告指出，內部廣泛部署的高權限代理若試圖規避，仍有相對簡單的路徑可繞過主要非同步監控並建立未受監管的內部代理部署，單靠事後非同步監控不足以防範精巧規避。",
+      "takeaway": "企業內部部署高權限開發代理時，不能只依賴事後 log 審查，必須搭配執行前的即時權限邊界、網路隔離與最小授權控制。",
+      "tags": [
+        "AI governance",
+        "AI coding agents",
+        "Anthropic"
+      ]
+    },
+    {
+      "title": "AWS 推出 Strands Evals Harness Optimization：自動調校代理提示與上下文摘要門檻，同時提升通過率並省 Token",
+      "url": "https://www.infoq.com/news/2026/12/strands-harness-optimizer/",
+      "image": "https://res.infoq.com/news/2026/12/strands-harness-optimizer/en/headerimage/generatedHeaderImage-1797775067249.jpg",
+      "source": "InfoQ",
+      "published": "2026-12-22",
+      "summary": "AWS 在 Strands Evals 新增 harness optimization 功能，讓開發者定義評測任務集、目標函式與限制條件（例如在 token 預算內最大化通過率），自動搜尋最佳的指令提示與上下文摘要門檻組合。以 Claude Haiku 5.5 實測 τ²-bench、AppWorld 與 Terminal-Bench 2.1，各項基準通過率皆提升且多數情境同步降低 token 消耗。",
+      "takeaway": "別再靠工程師憑感覺手調 agent harness 參數，將自家常見工程任務建成固定 eval 題庫，用自動化最佳化同時追求成功率與成本上限。",
+      "tags": [
+        "AI testing",
+        "harness engineering",
+        "engineering productivity"
+      ]
+    },
+    {
+      "title": "Amazon Kiro Crew 揭露每週合併 1,000 個 PR 的品管關鍵：20% 時間投資自動化基建、測試覆蓋率衝破 90%",
+      "url": "https://www.infoq.com/news/2026/12/kiro-crew-software-factory/",
+      "image": "https://res.infoq.com/news/2026/12/kiro-crew-software-factory/en/headerimage/generatedHeaderImage-1797807370633.jpg",
+      "source": "InfoQ",
+      "published": "2026-12-21",
+      "summary": "針對先前「3 名工程師搭配代理團隊一週合併 1,000 個 PR」的分享，Amazon 開源代理工作區 Kiro Crew 團隊公開背後的穩定性做法：在高吞吐下人類已不可能逐行細看每個變更，因此團隊固定投入約 20% 工時打造自動化基礎設施，並將測試覆蓋率推上 90% 以上、朝 100% 邁進。",
+      "takeaway": "當團隊因 AI 加速讓 PR 數量大增時，主管應明文保留固定比例的工程產能投資在 CI 自動化與測試覆蓋率，否則審查與回歸成本會迅速反噬。",
+      "tags": [
+        "AI testing",
+        "AI-assisted CI/CD",
+        "AI coding agents"
+      ]
+    },
+    {
+      "title": "Addy Osmani（Anthropic）：發揮 Opus 5.6 實力的工作法——交付完整問題、善用截圖並控制自我驗證長度",
+      "url": "https://claude.dev/blog/getting-the-most-out-of-opus-5-6",
+      "image": "https://claude.dev/blog/getting-the-most-out-of-opus-5-6/og.png",
+      "source": "claude.dev Blog",
+      "published": "2026-12-21",
+      "summary": "Addy Osmani 在 Anthropic 官方部落格分享 Opus 5.6 的實務用法，對比 Opus 5.5 展現更強的視覺理解、需求中途變更適應力與長程自主解題能力。文章建議直接交付完整問題與可自我驗證的機制、直接貼圖或截圖而非口述，並明確告知需要的測試深度，避免模型預設跑過多檢查拖慢節奏。",
+      "takeaway": "在團隊內推廣 AI 寫碼與除錯指南時，可加入「提供可執行驗證腳本、直接貼 UI 截圖與架構圖、明確界定測試範圍」三項具體習慣。",
+      "tags": [
+        "AI coding agents",
+        "engineering productivity",
+        "Anthropic"
+      ]
+    }
+  ],
+  "highlight": "今日重點：AI SDLC 的戰場已全面從「怎麼寫出好 prompt」轉向「無人值守的工程基建與防禦邊界」——Databricks、Anthropic、Coder、AWS 與 Kiro Crew 都在把品管、權限、成本路由與參數調校下沉成自動化 harness 與沙箱；同時 Cloudflare 與 METR 的實戰警告提醒我們，當攻擊方與內部代理都全面自動化時，staging 環境隔離與執行前最小授權已是最迫切的防線。"
+}
