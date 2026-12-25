@@ -1,0 +1,142 @@
+{
+  "date": "2026-12-25",
+  "generated_at": "2026-12-25T08:44:08+08:00",
+  "title": "AI SDLC 每日動態 — 2026-12-25",
+  "note": "適逢歐美聖誕假期，近 24 小時新刊出文章較少，本次搜尋視窗依規則放寬至 2026-12-21 至 2026-12-24。",
+  "items": [
+    {
+      "title": "GitHub Copilot for JetBrains 更新：支援排程自動化（cron）、跨端點遠端 Session 與內部 MCP 免代理設定",
+      "url": "https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/",
+      "image": "https://blog.github.com/media/changelog/automations-cron-trigger-and-more-in-copilot-for-jetbrains/header.png",
+      "source": "GitHub Changelog",
+      "published": "2026-12-24",
+      "summary": "GitHub 為 JetBrains 版 Copilot 新增 cron 排程自動化與即時中止功能、支援將 inline chat 未套用變更無縫移轉至完整對話，並加入 MCP 互動表單（elicitation）與工具執行前的「退回加註解／複製指令審查」流程。同時開放「No proxy for」清單，讓企業在保留 HTTP proxy 的前提下直連內部 MCP 伺服器。",
+      "takeaway": "借鏡點：推動企業內部 IDE 導入代理與 MCP 時，可善用白名單免代理與指令審查退回機制，同時兼顧內網連通與執行安全。",
+      "tags": [
+        "AI coding agents",
+        "developer platforms",
+        "GitHub"
+      ]
+    },
+    {
+      "title": "Anthropic 揭露 Claude Approvals：以線上結果資料驅動 Code Review 政策，每週合併量暴增 12 倍仍將回滾率砍掉三分之二",
+      "url": "https://www.infoq.com/news/2026/12/ai-code-review/",
+      "image": "https://res.infoq.com/news/2026/12/ai-code-review/en/headerimage/generatedHeaderImage-1797945627209.jpg",
+      "source": "InfoQ",
+      "published": "2026-12-22",
+      "summary": "面對每週合併變更數從 3,099 暴增至 38,876 件，Anthropic 建立決定性政策引擎 Claude Approvals，以過去 12 個月真實事故、回滾與 canary 失敗資料訓練分類器，依風險將 PR 路由給 0、1 或 2 位人工審查者，成功抓出近 80% 歷史事故並大幅降低回滾率。導入過程也倒逼團隊重構 CLI 啟動路徑以隔離高風險模組，並以巢狀政策檔讓各團隊覆寫規則。",
+      "takeaway": "借鏡點：只加 AI reviewer 不改審批制度無法消滅 PR 塞車；應以真實線上事故與回滾資料校準風險分級，並透過架構隔離把低風險變更解放為零人工審批。",
+      "tags": [
+        "AI code review",
+        "engineering productivity",
+        "Anthropic"
+      ]
+    },
+    {
+      "title": "Stream 打造「每個阻斷意見都先自證」的 AI Code Reviewer：沙箱實測加對抗式複審，開發者修正率達 90%",
+      "url": "https://getstream.io/blog/ai-code-review-agent/",
+      "image": "https://getstream.io/assets/images/blog/ai-code-review-agent/cover-697f2b74.jpg",
+      "source": "Stream Blog",
+      "published": "2026-12-23",
+      "summary": "為解決 AI review bot 雜訊過多被開發者無視的問題，Stream 內部代理 Jeffery 每週審查約 1,000 個 PR，發文前會先在沙箱執行程式碼並以唯讀方式查核線上狀態，再把每條阻斷級意見交給第二個「專門反駁」的代理驗證。實測一週內作者修正了 90% 的阻斷級建議，雜訊率僅 6%，且會從開發者的反駁回饋中持續學習。",
+      "takeaway": "借鏡點：導入 AI Code Review 時可參考「沙箱取證 + 第二代理反駁」的兩段式設計，先把雜訊壓到個位數，工程師才會真正買單。",
+      "tags": [
+        "AI code review",
+        "AI coding agents",
+        "AI testing"
+      ]
+    },
+    {
+      "title": "Amplifying 2026 年 12 月 Coding Agent 市場實測：2.355 億筆公開產出中前三名佔 94%，16.3% 公開 PR 帶代理標記",
+      "url": "https://amplifying.ai/research/state-of-coding-agents",
+      "image": "https://amplifying.ai/twitter-image.png?754b8483df2ac5d9",
+      "source": "Amplifying",
+      "published": "2026-12-24",
+      "summary": "Amplifying 追蹤 GitHub 公開儲存庫 2.355 億筆可歸因提交與 PR，發現市場高度集中於前三名（Claude Code 單獨佔 84%，與 Cursor、Replit Agent 合計達 94%），其餘 24 個工具僅分食 2%。最新抽樣 3,994 筆公開 PR 中，已有 16.3% 帶有明確的公開代理訊號。",
+      "takeaway": "借鏡點：企業評估 AI 開發工具時可優先聚焦頭部生態與企業就緒度，並在團隊內部建立類似的 PR 歸因標記，才能客觀衡量導入成效。",
+      "tags": [
+        "engineering productivity",
+        "AI coding agents"
+      ]
+    },
+    {
+      "title": "InfoQ（Agile Testing Days）：AI 系統測試的核心仍是風險導向，但必須改用統計門檻與大規模飄移監控",
+      "url": "https://www.infoq.com/news/2026/12/testing-AI-systems/",
+      "image": "https://res.infoq.com/news/2026/12/testing-AI-systems/en/headerimage/header-1797858314418.jpg",
+      "source": "InfoQ",
+      "published": "2026-12-24",
+      "summary": "Dominique Mühlbauer 在 Agile Testing Days 指出，AI 帶來幻覺、偏誤與非決定性等新風險，但測試「透過蒐集資訊降低不確定性」的本質未變。團隊應把單次 pass/fail 改為統計門檻，透過大規模 evals 持續監控模型飄移，並針對整體系統而非單一模型進行測試。",
+      "takeaway": "借鏡點：團隊在建立 AI 功能或代理的 QA 流程時，可沿用既有風險測試框架，將驗收指標從單次斷言升級為多輪統計通過率與線上飄移監控。",
+      "tags": [
+        "AI testing",
+        "engineering productivity"
+      ]
+    },
+    {
+      "title": "arXiv（RepoDiet）：程式代理會寫扣但懂刪扣嗎？81.6% 通過安全閘門的清理補丁仍存在過度刪除",
+      "url": "https://arxiv.org/abs/2612.39207",
+      "source": "arXiv",
+      "published": "2026-12-23",
+      "summary": "新加坡國立大學與北京大學提出 RepoDiet 基準測試，以 Python 專案歷史清理紀錄評估代理在僅獲一般清理指示時的判斷力。結果顯示僅 56.8% 的首輪補丁完整移除目標，且即便通過回歸安全閘門，仍有 81.6% 包含超出範圍的刪除，其中部分甚至破壞公開 API，顯示「找到廢棄程式碼」與「知道何時停手」是兩種不同能力。",
+      "takeaway": "借鏡點：交給 coding agent 做重構或技術債清理時，務必明確限定刪除邊界並加上公開 API 相容性檢查，不可只看現有單元測試通過就放行。",
+      "tags": [
+        "AI coding agents",
+        "AI testing"
+      ]
+    },
+    {
+      "title": "OpenFrogNano-4B 開源發布：4B 迷你程式代理靠 Loop RL 將 SWE-bench Verified 從 40.73% 拉升至 61.33%",
+      "url": "https://www.infoq.com/news/2026/12/openfrognano-4b-coding-agent/",
+      "image": "https://res.infoq.com/news/2026/12/openfrognano-4b-coding-agent/en/headerimage/openfrognano-4b-1798142675192.jpeg",
+      "source": "InfoQ",
+      "published": "2026-12-24",
+      "summary": "Tiiny 以 Apache-2.0 授權開源 40 億參數程式代理 OpenFrogNano-4B，重現並擴展微軟 FrogNano-4B 的 Loop RL 方法，完整釋出訓練管線、794 筆合成任務資料集與評測框架。該模型在 SWE-bench Verified 達 61.33% avg@3（較基礎模型 Qwen3.5-4 的 40.73% 大幅躍升），在 SWE-bench Pro V2 也取得 51.61%。",
+      "takeaway": "借鏡點：小模型結合強化學習在特定程式任務的性價比快速拉近，對重視資料落地或高頻低成本 CI 修復的團隊，值得納入分層模型路由評估。",
+      "tags": [
+        "AI coding agents",
+        "engineering productivity"
+      ]
+    },
+    {
+      "title": "Expo 團隊推出 AI-Native 跨平台框架 Exact：以受限強型別語言讓編譯器與代理在建置期掌握所有相依性",
+      "url": "https://www.infoq.com/news/2026/12/exact-cross-platform-apps/",
+      "image": "https://res.infoq.com/news/2026/12/exact-cross-platform-apps/en/headerimage/google-gemma-scope-2-1798058309810.jpeg",
+      "source": "InfoQ",
+      "published": "2026-12-23",
+      "summary": "React 生態知名框架 Expo 的背後團隊打造「agent-native」跨平台框架 Exact，採用 Rust 執行環境與刻意受限的強型別語言 Contract（禁止遞迴迴圈、隱藏副作用鏈與重繪斷崖）。這讓編譯器與程式代理在建置期就能精準掌握 UI、schema 與資料同步的完整相依圖，只更新變動部分。",
+      "takeaway": "借鏡點：讓架構更適合 AI 代理協作的關鍵在於「縮小隱含副作用」——即便不換語言，在內部平台中強化型別約束與明確依賴邊界也能顯著提升代理穩定度。",
+      "tags": [
+        "developer platforms",
+        "AI coding agents"
+      ]
+    },
+    {
+      "title": "groundcover 推出 Investigations：值班工程師與 AI 代理共享事故工作區，並由獨立審查代理把關證據鏈",
+      "url": "https://www.infoq.com/news/2026/12/groundcover-investigations/",
+      "image": "https://res.infoq.com/news/2026/12/groundcover-investigations/en/headerimage/header-1797718731815.jpeg",
+      "source": "InfoQ",
+      "published": "2026-12-21",
+      "summary": "groundcover 發布面向生產事故的協作調查工具 Investigations，可由告警自動觸發或直接從 Slack 啟動。調查代理會建立假設樹並查詢 logs、metrics、traces 與 Kubernetes 遙測資料，每一項結論都須先經獨立 moderator 代理核對證據鏈，工程師也能即時檢視已查項目並介入調整方向。",
+      "takeaway": "借鏡點：在事故回應導入 AI SRE 時，「假設樹 + 查詢證據附掛 + 獨立審查代理 + Slack 即時介入」是兼顧排障速度與可信度的務實架構。",
+      "tags": [
+        "incident response",
+        "developer platforms"
+      ]
+    },
+    {
+      "title": "LeadDev（SmartBear 調查）：55% 銀行工程團隊因 AI 產碼快過測試而踩品質地雷，46% 曾讓 AI 程式碼在線上出包",
+      "url": "https://leaddev.com/ai/banks-are-shipping-ai-code-faster-than-they-can-test-it",
+      "image": "https://res.cloudinary.com/leaddev/image/upload/f_auto/q_auto/dpr_auto/c_limit,w_1920,h_1080/next/2025/02/tech-vs-bank-04.jpg",
+      "source": "LeadDev",
+      "published": "2026-12-21",
+      "summary": "SmartBear 最新調查指出，即使在向來謹慎的銀行與金融業，過去一年仍有 55% 團隊因 AI 寫碼速度超越測試量能而爆發品質問題，46% 曾將有缺陷的 AI 程式碼送上線導致故障，且 55% 坦言目前對 AI 產出的追蹤紀錄不足以應付稽核。報告建議將測試與審查量能對齊產碼量，並避免讓寫碼的代理自己驗收。",
+      "takeaway": "借鏡點：推動企業 AI Enablement 時，務必同步補齊自動化測試覆蓋、AI 產出稽核軌跡與「寫碼／驗證代理分離」原則，避免速度反噬線上穩定度。",
+      "tags": [
+        "AI testing",
+        "AI code review",
+        "engineering productivity"
+      ]
+    }
+  ],
+  "highlight": "今日重點：AI SDLC 的瓶頸正從「寫得快」全面轉向「驗得準、敢放行」——Anthropic 用真實事故資料與架構隔離讓低風險 PR 邁向零人工審批，Stream 與 groundcover 不約而同採用「沙箱／遙測取證 + 獨立第二代理反駁把關」壓低雜訊；而 RepoDiet 與 SmartBear 的數據則再次提醒我們，在 AI 產碼量暴增的時代，未同步升級刪除邊界、統計式測試與稽核軌跡，反而會把風險直接推上線。"
+}
