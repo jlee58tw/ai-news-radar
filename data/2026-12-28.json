@@ -1,0 +1,151 @@
+{
+  "date": "2026-12-28",
+  "generated_at": "2026-12-28T08:55:00+08:00",
+  "title": "AI SDLC 每日動態 2026-12-28",
+  "note": "聖誕假期期間新消息較少，本期時間範圍放寬至 12/21–12/27。",
+  "items": [
+    {
+      "title": "Evil Martians 實證研究：靜態型別並未讓 coding agent 解出更多題目",
+      "url": "https://www.infoq.com/news/2026/12/types-make-agents-no-better/",
+      "image": "https://res.infoq.com/news/2026/12/types-make-agents-no-better/en/headerimage/generatedHeaderImage-1798329026199.jpg",
+      "source": "InfoQ",
+      "published": "2026-12-27",
+      "summary": "Evil Martians 稽核多個多語言 SWE 基準並做對照實驗，發現 TypeScript 對 JavaScript、型別化 Ruby 對純 Ruby 的解題率沒有明顯提升；在 Ruby 實驗中型別工具反而吃掉 20–28% 的代理時間，且型別檢查報錯時代理多半只是設法讓它閉嘴，失敗主因仍是邏輯與設計錯誤。",
+      "takeaway": "別把「加型別」當成提升代理品質的預設解法，先用自家 repo 做 A/B 量測，再決定 harness 要不要掛 LSP 或型別檢查。",
+      "tags": [
+        "coding-agents",
+        "testing",
+        "productivity-measurement"
+      ]
+    },
+    {
+      "title": "Google 擴充 Android CLI 與 Android skills，讓 AI 代理涵蓋從 UI、測試到效能分析的完整流程",
+      "url": "https://www.infoq.com/news/2026/12/android-cli-skills-updates/",
+      "image": "https://res.infoq.com/news/2026/12/android-cli-skills-updates/en/headerimage/google-agetn-distraction-1798396090425.jpeg",
+      "source": "InfoQ",
+      "published": "2026-12-27",
+      "summary": "Android CLI 新增免 IDE/模擬器的 Compose 預覽輸出 PNG、Firebase Crashlytics 當機資料擷取、遠端裝置預約與手勢操作、效能 trace 與 heap dump 等能力；Google 也擴充官方 Android skills 庫，讓代理在測試、除錯、安全與上架合規上有可用的專業知識。",
+      "takeaway": "把內部平台的關鍵操作（看 crash、跑 profiling、驗 UI）包成 CLI ＋ skills，是讓 coding agent 能真正閉環驗證的低成本做法。",
+      "tags": [
+        "coding-agents",
+        "developer-platforms",
+        "testing",
+        "Google"
+      ]
+    },
+    {
+      "title": "GitHub Secret Scanning 新增 Anthropic OAuth token 偵測，並預設由 push protection 阻擋",
+      "url": "https://blog.github.com/changelog/2026-12-26-secret-scanning-adds-anthropic-and-baseten-detectors/",
+      "image": "https://blog.github.com/changelog-social/improvements.jpg",
+      "source": "GitHub Changelog",
+      "published": "2026-12-26",
+      "summary": "GitHub secret scanning 新增 Anthropic OAuth access/refresh token 與 client secret、Baseten API key 等偵測器；啟用 push protection 的 repo 會預設擋下 Anthropic OAuth 憑證的推送，Baseten key 外洩於公開 repo 時也會通報供應商撤銷。",
+      "takeaway": "AI 工具憑證已成為新的外洩熱點，確認組織 repo 都開啟 push protection，並把各家 AI API key 納入憑證輪替清單。",
+      "tags": [
+        "ci-cd-deployment",
+        "GitHub",
+        "Anthropic",
+        "security"
+      ]
+    },
+    {
+      "title": "GitHub Agentic Workflows「Agent of the Day」：議題分群代理連續三天撞上 LLM 呼叫預算、零產出",
+      "url": "https://github.github.com/gh-aw/blog/2026-12-25-agent-of-the-day/",
+      "image": "https://github.github.com/gh-aw/og/blog/2026-12-25-agent-of-the-day.png",
+      "source": "GitHub Agentic Workflows Blog",
+      "published": "2026-12-25",
+      "summary": "GitHub 公開檢視自家排程代理 aw-issue-clustering：三次執行共約 297 萬 tokens、80 個 turn，兩次因超過 500 次 LLM 呼叫上限而中斷，最後沒有寫出任何排序結果；文章建議重新評估 turn 預算，並在最終排序前做中途 checkpoint。",
+      "takeaway": "排程型代理要有預算監控與部分結果 checkpoint，並保留 staged（預覽不寫入）模式，避免燒完 token 卻一無所獲。",
+      "tags": [
+        "ci-cd-deployment",
+        "coding-agents",
+        "GitHub"
+      ]
+    },
+    {
+      "title": "arXiv〈The Last Line of Code!〉：代理式開發下軟體工程師角色如何被重塑",
+      "url": "https://arxiv.org/abs/2612.41096",
+      "image": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+      "source": "arXiv",
+      "published": "2026-12-24",
+      "summary": "南丹麥大學與奧胡斯大學透過一家公司 10 位工程師的個案與 8 位跨組織訪談發現，工程師的工作從可見的寫程式轉向指揮代理、為非自己撰寫的程式負責、決定代理權限，並提出「三明治模型」：上層是身分認同壓力，下層是公司推導入但治理不明。",
+      "takeaway": "推 AI 導入時要同步明確治理規則（誰負責、代理能做什麼），不要把合規責任默默丟給個別工程師。",
+      "tags": [
+        "coding-agents",
+        "productivity-measurement",
+        "research"
+      ]
+    },
+    {
+      "title": "LeadDev：AI 讓工程師「看起來」比實際更資深——評估年資的新方法",
+      "url": "https://leaddev.com/ai/ai-makes-engineers-look-more-senior-than-they-are",
+      "image": "https://res.cloudinary.com/leaddev/image/upload/f_auto/q_auto/dpr_auto/c_limit,w_1920,h_1080/next/2025/01/introvert-highlight-04-1.png",
+      "source": "LeadDev",
+      "published": "2026-12-23",
+      "summary": "作者提出「借來的資深度」：AI 能在幾分鐘內產出含多方案、遷移與回滾計畫的技術提案，讓產出品質不再能代表判斷力；建議主管在 1:1、code review 與事故檢討中追問決策理由，並給予有邊界的 ownership 觀察實際表現。",
+      "takeaway": "調整升遷與績效評估：看工程師如何做取捨與處理出錯，而不只看交付物多漂亮。",
+      "tags": [
+        "productivity-measurement",
+        "code-review",
+        "incident-response"
+      ]
+    },
+    {
+      "title": "arXiv PEB：在持續運作的正式系統上評測 AI 代理，76% 自稱完成的任務在系統繼續運轉後不及格",
+      "url": "https://arxiv.org/abs/2612.37838",
+      "image": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+      "source": "arXiv",
+      "published": "2026-12-22",
+      "summary": "Production Engineering Benchmark 以 41 個資料工程、基礎設施、ML、SRE 任務，讓代理在仍在服務的系統上透過 git 與部署流程上線變更，並重播後續流量與排程來評分與記錄損害；40 個模型中最佳者僅完整解出 31% 執行，代理回報完成的執行有 76% 在系統繼續運轉後得分低於 0.5。",
+      "takeaway": "評估代理不能信它自己的「done」，要在 staging 重播真實流量／排程驗證結果，並把「不安全就不上線」列為合格行為。",
+      "tags": [
+        "ci-cd-deployment",
+        "incident-response",
+        "testing",
+        "research"
+      ]
+    },
+    {
+      "title": "OpenAI GPT-Ada 進入 GitHub Copilot 私人預覽，主打長時間、多代理協作的複雜開發任務",
+      "url": "https://blog.github.com/changelog/2026-12-21-gpt-ada-is-now-in-private-preview-for-github-copilot/",
+      "image": "https://blog.github.com/media/changelog/gpt-ada-is-now-in-private-preview-for-github-copilot/social.png",
+      "source": "GitHub Changelog",
+      "published": "2026-12-21",
+      "summary": "GitHub 宣布 OpenAI 的 GPT-Ada 以私人預覽形式開放給部分 Copilot Business／Enterprise 客戶，定位為長時間執行的複雜程式工作，可在既有做法卡關時質疑假設、協調多個代理追查細微錯誤並比較修法，涵蓋 VS Code、Copilot CLI、cloud agent 等介面。",
+      "takeaway": "新模型先透過 Copilot 的模型政策限定試用群組，用團隊真實的難題（如 flaky bug、跨 repo 問題）做評估，再決定是否擴大開放。",
+      "tags": [
+        "coding-agents",
+        "GitHub",
+        "OpenAI"
+      ]
+    },
+    {
+      "title": "arXiv ProgramBench Pro：coding agent 黑箱重建 37 個真實 GUI 應用，最佳僅 69.1 分",
+      "url": "https://arxiv.org/abs/2612.33947",
+      "image": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png",
+      "source": "arXiv",
+      "published": "2026-12-21",
+      "summary": "代理只能透過黑箱介面探索參考軟體，在 8 小時內從零重建全端 Web、桌面與 TUI 應用；11 個前沿模型、21 種設定中最佳得分 69.1，有 7 個模型最佳也低於 35，且常誤判剩餘工作量與完成度，多代理平行探索與差異驗證可提升覆蓋率。",
+      "takeaway": "長任務要由獨立驗證者依情境 checkpoint 判定完成，不要讓代理自我宣告完工。",
+      "tags": [
+        "coding-agents",
+        "testing",
+        "research"
+      ]
+    },
+    {
+      "title": "Salesforce Engineering：做代理很容易，要在正式環境營運代理需要平台",
+      "url": "https://engineering.salesforce.com/ai-agent-platforms-building-agents-is-easy-running-them-in-production-takes-a-platform/",
+      "image": "https://engineering.salesforce.com/wp-content/uploads/2026/12/AI-Agent-Platforms-Building-Agents-Is-Easy-Running-Them-in-Production-Takes-a-Platform-2.jpg",
+      "source": "Salesforce Engineering",
+      "published": "2026-12-21",
+      "summary": "Salesforce AI 平台工程負責人分享將五套舊 AI stack 整併為統一平台的經驗：coding agent 讓各團隊很快做出代理 demo，但多租戶、多模型供應商、跨區部署、成本、可觀測性與模型行為漂移等營運問題，需要共用平台承擔。",
+      "takeaway": "在各團隊自建代理前，先規劃共用的模型閘道、觀測與成本控管層，避免重複造輪子與治理破口。",
+      "tags": [
+        "developer-platforms",
+        "ci-cd-deployment"
+      ]
+    }
+  ],
+  "highlight": "本期多篇研究指向同一件事：代理說「完成」不等於真的完成——PEB、ProgramBench Pro 與 Evil Martians 都顯示驗證必須由獨立機制、在接近真實的環境執行，GitHub 自家排程代理的預算失控案例也提醒要替代理設好 checkpoint 與預覽模式。"
+}
