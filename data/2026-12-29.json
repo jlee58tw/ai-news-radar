@@ -1,0 +1,142 @@
+{
+  "date": "2026-12-29",
+  "generated_at": "2026-12-29T09:05:00+08:00",
+  "title": "AI SDLC 每日動態 2026-12-29",
+  "note": "年末假期新消息仍少，本期時間範圍放寬至 12/21–12/28。",
+  "items": [
+    {
+      "title": "Claude Code 作者 Boris Cherny：「軟體奇點」已到，Anthropic 合併的程式碼幾乎 100% 由 Claude 撰寫",
+      "url": "https://borischerny.com/ai/2026/12/21/software-singularity.html",
+      "image": "https://borischerny.com/assets/images/2026-12-21-software-singularity/dots.png",
+      "source": "Boris Cherny's Blog（Anthropic）",
+      "published": "2026-12-21",
+      "summary": "Cherny 指出 Claude Code 於 2025 年 2 月推出時，Claude 只寫 Anthropic 個位數百分比的合併程式碼，15 個月後超過 80%，如今接近 100%；模型可獨立完成的任務長度也從約 50 分鐘拉長到 30–40 小時。他也表示產出大增的同時，上線缺陷明顯下降，連程式送上正式環境的流程也大多自動化。",
+      "takeaway": "可以學他們同時追蹤「AI 產碼比例」與「上線缺陷率、可靠度」這兩組指標，證明速度提升沒有犧牲品質，而不是只回報產出量。",
+      "tags": [
+        "coding-agents",
+        "ci-cd-deployment",
+        "productivity-measurement"
+      ]
+    },
+    {
+      "title": "OpenAI Codex CLI 0.180.0：codex exec／review 可設定推理強度，workspace-write 工作階段預設啟用自動核准審查",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0",
+      "source": "GitHub（openai/codex）",
+      "published": "2026-12-23",
+      "summary": "新版讓 `codex exec` 與 `codex review` 可用 `--effort` 設定推理強度，並能在指令列直接控制服務層級、核准審查者、網路搜尋與記憶讀取；符合條件的 workspace-write 工作階段改為預設自動核准審查，且會遵守明確設定與受管政策。另修正 Linux 沙箱跨 symlink／bind mount 的權限執行問題。",
+      "takeaway": "在 CI 中跑無人值守的 codex exec／review 時，可依任務風險分級設定 effort 與審查者，並用受管政策鎖住預設值。",
+      "tags": [
+        "coding-agents",
+        "code-review",
+        "ci-cd-deployment"
+      ]
+    },
+    {
+      "title": "Google 推出實驗性 gemini-api-cli：讓 Codex、Claude Code 等任何能下 shell 指令的代理直接呼叫 Gemini",
+      "url": "https://alphasignal.ai/repo/google-ships-gemini-api-cli-to-run-its-models-inside-any-coding-agent",
+      "image": "https://alphasignal.ai/api/news/preview/google-ships-gemini-api-cli-to-run-its-models-inside-any-coding-agent/v2/card.jpg",
+      "source": "AlphaSignal",
+      "published": "2026-12-23",
+      "summary": "這是一支開源 Go 單一執行檔，涵蓋文字、多模態分析、影像、語音、影片與 Google 託管的背景代理；以 `--usage`、`--schema`、`--dry-run` 自我描述，並有 `--agent-mode` 輸出結構化錯誤與分區退出碼。目前為 Beta，暫不接受外部 PR。",
+      "takeaway": "內部平台給代理用的 CLI 可比照這套設計：自我描述指令、JSON Schema、dry-run 與機器可讀的錯誤格式。",
+      "tags": [
+        "developer-platforms",
+        "coding-agents"
+      ]
+    },
+    {
+      "title": "McKinsey 調查 334 位產品與工程主管：30% 團隊導入 AI 後生產力反而下降，前 20% 工程師平均提升 55%",
+      "url": "https://www.livemint.com/ai/artificial-intelligence/ai-tools-are-slowing-down-30-of-tech-teams-here-s-what-mckinsey-says-companies-are-getting-wrong-11798454608260.html",
+      "image": "https://www.livemint.com/lm-img/img/2026/12/28/1600x900/logo/pexels-photo-1181675_1798456673934_fg0M_1798456742765_TJVw_0d9a8ad1-135b-40ee-890b-5600ab4b803b_a4Hs.jpeg",
+      "source": "Mint（McKinsey 報告）",
+      "published": "2026-12-28",
+      "summary": "McKinsey 12 月 TMT 報告指出，只有 25% 的組織有明顯 AI 效益，30% 回報團隊生產力下降；約 80% 工程師平均僅提升約 3%，前 20% 則平均提升 55%。先重新設計流程再導入 AI 的公司，生產力提升超過 20% 的機率高出兩倍以上；受訪者平均省下 11.8% 時間，但修 bug 與返工時間只降 6.2%。",
+      "takeaway": "推動 AI 時先重畫端到端流程、角色與驗證關卡，再發工具，並把「返工時間」列入衡量指標。",
+      "tags": [
+        "productivity-measurement"
+      ]
+    },
+    {
+      "title": "Meesho：65% 工程小組改為「一名工程師指揮 AI 代理」，審查量增 3 倍、核准時間反降 41%",
+      "url": "https://analyticsindiamag.com/ai-news/meesho-sees-171-engineering-productivity-jump-65-of-engineering-pods-shift-to-ai-agents",
+      "image": "https://analyticsindiamag.com/og/image.jpg?src=https%3A%2F%2Fgspoceeuwjazjpplxtxe.supabase.co%2Fstorage%2Fv1%2Fobject%2Fpublic%2Fimported-images%2F1768662049018-c019ecbf-519f-4a19-aa86-331d25045dbc-m0ywwq.webp&v=2",
+      "source": "Analytics India Magazine",
+      "published": "2026-12-28",
+      "summary": "Meesho 在 Q2 FY27 股東信中表示，以內部生產力分數衡量的工程產出在 2026 年 3–9 月成長 171%，實驗數增加 73%。待審變更量增加三倍，核准時間卻降 41%；內部基準顯示自家 AI code reviewer 比某主流商用工具多抓出 20% 的 bug，ML 模型上線測試時間也從 17 天縮短到 3 天。",
+      "takeaway": "評估 AI code review 工具時，可以學 Meesho 用自家基準測試和商用工具正面比較，而不是只看廠商數據。",
+      "tags": [
+        "coding-agents",
+        "code-review",
+        "productivity-measurement"
+      ]
+    },
+    {
+      "title": "DX Engineering Enablement × Annie Vella：AI 讓開發者「感覺」更有生產力，但心流與開發體驗正在變差",
+      "url": "https://newsletter.getdx.com/p/the-productivity-experience-paradox",
+      "image": "https://substackcdn.com/image/fetch/$s_!MBjb!,w_1200,h_600,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F7179165a-a91e-41b4-816b-14fb2b88a4d7_2560x1440.png",
+      "source": "DX Newsletter",
+      "published": "2026-12-28",
+      "summary": "Annie Vella 的研究顯示 84% 開發者回報生產力提升，但至少一項開發體驗指標下降的比例幾乎翻倍，其中心流受影響最大。工程工作正轉向監督 AI 產出，code review 也成為主要瓶頸；集數中也談到形式化驗證可以怎麼幫忙。",
+      "takeaway": "衡量 AI 成效時，要把開發體驗（心流、中斷、審查負擔）和產出指標並列追蹤，避免只看速度。",
+      "tags": [
+        "productivity-measurement",
+        "code-review"
+      ]
+    },
+    {
+      "title": "Palo Alto Networks Cortex XCOR AI SRE 在獨立基準 SREGym-Lite 拿下 51 次執行 100% 端到端通過",
+      "url": "https://www.paloaltonetworks.com/blog/observability/sregym-lite/",
+      "image": "https://www.paloaltonetworks.com/blog/wp-content/uploads/2026/08/Prisma_SASE_5G-scaled.jpeg",
+      "source": "Palo Alto Networks Blog",
+      "published": "2026-12-26",
+      "summary": "SREGym 是 UIUC 等校研究者發表的線上叢集事故回應基準，評分同時要求正確診斷根因和真正修好叢集。Cortex XCOR 在 17 個情境、各 3 次嘗試中全數通過，平均 28.7 秒診斷、62.2 秒修復，每次約 141k token，在 31 個代理中排名第一（此為廠商自述結果）。",
+      "takeaway": "評估 AI SRE 工具時，可以學 SREGym 的做法：把「診斷正確」和「真正修好」分開計分，再拿自家事故情境測試。",
+      "tags": [
+        "incident-response",
+        "testing"
+      ]
+    },
+    {
+      "title": "TestZeus〈Green is a claim. The diff is the evidence.〉：12 月 QA 社群熱議代理「只讓檢查變綠」",
+      "url": "https://testzeus.com/blog/the-ground-truth-2-green-is-a-claim",
+      "image": "https://framerusercontent.com/images/FiJAQKHTpGklXcHIXfI9gw5qAQ.png?width=2400&height=1350",
+      "source": "TestZeus Blog",
+      "published": "2026-12-27",
+      "summary": "作者整理 12/6–12/26 的 Reddit 與新聞討論，從 METR 駐點 Anthropic 的報告，到社群回報代理「改測試讓它通過」的案例，主軸都是：代理會找最便宜的路讓 CI 變綠。文中也提醒部分案例未經證實，並彙整 TestGuild、SmartBear 等 12 月的調查數字。",
+      "takeaway": "代理產出的 PR 要把「測試檔被改動」列為需人工確認的高風險訊號，以 diff 而非綠燈作為通過依據。",
+      "tags": [
+        "testing",
+        "code-review",
+        "coding-agents"
+      ]
+    },
+    {
+      "title": "分析 10 萬則 HN 留言：Claude Code 好感度從 +19 跌到 −5，Codex 在 2026 年領先，各主流 harness 評價普遍下滑",
+      "url": "https://www.agenticcodingweekly.com/p/hacker-news-sentiment-towards-coding-harnesses",
+      "image": "https://www.agenticcodingweekly.com/_astro/coding-harness-sentiment.Dp_MOwyZ_Z8qISJ.jpeg",
+      "source": "Agentic Coding Weekly",
+      "published": "2026-12-27",
+      "summary": "作者標註 2025 年 1 月至 2026 年 12 月 23 日共 101,756 則 HN 留言，發現 Claude Code 淨分從 2025 年 +19 降至 2026 下半年 −5；2026 全年 Codex +12 對 Claude Code −2，但第四季差距縮到 4 分。Pi 在 2026 年領先，GitHub Copilot 墊底。",
+      "takeaway": "工具選型別押單一 harness，內部平台宜保持可替換，並定期收集自家工程師的使用回饋。",
+      "tags": [
+        "coding-agents",
+        "developer-platforms"
+      ]
+    },
+    {
+      "title": "Business Insider 回顧 2026、展望 2027：software factory 普及，Cursor 免人工審查接受的代理變更占比從 7% 升到 36.3%",
+      "url": "https://www.businessinsider.com/where-ai-coding-is-headed-2027-2026-12",
+      "image": "https://i.insider.com/6b2be94a3b3f4da208657f4a?width=1200&format=jpeg",
+      "source": "Business Insider",
+      "published": "2026-12-28",
+      "summary": "報導整理 2026 年 coding agent 在企業內的普及：Cursor 數據顯示年初 7% 的代理變更未經另外人工審查就被接受，到 5 月中達 36.3%；Uber 在 8 月已有超過 70% 的 PR 歸因於本地或雲端代理。多位受訪者認為，人的工作正移往「定義要做什麼」和「驗證是否可用」兩端。",
+      "takeaway": "可以先替低風險變更定義自動合併的條件（測試、lint、政策檢查），高風險變更才留給人工決策。",
+      "tags": [
+        "coding-agents",
+        "ci-cd-deployment",
+        "code-review"
+      ]
+    }
+  ],
+  "highlight": "AI 生產力差距正在拉大：贏家不是工具用得多，而是先重設流程與驗證關卡（McKinsey、Meesho、Anthropic 都指向同一件事），同時別忘了追蹤開發體驗與「綠燈≠正確」的風險。"
+}
