@@ -1,0 +1,148 @@
+{
+  "date": "2026-12-30",
+  "generated_at": "2026-12-30T08:42:00+08:00",
+  "title": "AI SDLC 每日動態 — 2026-12-30",
+  "note": "年底假期新文較少，部分條目放寬到近 3–8 天內尚未報導過的重要內容。",
+  "items": [
+    {
+      "title": "LangChain：用「每個 merged PR 成本」衡量 coding agent ROI，一半花費沒變成 PR",
+      "url": "https://www.langchain.com/blog/engineering-leaders-roi",
+      "image": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b2c5cb3e86a230c00b1d4f0_eng-roi.png",
+      "source": "LangChain Blog",
+      "published": "2026-12-29",
+      "summary": "LangChain 工程 VP Alexander Lunev 分享內部做法：以「每個完成任務成本」與「每個 merged PR 成本」兩個指標，按任務類型與團隊拆解 coding agent 花費，並提出工程主管該回答的五個問題。他們發現約一半的 agent 花費沒有落成 PR，其中多數是調查類工作。",
+      "takeaway": "把 agent token 帳單和 PR／任務對起來，先回答「錢花去哪、每個 merged PR 多少錢、哪些團隊可改用便宜模型」，再談業務價值。",
+      "tags": [
+        "productivity-measurement",
+        "coding-agents",
+        "LangChain"
+      ]
+    },
+    {
+      "title": "QCon AI NY 2026：Peter Bell 談 coding agent 時代的工程組織與軟體工廠",
+      "url": "https://www.infoq.com/news/2026/12/future-engineering-org/",
+      "image": "https://res.infoq.com/news/2026/12/future-engineering-org/en/headerimage/generatedHeaderImage-1798560678206.jpg",
+      "source": "InfoQ",
+      "published": "2026-12-29",
+      "summary": "Gather.dev CTO Peter Bell 指出只給工程師更快的工具效益有限，因為 review 與部署佇列才是瓶頸；擴大 agent 規模需要共用的 sandbox、治理、model router、eval 與受管的 skills library。他也點出軟體工廠的兩個難題：外部副作用的 exactly-once，以及偵測「行程活著但 agent 已卡住」的 liveness。",
+      "takeaway": "把 agent 的 context 從單一 markdown 演進成有範圍與時效的結構化規則，並加人工審核衝突，避免 agent 自動學習讓 context 越學越爛。",
+      "tags": [
+        "coding-agents",
+        "developer-platforms",
+        "QCon"
+      ]
+    },
+    {
+      "title": "arXiv：被記成「人類」的 agent 工作，會灌水 coding agent 導入效果的量測",
+      "url": "https://arxiv.org/abs/2612.41889",
+      "source": "arXiv",
+      "published": "2026-12-25",
+      "summary": "Claude Code、Codex、Cursor 都用執行者本人的帳號開 PR，只排除 bot 帳號會把 agent 工作算成人類。研究追蹤 1,600 多個專案並做預先註冊驗證，發現「無第二人審核就 merge」比例的上升約有 57% 是這種誤判造成的。",
+      "takeaway": "內部量測 AI 生產力時，要在 PR 上標記 agent 來源（trailer／label），不能只靠帳號區分人與 bot。",
+      "tags": [
+        "productivity-measurement",
+        "research",
+        "code-review"
+      ]
+    },
+    {
+      "title": "FlashCodeReview：廣度優先推理的 agentic code review，token 最多省 97%",
+      "url": "https://arxiv.org/abs/2612.45092",
+      "image": "https://arxiv.org/abs/2612.45092v1/FlashCodeReview_method.png",
+      "source": "arXiv",
+      "published": "2026-12-28",
+      "summary": "上海交大團隊提出先把 diff 相關定義、呼叫點一次收齊，再讓「一般錯誤」與「情境回歸」兩個 agent 平行審查的 code review 系統。在三個 benchmark 上 F1 優於四個現有方法，速度最高快 7.3 倍，97.4% 的 PR 能在 60 秒內出完整報告。",
+      "takeaway": "自建 AI review 時，先用 diff 位置與符號預抓證據、限制每組只能一批平行讀檔，可大幅壓低每個 PR 的成本與延遲。",
+      "tags": [
+        "code-review",
+        "research"
+      ]
+    },
+    {
+      "title": "OpenAI Codex Cloud 支援 iPhone／iPad app 即時預覽",
+      "url": "https://siliconangle.com/2026/12/28/openais-codex-cloud-adds-support-for-live-app-previews-on-iphones-and-ipads/",
+      "image": "https://images.siliconangle.com/blogs.dir/1/files/2026/12/Screenshot-from-2026-12-29-11-09-49.png",
+      "source": "SiliconANGLE",
+      "published": "2026-12-28",
+      "summary": "OpenAI 宣布在 Codex Cloud 描述想做的 iOS app 後，可在桌面或手機上邊聊邊操作 app 的即時預覽並迭代，不需要 Mac；開放給 ChatGPT Plus、Pro、Business 方案。",
+      "takeaway": "雲端 agent 加上可互動預覽，讓 PM／QA 能直接驗收 agent 產出；行動團隊可評估把預覽環境接進 agent PR 流程。",
+      "tags": [
+        "coding-agents",
+        "OpenAI",
+        "testing"
+      ]
+    },
+    {
+      "title": "AWS 詳解 Bedrock Managed Agents for OpenAI：在 Bedrock 跑 Codex harness",
+      "url": "https://thenextweb.com/news/aws-bedrock-managed-agents-openai-codex-preview",
+      "image": "https://media.thenextweb.com/2026/11/aws-office-sign-houston-glass-building.jpg",
+      "source": "The Next Web",
+      "published": "2026-12-28",
+      "summary": "AWS 發文說明 BMA：在 Bedrock 上跑 OpenAI 的 Codex agent loop，模型呼叫與 session 資料留在 Bedrock，指令則跑在客戶自己控制的機器或 AgentCore 上；預覽期間不另收費，只付推論與 AWS 資源費用。",
+      "takeaway": "企業要導入 coding agent 又顧慮資料外流時，「agent loop 託管、執行環境自管、IAM 簽章取代 API key」是可參考的隔離架構。",
+      "tags": [
+        "coding-agents",
+        "developer-platforms",
+        "AWS",
+        "OpenAI"
+      ]
+    },
+    {
+      "title": "The New Stack：IDE 之後是什麼？Warp、Spotify、OpenAI 等預測 2027 開發方式",
+      "url": "https://thenewstack.io/future-ide-coding-agents/",
+      "image": "https://cdn.thenewstack.io/media/2026/12/c557d2b4-x-technology-kqsbfms4mqq-unsplash-scaled.jpg",
+      "source": "The New Stack",
+      "published": "2026-12-29",
+      "summary": "文章整理 2026 年 IDE 退居次位的趨勢（例如 Cursor 改以 agent 管理介面為主、JetBrains 另建 agent 用的新 IDE），並訪問 Warp、Spotify、OpenAI 等公司的領導者，談開發者如何同時管理多個平行 agent session。",
+      "takeaway": "規劃明年開發者平台時，把重點從單一編輯器擴充轉向「多 agent session 的派工、狀態追蹤與審查介面」。",
+      "tags": [
+        "coding-agents",
+        "developer-platforms",
+        "Spotify"
+      ]
+    },
+    {
+      "title": "Anthropic OSS Scanner 早期成果：85,077 份回報、維護者修補 21,337 個問題",
+      "url": "https://www.anthropic.com/research/oss-scanner-dec-2026",
+      "image": "https://assets.claude.com/c5b018f5421023150e06f4540c948dd349da0e8f.jpg",
+      "source": "Anthropic",
+      "published": "2026-12-22",
+      "summary": "Anthropic 公布 10 月推出的免費開源漏洞掃描器成果：594 個專案加入，回報問題整體修補率約 25%，高／嚴重等級約 36%。新功能包括透過 GitHub Security Advisories 回報與相依套件風險提醒。",
+      "takeaway": "AI 能大量找出問題，但修補率才是真瓶頸；導入 AI 安全掃描時要同時設計分級、指派與追蹤修補的流程。",
+      "tags": [
+        "testing",
+        "security",
+        "Anthropic"
+      ]
+    },
+    {
+      "title": "Microsoft Research Agensh 1.5：16 個無主管 coding agent 以更低成本勝過單一 agent",
+      "url": "https://www.marktechpost.com/2026/12/24/microsoft-agensh-1-5-multi-agent-harness/",
+      "image": "https://www.marktechpost.com/wp-content/uploads/2026/12/WP-BLOG-BANNER-191108-3-1-scaled.png",
+      "source": "MarkTechPost",
+      "published": "2026-12-24",
+      "summary": "Microsoft Research 開源的多 agent harness 不設 lead agent，每個 agent 用相同 prompt 自行認領子任務並合併。同樣 96 agent-hours 下，16 個 agent 跑 6 小時在 5 個困難重建任務的平均分數高於 1 個 agent 跑 96 小時，最佳平均通過率 75.7%（Claude Opus 5.5）。",
+      "takeaway": "長任務可試「平行、扁平、自行認領」的分工，把 agent 數量當成預算決策，而不是預設越多主管層越好。",
+      "tags": [
+        "coding-agents",
+        "research",
+        "Microsoft"
+      ]
+    },
+    {
+      "title": "webProgramBench：coding agent 能否只靠黑箱互動重建線上 app？",
+      "url": "https://arxiv.org/abs/2612.44359",
+      "image": "https://arxiv.org/abs/2612.44359v1/figure1.png",
+      "source": "arXiv",
+      "published": "2026-12-28",
+      "summary": "南京大學與商湯提出新 benchmark：40 個真實應用、14,302 個自動產生的可執行測試，同時驗證介面、服務與資料持久層，防止只做前端假象過關。五個前沿模型在任何一個 app 上都沒達到 95% 測試通過率。",
+      "takeaway": "評估 agent 時要做跨層（UI、API、DB）驗證，只看畫面或單元測試容易被「看起來對」的實作騙過。",
+      "tags": [
+        "testing",
+        "research",
+        "coding-agents"
+      ]
+    }
+  ],
+  "highlight": "今天的共同主題是「量測與驗證」：從 LangChain 的每 PR 成本、agent 工作被記成人類造成的量測偏差，到跨層驗證的 benchmark，瓶頸已從寫程式移到算清楚成本與確認產出真的對。"
+}
