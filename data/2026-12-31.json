@@ -1,0 +1,143 @@
+{
+  "date": "2026-12-31",
+  "generated_at": "2026-12-31T08:55:00+08:00",
+  "title": "AI SDLC 每日動態｜2026-12-31",
+  "note": "年底假期新內容少，部分項目放寬到 12/23–12/30；Stack Overflow 一則是年度精選重刊。",
+  "items": [
+    {
+      "title": "Claude Beyond Code Generation: Architecting Autonomous Engineering at Scale",
+      "url": "https://engineering.salesforce.com/claude-beyond-code-generation-architecting-autonomous-engineering-at-scale/",
+      "image": "https://engineering.salesforce.com/wp-content/uploads/2026/12/image-a4e35fb6.png",
+      "source": "Salesforce Engineering",
+      "published": "2026-12-30",
+      "summary": "Salesforce 為 3,000 名開發者打造以 Claude 為核心的自主工程框架，用輕量編排層加上事件驅動架構串接約 30 套工程系統，以 9 條工作流程涵蓋單一雲產品線的 72 個使用情境。初步結果：56% 的工作項目能自動產生 PR（仍經人工驗證），部分團隊回報最高 5 倍產能。",
+      "takeaway": "先盤點使用情境，再收斂成少數標準工作流程，用事件把現有 Jira/CI/Repo 串起來，比為每個團隊各做一套 agent 更好擴展。",
+      "tags": [
+        "coding-agents",
+        "developer-platforms",
+        "Salesforce"
+      ]
+    },
+    {
+      "title": "From AI-Assisted to an AI-Native Company: Uber’s 2026 Journey",
+      "url": "https://x.com/praveenTweets/article/2135804411939373299",
+      "source": "Praveen Neppalli（Uber）on X",
+      "published": "2026-12-23",
+      "summary": "Uber 工程主管回顧 2026：超過 90% 的 PR 歸屬於本地或雲端 agent；到 11 月每週活躍使用者成長 9.6 倍、agentic 請求成長 30 倍，同模型下每個 session 成本降 52%，AI 總支出自 4 月後大致持平。下一步是讓 agent 參與設計、實作、測試、部署與維運全流程的「Software Factory」。",
+      "takeaway": "把 AI 成本當工程問題處理（固定模型量測每 session 成本、路由與快取優化），而不是用砍預算來控制支出。",
+      "tags": [
+        "coding-agents",
+        "productivity-measurement",
+        "Uber"
+      ]
+    },
+    {
+      "title": "Why AI Coding Tools Have Not Made Releases Faster",
+      "url": "https://www.knacklabs.ai/blog/why-ai-coding-tools-have-not-made-releases-faster",
+      "image": "https://www.knacklabs.ai/assets/blog/why-ai-coding-tools-have-not-made-releases-faster-v2.jpg",
+      "source": "KnackLabs",
+      "published": "2026-12-29",
+      "summary": "整理 Harvard 工作論文（Jellyfish 資料，655 家公司、72 萬名工作者）：導入 AI coding agent 後開出的 PR 增加 35.7%，但從送審到合併的時間增加 56.1%，完成的工作量成長遠低於程式碼量。瓶頸移到了 code review。",
+      "takeaway": "量測 AI 成效時一併追蹤 review 等待時間與 PR 週期，並同步投資 AI code review／自動驗證，否則只是把排隊移到下游。",
+      "tags": [
+        "productivity-measurement",
+        "code-review"
+      ]
+    },
+    {
+      "title": "Microsoft Finds AI Coding Agents Work Better and Cost Less Without a Boss",
+      "url": "https://computing.net/microsoft-finds-ai-coding-agents-work-better-and-cost-less-without-a-boss/",
+      "image": "https://pub-7ef9d13961fb47db8827d680055c3dd2.r2.dev/wp-content/uploads/shutterstock_2435860339-1024x703-1-1.jpg",
+      "source": "Computing.net（論文 arXiv 2612.34628）",
+      "published": "2026-12-30",
+      "summary": "Microsoft 研究的 Self-Managing Agent Teams（SMAT）不設領導 agent，任何 agent 都能招募隊友、暫停工作或更新共享筆記；在 ProgramBench 上比 32-agent 團隊高 8.9 分，成本低 43%。",
+      "takeaway": "設計多 agent 流程時，可試共享筆記＋自主分工，取代固定的 manager/worker 階層，並用成本與分數一起評估。",
+      "tags": [
+        "coding-agents",
+        "research"
+      ]
+    },
+    {
+      "title": "IT Teams Ship Code Faster Than Security Can Manage",
+      "url": "https://www.securitymagazine.com/articles/102755-it-teams-ship-code-faster-than-security-can-manage",
+      "image": "https://www.securitymagazine.com/ext/resources/2026/12/01/SEC-1226-News1-Feat-Slide1-1170x658.jpg?height=635&t=1796153405&width=1200",
+      "source": "Security Magazine",
+      "published": "2026-12-30",
+      "summary": "ActiveState 與 Linux Foundation 調查 172 位資安從業者：58% 團隊出貨速度快過資安審查，60% 表示 AI 程式助理增加了外部套件數量，但間接依賴只有約一半會被審查。AI 工具讓資安工作快 17%，但誤報讓工作量增加 30%。",
+      "takeaway": "在 CI 中對 agent 新增的依賴（含 transitive）做自動政策檢查，並追蹤 AI 掃描的誤報率。",
+      "tags": [
+        "ci-cd-deployment",
+        "security",
+        "research"
+      ]
+    },
+    {
+      "title": "Rethinking Maintainability Evaluation for Agent-Generated Code (CarryBench)",
+      "url": "https://arxiv.org/abs/2612.45894",
+      "source": "arXiv",
+      "published": "2026-12-29",
+      "summary": "論文指出功能測試只能證明任務完成，無法說明下一個任務有多難；提出多角色、多維護者框架 CarryBench，用 9 個模型產出的程式，從可分析性、可重用性、可測試性三種下游維護任務評估。不同維護需求會得出不同的模型排名。",
+      "takeaway": "評估 agent 產出的程式碼時，除了測試通過率，加入「下一個人接手改得動嗎」的維護性指標。",
+      "tags": [
+        "testing",
+        "research"
+      ]
+    },
+    {
+      "title": "Do You Know What Claude Installs on Your Local Machine While You’re Not Looking?",
+      "url": "https://www.infoq.com/news/2026/12/claude-local-machine/",
+      "image": "https://res.infoq.com/news/2026/12/claude-local-machine/en/headerimage/claude-1798269403127.jpeg",
+      "source": "InfoQ",
+      "published": "2026-12-26",
+      "summary": "有工程師在 macOS 的 Claude Desktop 資料夾發現 23.6 GB 資料，其中約 19 GB 是為 Cowork 模式預先下載的 Ubuntu VM；文章把內容分成身分憑證、執行環境等層級，說明桌面 AI 客戶端正變成本機基礎設施管理者。",
+      "takeaway": "企業導入桌面 agent 時，要把本機 VM、OAuth token 快取與 MCP 設定納入端點管理與資安盤點。",
+      "tags": [
+        "coding-agents",
+        "security",
+        "Anthropic"
+      ]
+    },
+    {
+      "title": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
+      "url": "https://blog.github.com/ai-and-ml/generative-ai/coding-agents-automation-and-git-under-the-hood-top-blog-posts-of-2026/",
+      "image": "https://blog.github.com/media/blog/coding-agents-automation-and-git-under-the-hood-top-blog-posts-of-2026/header.png",
+      "source": "The GitHub Blog",
+      "published": "2026-12-30",
+      "summary": "GitHub 整理 2026 年最受歡迎的文章：從 Copilot SDK 把 agent 放進自家工具，到 GitHub Agentic Workflows 在 repo 內跑 coding agent 自動化雜務，以及 Git 內部機制。",
+      "takeaway": "可當成 2027 年規劃 agent 導入的閱讀清單，區分「內嵌 agent 到自家工具」與「在 repo 工作流程中跑 agent」兩條路線。",
+      "tags": [
+        "coding-agents",
+        "ci-cd-deployment",
+        "GitHub"
+      ]
+    },
+    {
+      "title": "Building shared coding guidelines for AI (and people too)",
+      "url": "https://stackoverflow.blog/2026/12/30/coding-guidelines-for-ai-agents-and-people-too/",
+      "image": "https://cdn.stackoverflow.co/images/jo7n4k8s/production/7743f41e5318616af0c6940a0cbcaa8534a4f7a0-12000x6300.jpg?w=1200&h=630&auto=format",
+      "source": "Stack Overflow Blog（年度精選重刊）",
+      "published": "2026-12-30",
+      "summary": "給 agent 的程式規範要比給人的更明確、多用範例示範模式，並把隱性慣例寫清楚；寫好的規範同時也讓人類協作更一致。",
+      "takeaway": "把團隊 coding guideline 改寫成 agent 可讀的版本（AGENTS.md／skills），附正反範例，人和 agent 共用一份。",
+      "tags": [
+        "coding-agents",
+        "code-review"
+      ]
+    },
+    {
+      "title": "The latest AI news we announced in December 2026",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/",
+      "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/dec-2026-ai-recap-hero-alt-models-2784x1566.width-1300.png",
+      "source": "Google Blog",
+      "published": "2026-12-29",
+      "summary": "Google 12 月回顧：Gemini Helium 以少 40% 以上的輸出 token 達到 Hydrogen 的智慧分數，內部測試即時 coding 成本降 20–30%，已上線 Gemini API 與 Antigravity；資安模型 Gemini Titanium 搭配 Chrome 團隊的 CodeMender agent 找到的已驗證漏洞是同級模型的 5 倍。",
+      "takeaway": "模型選型時以「每任務 token 與成本」比較，並評估用 AI 漏洞挖掘 agent 補強既有的 SAST 流程。",
+      "tags": [
+        "coding-agents",
+        "security",
+        "Google"
+      ]
+    }
+  ],
+  "highlight": "瓶頸正從「寫程式」移到「審查、維護與資安」：Uber、Salesforce 已讓多數 PR 由 agent 產生，但 Harvard 資料顯示 review 等待時間大增，下一步該投資的是自動驗證與 review 流程，而不只是更多 agent 授權。"
+}
